@@ -75,7 +75,7 @@ readline.createInterface({input:process.stdin}).on('line',line=>{
    await runAgent(agent,['exec','--sandbox','read-only','-C',work,'--output-last-message',output,'--output-schema',schema,'--','module '+module],{timeout:5000});
    assert.deepEqual(JSON.parse(fs.readFileSync(output,'utf8')),{ok:true});
    const event=JSON.parse(fs.readFileSync(log,'utf8').trim().split('\n').at(-1)!);
-   assert.equal(fs.realpathSync(event.cwd),fs.realpathSync(work));assert.equal(event.denied,true);
+   assert.equal(fs.realpathSync.native(event.cwd),fs.realpathSync.native(work));// Windows 上 8.3 短名（RUNNER~1）和长名是同一目录assert.equal(event.denied,true);
    assert.equal(event.model,'two');assert.equal(event.thinking,'high');assert.match(event.text,/JSON Schema/);assert.ok(event.text.includes('module '+module));
    const run=recentAgentRuns().find(r=>r.module===module)!;
    assert.equal(run.transport,'acp');assert.equal(run.reportedModel,'two');assert.equal(run.reportedEffort,'high');assert.equal(run.status,'completed');assert.equal(run.usage?.output,2);
