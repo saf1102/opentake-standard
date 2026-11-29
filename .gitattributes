@@ -1,2 +1,4 @@
 vendor/openscreen-compositor/*.patch text eol=lf whitespace=-blank-at-eol
 vendor/openscreen-compositor/upstream.json text eol=lf
+# Windows 字体与许可原样保存，不做换行转换（随包校验 SHA-256，11-29 Windows CI 因 CRLF 校验失败）
+assets/windows-fonts/** -text
