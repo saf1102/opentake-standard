@@ -148,7 +148,12 @@ async function cliAuthentication(id:ConnectionId,config:ConnectionConfig,executa
     try{childEnv=await harnessEnvironment(config,env,deps)}catch(error){return {state:'unknown',message:error instanceof Error&&error.message.startsWith('找不到已保存')?error.message:'无法读取 DeepSeek 卡片密钥或配置已改变，请重新检查'}}
     return await probeAcpAuthentication(executable,agentAcpArgs(id)!,{env:childEnv,signal:controller.signal,timeoutMs:deps.timeoutMs,deepseek:{useKey:!!childEnv.DEEPSEEK_API_KEY,keyRejected:!!config.deepseekKeyRejected,verify:verifyHarness,model:verifyHarness?config.model:'default'}});
    }
-   if(id==='cursor'||id==='opencode')return await probeAgentStatusCommand(executable,[...connectionDefinition(id).authStatusArgs!],{env,signal:controller.signal,timeoutMs:deps.timeoutMs});
+   if(id==='cursor'||id==='opencode'){
+    const login=await probeAgentStatusCommand(executable,[...connectionDefinition(id).authStatusArgs!],{env,signal:controller.signal,timeoutMs:deps.timeoutMs});
+    if(login.state!=='connected')return login;
+    const catalog=await probeAcpAuthentication(executable,agentAcpArgs(id)!,{env,signal:controller.signal,timeoutMs:deps.timeoutMs});
+    return {...login,models:catalog.models,acpModelSelection:catalog.acpModelSelection};
+   }
    if(agentAcpArgs(id))return await probeAcpAuthentication(executable,agentAcpArgs(id)!,{env,signal:controller.signal,timeoutMs:deps.timeoutMs,verify});
    try{
     assertAgentExecutionAllowed(id);const result=await execFileAsync(executable,id==='claude'?['auth','status','--json']:['login','status'],{env,signal:controller.signal,timeout:deps.timeoutMs??8000,maxBuffer:65536});

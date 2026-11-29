@@ -1,3 +1,8 @@
+import {createRequire as createFontRequire} from 'node:module';
+const fontRequire=createFontRequire(import.meta.url);
+const fontTransport=fontRequire('../../../../shared/fonts/transport.cjs');
+const fontRegistry=fontRequire('../../../../shared/fonts/registry.cjs');
+const fontAssets=fontRequire('../../../../shared/fonts/assets.cjs');
 import {sampleArgs} from '../../../../shared/browser-launch.cjs';
 // Headless Chrome inside the agent's sandbox. Two workarounds verified in the Codex trial:
 //  1. the macOS sandbox refuses Chrome's mach-port registration, so Chrome runs as one process (--single-process --no-zygote);
@@ -24,6 +29,7 @@ export function resolveRequest(pathname, roots = { work: WORK, media: MEDIA }) {
   let rel;
   try { rel = decodeURIComponent(pathname); } catch { return undefined; }
   const inside = (root, sub) => { const file = path.resolve(root, '.' + path.posix.normalize('/' + sub)); return file === root || file.startsWith(root + path.sep) ? file : undefined; };
+  if(process.platform==='win32'&&rel.startsWith('/_opentake/fonts/')){const row=fontRegistry.manifest.files.find(f=>f.file===rel.slice('/_opentake/fonts/'.length));return row?path.join(fontAssets.root(),row.file):undefined;}
   if (rel === '/_kit/lib.js') return path.join(KIT, 'web', 'lib.js');
   if (rel.startsWith('/_kit/web/')) return inside(path.join(KIT, 'web'), rel.slice('/_kit/web/'.length));
   if (rel.startsWith('/_kit/')) {
@@ -82,18 +88,19 @@ export async function openPage(rel, { w = 1920, h = 1080, query = '', timeout = 
       errors.push(`离线渲染，不能访问 ${url.href}：库用 /_kit/…，字体用 /_fonts/…，素材放进工作目录`);
       return route.abort('blockedbyclient');
     }
+    const bundled=fontTransport.asset(url.pathname);if(bundled)return route.fulfill(bundled);
     const file = resolveRequest(url.pathname);
     if (!file || !fs.existsSync(file) || !fs.statSync(file).isFile()) {
       if (url.pathname !== '/favicon.ico') errors.push(`找不到文件：${url.pathname}`);
       return route.fulfill({ status: 404, body: 'not found' });
     }
-    return route.fulfill({ status: 200, body: fs.readFileSync(file), headers: { 'content-type': TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream', 'access-control-allow-origin': '*' } });
+    return route.fulfill({ status: 200, body: fontTransport.transform(fs.readFileSync(file),TYPES[path.extname(file).toLowerCase()]||''), headers: { 'content-type': TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream', 'access-control-allow-origin': '*' } });
   });
   const pageUrl = `${ORIGIN}/${rel.split('/').map(encodeURIComponent).join('/')}${query ? `?${query}` : ''}`;
   try {
     await page.goto(pageUrl, { waitUntil: 'load', timeout });
     await page.waitForFunction(() => (window.shot && typeof window.shot.frame === 'function') || (typeof window.render === 'function' && window.READY === true), null, { timeout });
-    await page.evaluate(async () => { await document.fonts.ready; if (window.shot) await window.shot.ready; });
+    await page.evaluate(async () => { await window.__opentakeFontReady; await document.fonts.ready; if (window.shot) await window.shot.ready; });
   } catch (error) {
     await browser.close().catch(() => {});
     throw new Error(`${rel} 没有准备好：${String(error.message || error).split('\n')[0]}${errors.length ? `\n  ${errors.slice(-6).join('\n  ')}` : ''}\n  页面要设置 window.shot = { frame(t), ready }`);

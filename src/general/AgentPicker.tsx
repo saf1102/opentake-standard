@@ -1,4 +1,4 @@
-import {connectionMethodLabel} from '../../shared/agent-connections';
+import {ModuleAgentFields} from '../studio/components/ModuleAgentFields';
 /**
  * Which model and reasoning effort the project's Codex uses, and whether it may go online (S先生 2026-10-26, mock
  * docs/通用剪辑模型选择-效果图.html). 系统默认 follows settings → 通用剪辑出片; a project's own choice shows a teal dot.
@@ -10,7 +10,7 @@ import { Check, ChevronDown, Globe } from 'lucide-react'
 import { toast } from 'sonner'
 import { getAgentSettings } from '@/studio/api'
 import { EFFORT_LABELS, FOLLOW_DEFAULT, effectiveChoice, type AgentModel } from '@/studio/agent-settings'
-import {connectionRequest, selectableAgentModels, connectionReadyForFilm, type ConnectionView} from '@/studio/connections'
+import {connectionRequest, connectionReadyForFilm, type ConnectionView} from '@/studio/connections'
 import type { GeneralAgentChoice } from './general-contract'
 import { UNIFIED_AGENTS } from './platform'
 import {openSettings} from '../onboarding/onboarding-store'
@@ -25,7 +25,7 @@ function useCatalog(open:boolean) {
     const refresh=async()=>{
       try {
         const [view,connections]=await Promise.all([getAgentSettings(),connectionRequest<{connections:ConnectionView[]}>()])
-        if(alive){setCatalog({models:view.catalog?.models??[],standard:view.settings.modules.generalEditing,connections:connections.connections.filter(connectionReadyForFilm)});setError('')}
+        if(alive){setCatalog({models:view.catalog?.models??[],standard:view.settings.modules.generalEditing,connections:connections.connections});setError('')}
       }catch(e){if(alive){setCatalog(undefined);setError(e instanceof Error?e.message:'读取接入状态失败')}}
     }
     void refresh()
@@ -62,7 +62,7 @@ function ConnectedAgentPicker({ value, onChange, compact, up, disabled, onResolv
   }, [open, up])
   useEffect(() => {
     if (!open) return
-    const away = (event: PointerEvent) => { const t = event.target as Node; if (!box.current?.contains(t) && !pop.current?.contains(t)) setOpen(false) }
+    const away = (event: PointerEvent) => { const t = event.target as Node; if (!box.current?.contains(t) && !pop.current?.contains(t) && !(t instanceof Element && t.closest('.module-agent-menu'))) setOpen(false) }
     const esc = (event: KeyboardEvent) => { if (event.key === 'Escape') setOpen(false) }
     window.addEventListener('pointerdown', away, true); window.addEventListener('keydown', esc)
     return () => { window.removeEventListener('pointerdown', away, true); window.removeEventListener('keydown', esc) }
@@ -71,16 +71,12 @@ function ConnectedAgentPicker({ value, onChange, compact, up, disabled, onResolv
   const selectedId=shown?.agent||'codex'
   useEffect(() => { onResolvedAgent?.(catalog ? selectedId : undefined) }, [catalog, selectedId, onResolvedAgent])
   const connected=catalog?.connections.find(c=>c.id===selectedId)
-  const models:AgentModel[]=connected?.id==='codex'&&connected.mode==='cli'?catalog?.models??[]:selectableAgentModels(connected).map(m=>({...m,efforts:['low','medium','high'],defaultEffort:'medium'}))
-  const real=(c?:GeneralAgentChoice)=>c&&models.length?{...effectiveChoice(c,models),agent:c.agent}:c
-  const followsCliDefault=connected?.mode==='cli'&&selectedId!=='codex'&&selectedId!=='claude'&&connected.acpModelSelection!==true
-  const nameOf=(id?:string)=>id===FOLLOW_DEFAULT||followsCliDefault?`跟随 ${connected?.name||'智能体'} 默认`:models.find(m=>m.id===id)?.name??id??''
-  const model=models.find(m=>m.id===real(shown)?.model)
-  const pickModel=(next:AgentModel)=>onChange({agent:selectedId,model:next.id,effort:next.efforts.includes(shown?.effort??'')?shown!.effort:next.defaultEffort})
+  const nameOf=(id?:string)=>!id||id==='default'?'默认模型':id
   const label=compact||value?connected?.name??'智能体未接通':'系统默认'
   const sub=compact||value?nameOf(shown?.model):`${connected?.name??'请先接通智能体'} · ${nameOf(standard?.model)}`
-  const ready=!!connected&&connectionReadyForFilm(connected)
-  const fallback=shown?.model!=='default'&&real(shown)?.model!==shown?.model
+  const controls=catalog&&shown&&<ModuleAgentFields module="generalEditing" work="通用剪辑出片" choice={shown} connections={catalog.connections} codexModels={catalog.models} onChange={onChange} disabled={disabled}/>
+  const manage=<button type="button" className="scoped-agent-manage" disabled={disabled} onClick={()=>{setOpen(false);openSettings('agents',selectedId)}}>管理智能体接入 →</button>
+  if(!compact&&!up&&controls)return <span className="module-fields">{controls}{manage}{value&&<button type="button" disabled={disabled} onClick={()=>onChange(undefined)}>跟随设置</button>}</span>
   return <span ref={box} className="ge ge-model">
     <button type="button" className="ge-model-pick" data-custom={value ? '' : undefined} aria-expanded={open} aria-haspopup="dialog" disabled={disabled}
       title={error || (value ? '这个工程自己选的模型' : '系统默认：跟设置里的「通用剪辑出片」一致')} onClick={() => setOpen(o => !o)}>
@@ -96,23 +92,7 @@ function ConnectedAgentPicker({ value, onChange, compact, up, disabled, onResolv
         <span><b>系统默认</b><small>跟设置里的「通用剪辑出片」一致</small></span><Check size={15} aria-hidden="true" />
       </button>
       <div className="ge-model-sep" />
-      <div className="ge-model-grp">已接通的智能体</div>
-      {!catalog.connections.length&&<div className="ge-model-grp" style={{color:'#9869dc'}}>还没有接通的智能体，请先到设置接入。</div>}
-      <button type="button" className="ge-model-opt" onClick={()=>{setOpen(false);openSettings('agents',selectedId)}}>管理智能体接入 →</button>
-      {catalog.connections.map(c=><button key={c.id} type="button" className="ge-model-opt" disabled={!connectionReadyForFilm(c)} data-on={selectedId===c.id||undefined} onClick={()=>onChange({agent:c.id as GeneralAgentChoice['agent'],model:'default',effort:'medium'})}>
-        <span><b>{c.name}</b><small>{connectionMethodLabel(c)}{c.id!=='builtin'&&!c.cliInstalled?' · 仅轻活，出片需安装命令行':!c.heavySupported?' · 出片待适配':''}</small></span><Check size={15}/>
-      </button>)}
-      {fallback&&<div role="status" className="ge-model-grp" style={{color:'#9869dc'}}>原模型不可用，出片时改用该智能体默认模型。</div>}
-      {!connected&&shown&&<div role="status" className="ge-model-grp" style={{color:'#9869dc'}}>所选智能体未接通，请重新连接或选择。</div>}
-      {ready&&<>
-        <div className="ge-model-grp">模型</div>
-        <button type="button" className="ge-model-opt" data-on={shown?.model==='default'||undefined} onClick={()=>onChange({agent:selectedId,model:'default',effort:shown?.effort||'medium'})}><span><b>跟随 {connected?.name||'智能体'} 默认</b></span><Check size={15}/></button>
-        {!followsCliDefault&&models.map(m=><button key={m.id} type="button" className="ge-model-opt" data-on={shown?.model===m.id||undefined} onClick={()=>pickModel(m)}><span><b>{m.name}</b></span><Check size={15}/></button>)}
-        {!models.length&&!followsCliDefault&&<label className="ge-model-grp">手填模型<input aria-label="手填模型" defaultValue={shown?.model==='default'?'':shown?.model} onBlur={e=>{const model=e.currentTarget.value.trim();if(model&&/^[\w.\/:_,-]+$/.test(model))onChange({agent:selectedId,model,effort:shown?.effort||'medium'})}}/></label>}
-        {!followsCliDefault&&<><div className="ge-model-grp">推理强度</div>
-        <div className="ge-model-eff">{(model?.efforts??['low','medium','high']).map(effort=><button key={effort} type="button" data-on={shown?.effort===effort||undefined} onClick={()=>shown&&onChange({agent:selectedId,model:shown.model,effort})}>{effortName(effort)}</button>)}</div></>}
-      </>}
-
+      <div className="module-fields">{controls}{manage}</div>
     </div></div>, document.body)}
   </span>
 }
@@ -154,7 +134,7 @@ function LegacyCodexPicker({ value, onChange, compact, up, disabled }: {
   }, [open, up])
   useEffect(() => {
     if (!open) return
-    const away = (event: PointerEvent) => { const t = event.target as Node; if (!box.current?.contains(t) && !pop.current?.contains(t)) setOpen(false) }
+    const away = (event: PointerEvent) => { const t = event.target as Node; if (!box.current?.contains(t) && !pop.current?.contains(t) && !(t instanceof Element && t.closest('.module-agent-menu'))) setOpen(false) }
     const esc = (event: KeyboardEvent) => { if (event.key === 'Escape') setOpen(false) }
     window.addEventListener('pointerdown', away, true); window.addEventListener('keydown', esc)
     return () => { window.removeEventListener('pointerdown', away, true); window.removeEventListener('keydown', esc) }

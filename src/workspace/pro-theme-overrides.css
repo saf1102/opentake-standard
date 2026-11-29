@@ -231,3 +231,5 @@ html[data-ui-theme=original] .openscreen-host-session {border-bottom:1px solid #
 html[data-ui-theme=original] .openscreen-host-session__pulse {background:#ffb020;box-shadow:0 0 0 0 #ffb02080}
 html[data-ui-theme=original] .content-workspace button[aria-pressed=true] {background:var(--studio-accent,#747780)}
 html[data-ui-theme=original] .content-workspace :focus-visible, html[data-ui-theme=original] .content-dialog :focus-visible {outline:2px solid var(--studio-accent,#c7c8cc)}
+html[data-ui-theme=original] .qe-folder-pick {color:#b5b7bd;border-color:#4d4f55;background:#2b2c30}
+html[data-ui-theme=original] .qe-folder-pick:hover {color:#ffcf73;border-color:#6f727b}

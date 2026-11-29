@@ -96,3 +96,4 @@
 
 /* A model this Codex does not offer runs on its default; said once, in the reminder purple (S先生 10-26). */
 .agent-module-fallback{grid-column:1/-1;margin:4px 0 0;font-size:12px;color:#9869dc}
+.agent-cli-install{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin:6px 0 10px;font-size:12px;color:#9869dc}.agent-cli-install span:last-child{color:var(--ui-muted,#96969e)}.agent-cli-install button{background:#9869dc;color:#fff;border:0;border-radius:8px;min-height:28px;padding:3px 14px;font-weight:600}

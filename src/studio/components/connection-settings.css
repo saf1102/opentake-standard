@@ -13,3 +13,4 @@ html[data-ui-theme] :is(.connection-row,.connection-editor,.ot-deploy) button.co
 .connection-outdated-summary{margin:5px 0 0;color:#9869dc;font-size:12px;line-height:1.6}
 /* 11-27：内置智能体的主按钮在禁用时彻底变灰，不再是变暗的琥珀色（看着像能点）。 */
 .connection-editor .connection-builtin-primary:disabled{background:var(--ui-hover,#ffffff0d);color:var(--ui-muted,#96969e);border-color:var(--ui-line,#ffffff1f);font-weight:500;opacity:1}
+.connection-region{margin-top:16px}.connection-region:first-child{margin-top:0}.connection-region>h3{display:flex;align-items:baseline;gap:8px;margin:0 0 8px;font-size:13px;font-weight:600;color:var(--ui-text)}.connection-region>h3 span{font-weight:400;font-size:12px;color:var(--ui-muted,#96969e)}.connection-list+.connection-region{margin-top:16px}

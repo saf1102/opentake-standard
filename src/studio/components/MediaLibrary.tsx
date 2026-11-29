@@ -1,3 +1,4 @@
+import {platformShortcut} from '../../general/platform';
 import {MEDIA_FILE_ACCEPT,mediaFileKind} from '../media-file-types';
 import {
   useDeferredValue,
@@ -260,7 +261,7 @@ export function MediaLibrary({
         break;
       }
       await importPastedFiles(files);
-    } catch { toast.error('无法读取剪贴板，请点击素材分类后按 ⌘V 或 Ctrl+V'); }
+    } catch { toast.error(platformShortcut('无法读取剪贴板，请点击素材分类后按 ⌘V 或 Ctrl+V')); }
   };
 
   useEffect(()=>{
@@ -362,7 +363,7 @@ export function MediaLibrary({
             onChange={(event) => { onUpload(event.target.files); event.target.value = ""; }}
           />
         </label>
-        <button type="button" className="media-paste-button" onClick={() => void pasteFromButton()} aria-label="粘贴素材" title="粘贴剪贴板中的图片、视频或音频（⌘V / Ctrl+V）"><ClipboardPaste aria-hidden /></button>
+        <button type="button" className="media-paste-button" onClick={() => void pasteFromButton()} aria-label="粘贴素材" title={platformShortcut('粘贴剪贴板中的图片、视频或音频（⌘V / Ctrl+V）')}><ClipboardPaste aria-hidden /></button>
         <div className="media-view-toggle" aria-label="素材显示方式">
           <button
             className={view === "grid" ? "active" : ""}

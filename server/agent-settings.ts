@@ -1,6 +1,6 @@
 import {validateAgentProgram} from './agent-program-path.ts';
 import {spawnAgentProcess} from './agent-launch.ts';
-import {AGENT_CONNECTION_IDS,LIGHT_AGENT_MODULES,connectionReadyForLight,connectionReadyForFilm} from '../shared/agent-connections.ts';
+import {AGENT_CONNECTION_IDS,restoreStoredAgent,moduleAgentProblem,moduleModels,modelInfo,modelEffort} from '../shared/agent-connections.ts';
 import platform from './platform.ts';
 import {atomicJsonSync} from './file-ops.ts';
 import installations from './agent-installation.ts';
@@ -9,7 +9,6 @@ import path from 'node:path';
 
 import {createInterface} from 'node:readline';
 import {z} from 'zod';
-import {builtinSupportsModule} from '../shared/builtin-models.ts';
 import {AGENT_MODULES, defaultAgentSettings, effectiveChoice, type AgentCatalog, type AgentModule, type AgentSettings, type AgentRun, type AgentSettingsView} from '../src/studio/agent-settings.ts';
 import {execFileAsync} from './proc.ts';
 
@@ -19,10 +18,15 @@ export function atomicAgentJson(file: string, value: unknown) {
 }
 const choiceSchema = z.object({ agent:z.enum(AGENT_CONNECTION_IDS).optional(), model: z.string().regex(/^[a-zA-Z0-9._\/:,-]+$/), effort: z.enum(['none','minimal','low','medium','high','xhigh','max','ultra']) }).strict();
 const settingsSchema = z.object({ version: z.literal(1), allowRemoteAi: z.boolean().default(false), cliPath: z.string().trim(), modules: z.record(z.enum(AGENT_MODULES.map(m => m.id)), choiceSchema) }).strict();
+function restoreStoredAgents(stored:{modules?:Record<string,{agent?:string}>}){
+  for(const choice of Object.values(stored.modules||{})){
+    restoreStoredAgent(choice);
+  }
+}
 export function readAgentSettings(): AgentSettings {
   const file = agentSettingsFile();
   if (!fs.existsSync(file)) return defaultAgentSettings();
-  try { const stored=JSON.parse(fs.readFileSync(file,'utf8')); return settingsSchema.parse({...stored,modules:{...defaultAgentSettings().modules,...stored.modules}}); }
+  try { const stored=JSON.parse(fs.readFileSync(file,'utf8')); restoreStoredAgents(stored); return settingsSchema.parse({...stored,modules:{...defaultAgentSettings().modules,...stored.modules}}); }
   catch { throw new Error('Agent 配置文件损坏，请检查 agent-settings.json；未自动改用其他模型'); }
 }
 export function resolveCliPath(configured = readAgentSettings().cliPath): string {
@@ -43,7 +47,7 @@ export async function getAgentCatalog(configured: string, refresh = false): Prom
   if(connection?.mode==='api'){
     if(!connection.connected||!connection.models.length)throw Error('Codex API 接入还没有读取模型，请先测试连接');
     let executable='';try{executable=resolveCliPath(configured)}catch{/* API only can serve light work. */}
-    return {executable,cliVersion:'Codex · API 密钥',checkedAt:connection.checkedAt||new Date().toISOString(),models:connection.models.map(m=>({...m,efforts:['none','minimal','low','medium','high','xhigh','max','ultra'],defaultEffort:'medium'}))};
+    return {executable,cliVersion:'Codex · API 密钥',checkedAt:connection.checkedAt||new Date().toISOString(),models:connection.models.map(m=>({...m,efforts:m.efforts||[],defaultEffort:m.defaultEffort||'none'}))};
   }
   const executable = resolveCliPath(configured);
   const stat = fs.statSync(executable);
@@ -101,32 +105,33 @@ export function validateAgentChoice(module: AgentModule, settings: AgentSettings
   return effectiveChoice(settings.modules[module], catalog.models);
 }
 export async function saveAgentSettings(value: unknown) {
-  const settings = settingsSchema.parse(value);
+  const settings:AgentSettings = settingsSchema.parse(value);
   if(settings.cliPath&&settings.cliPath!==readAgentSettings().cliPath){
     const {getConnectionConfig}=await import('./agent-connections.ts');
     await validateAgentProgram('codex',settings.cliPath,getConnectionConfig('claude').cliPath);
   }
   const previous=readAgentSettings();
-  const usesBuiltin=Object.values(settings.modules).some(choice=>choice.agent==='builtin');
-  const unchangedCodex=(module:AgentModule)=>usesBuiltin&&settings.cliPath===previous.cliPath&&JSON.stringify(settings.modules[module])===JSON.stringify(previous.modules[module]);
-  const hasCodex=(process.platform!=='darwin'&&process.platform!=='win32')||AGENT_MODULES.some(m=>(!settings.modules[m.id].agent||settings.modules[m.id].agent==='codex')&&!unchangedCodex(m.id));
+  const unchangedChoice=(module:AgentModule)=>settings.cliPath===previous.cliPath&&JSON.stringify(settings.modules[module])===JSON.stringify(previous.modules[module]);
+  const {getConnectionConfig}=await import('./agent-connections.ts');
+  const codexApi=getConnectionConfig('codex').mode==='api';
+  const hasCodex=(process.platform!=='darwin'&&process.platform!=='win32')||!codexApi&&AGENT_MODULES.some(m=>(!settings.modules[m.id].agent||settings.modules[m.id].agent==='codex')&&!unchangedChoice(m.id));
   const catalog = hasCodex ? await getAgentCatalog(settings.cliPath, true) : null;
   for (const module of AGENT_MODULES) {
     // A model this Codex lacks is kept (it runs on the default); an effort the chosen model rejects is a mistake to fix now.
     const agentId=settings.modules[module.id].agent||'codex';
+    if(unchangedChoice(module.id))continue;
     if(agentId!=='codex'){
-      const {getConnectionStatus}=await import('./agent-connections.ts');const connection=await getConnectionStatus(agentId);
-      if(!connection.enabled||!connection.connected)throw Error(`${module.name}：所选智能体未接通`);
-      if(agentId==='builtin'&&!builtinSupportsModule(module.id))throw Error('选题研究需要支持联网搜索的智能体');
-      if(agentId!=='builtin'&&module.id!=='generalEditing'&&(!(LIGHT_AGENT_MODULES as readonly string[]).includes(module.id)||!connectionReadyForLight(connection)))throw Error(`${module.name}：所选智能体暂不支持这项工作`);
-      if(module.id==='generalEditing'&&!connectionReadyForFilm(connection))throw Error('出片需要已适配的命令行');
+      settings.modules[module.id]=await validateModuleAgentChoice(module.id,settings.modules[module.id]);
       continue;
     }
-    if(!catalog&&unchangedCodex(module.id))continue;
+    if(codexApi){
+      settings.modules[module.id]=await validateModuleAgentChoice(module.id,settings.modules[module.id]);
+      continue;
+    }
     if(!catalog)throw Error('Codex 没有返回可用模型');
     validateAgentChoice(module.id, settings, catalog);
     const choice = settings.modules[module.id], model = catalog.models.find(m => m.id === choice.model);
-    if (model && !model.efforts.includes(choice.effort)) throw new Error(`${module.name}：${choice.model} 不支持推理强度 ${choice.effort}`);
+    if (model?.efforts.length && !model.efforts.includes(choice.effort)) throw new Error(`${module.name}：${choice.model} 不支持推理强度 ${choice.effort}`);
   }
   // Empty path keeps automatic detection enabled.
   atomicAgentJson(agentSettingsFile(), settings);
@@ -158,10 +163,12 @@ export const parseAgentChoice=(value:unknown)=>choiceSchema.parse(value);
 export async function validateModuleAgentChoice(module:AgentModule,value:unknown){
  const choice=parseAgentChoice(value);if(!AGENT_MODULES.some(m=>m.id===module))throw Error('未知工作模块');
  const {getConnectionStatus}=await import('./agent-connections.ts');const connection=await getConnectionStatus(choice.agent||'codex');
- if(!connection.enabled||!connection.connected)throw Error('所选智能体未接通');
- if(choice.agent==='builtin'&&!builtinSupportsModule(module))throw Error('选题研究需要支持联网搜索的智能体');
- if(choice.agent!=='builtin'&&!(LIGHT_AGENT_MODULES as readonly string[]).includes(module)&&(!connection.cliInstalled||module==='generalEditing'&&!connectionReadyForFilm(connection)))throw Error('出片需要安装已适配的命令行');
- if(choice.agent&&choice.agent!=='builtin'&&choice.agent!=='codex'&&module!=='generalEditing'&&(!(LIGHT_AGENT_MODULES as readonly string[]).includes(module)||!connectionReadyForLight(connection)))throw Error('此模块的智能体接法待适配，请使用已支持的接入');
+ const problem=moduleAgentProblem(connection,module);
+ if(problem)throw Error(`所选智能体未接通或不可用：${problem}`);
+ if(connection.id!=='codex'||connection.mode==='api'){
+  const model=modelInfo(moduleModels(connection),choice.model);
+  return {...choice,effort:modelEffort(model,choice.effort)};
+ }
  return choice;
 }
 /** 单模块默认值：首次引导只修改自己的选择，不校验或覆盖其他模块。 */

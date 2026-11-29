@@ -109,8 +109,8 @@ test('Windows PATH 中的命令与改名硬链接指向同一文件时拒绝误�
  }
 });
 
-test('内置智能体无需 CLI，十家外置智能体保留 ACP/登录命令；DeepSeek 用官方 ACP profile、不提供登录命令',()=>{
- assert.equal(AGENT_CONNECTION_IDS.length,11);
+test('内置智能体无需 CLI，十二家外置智能体保留 ACP/登录命令；DeepSeek 用官方 ACP profile、不提供登录命令',()=>{
+ assert.equal(AGENT_CONNECTION_IDS.length,13);
  for(const id of AGENT_CONNECTION_IDS){
   const def=connectionDefinition(id);
   if(id==='builtin'){assert.equal(def.heavySupported,true);assert.deepEqual(def.cliNames,[]);assert.deepEqual(agentAcpArgs(id),[]);assert.equal(agentCliLoginArgs(id),undefined);continue;}

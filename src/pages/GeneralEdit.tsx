@@ -19,6 +19,7 @@ import { UNIFIED_AGENTS } from '@/general/platform'
 import { agentShortName } from '@/general/agent-name'
 import '@/workspace/style-library/style-library.css'
 import '@/general/general.css'
+import entranceCatalog from '@/general/entrance-catalog.json'
 
 /** A file chosen on ②, kept in the page until 开始生成 creates the project and uploads it. */
 type DraftFile = { key: string; file: File; url: string; image: boolean; duration?: number; poster?: string }
@@ -77,7 +78,9 @@ function Segmented<T extends string | number>({ label, options, value, render, o
   </div>
 }
 
-function IntakeStep({ style, kind, draft, setDraft, onChangeStyle }: {
+function IntakeStep({ style, kind, purpose, draft, setDraft, onChangeStyle }: {
+  /** the purpose the style was picked under (新闻·数据·报告 …), shown with it so the person remembers where it came from */
+  purpose?: string
   style: LibraryStyle; kind: GeneralInputKind; draft: Draft; setDraft: (update: (draft: Draft) => Draft) => void; onChangeStyle: () => void
 }) {
   const picker = useRef<HTMLInputElement>(null)
@@ -120,11 +123,14 @@ function IntakeStep({ style, kind, draft, setDraft, onChangeStyle }: {
     <div className="ge-col">
       <button type="button" className="ge-back" disabled={!!busy} onClick={onChangeStyle}><ChevronLeft size={15} aria-hidden="true" />返回</button>
       <NewSteps current={2} />
-      <h1 id="ge-intake-title" className="ge-h1">{intakeTitle(kind)}</h1>
-      <div className="ge-picked">
-        <img src={style.poster} alt="" draggable={false} /><b>{style.name_zh}</b>· {STYLE_INPUT_COPY[kind].label}
+      {/* 选好的风格放在最上面：封面大图（悬停播样片），一眼记得用的是哪个风格（S先生 2026-11-29，两边同改） */}
+      <div className="ge-picked ge-picked--hero" onPointerEnter={event => { const v = event.currentTarget.querySelector('video'); if (v && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) void v.play().catch(() => {}) }}
+        onPointerLeave={event => event.currentTarget.querySelector('video')?.pause()}>
+        <video src={style.preview} poster={style.poster} muted loop playsInline preload="none" aria-hidden="true" />
+        <div className="ge-picked__text"><small>{STYLE_INPUT_COPY[kind].label}{purpose ? ` · ${purpose}` : ''}</small><b>{style.name_zh}</b><span>{style.description_zh}</span></div>
         <button type="button" onClick={onChangeStyle} disabled={!!busy}><RefreshCw size={13} aria-hidden="true" />换个风格</button>
       </div>
+      <h1 id="ge-intake-title" className="ge-h1">{intakeTitle(kind)}</h1>
 
       {kind === 'footage' ? <>
         <div className="ge-drop" data-over={over || undefined} data-empty={!draft.files.length || undefined}>
@@ -209,7 +215,7 @@ export default function GeneralEdit() {
   return <>
     <NavSlot id="workspace-project-title-slot"><span className="ge-navtitle"><i aria-hidden="true" /><span>新建通用工程</span></span></NavSlot>
     {style && kind
-      ? <IntakeStep key={style.id} style={style} kind={kind} draft={draft} setDraft={update => setDraftState(update)}
+      ? <IntakeStep key={style.id} style={style} kind={kind} purpose={entry && entry !== 'free' && cat !== undefined ? (entranceCatalog.entries as { key: string; cats: { name: string }[] }[]).find(e => e.key === entry)?.cats[cat]?.name : undefined} draft={draft} setDraft={update => setDraftState(update)}
         onChangeStyle={() => at(entry ? { entry, cat, pick: style.id } : { all: 1, pick: style.id })} />
       : view === 'all'
         ? <PickStep selectedId={selectedId} onSelect={next => setSelectedId(next.id)} onNext={next => at({ style: next.id })} onBack={() => at({})} />

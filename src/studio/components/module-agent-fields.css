@@ -1,0 +1,56 @@
+.module-agent-trigger,.module-fields select{display:inline-flex;align-items:center;gap:8px;min-width:0;min-height:34px;padding:4px 9px;border:1px solid var(--ui-line,#49505b);border-radius:7px;background:var(--ui-card,#202329);color:inherit;font:inherit;font-size:12px}
+.module-agent-trigger span:nth-child(2){flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+.module-agent-menu{z-index:2147483000!important;min-width:272px;max-height:min(560px,var(--radix-dropdown-menu-content-available-height));overflow-y:auto}
+.module-agent-level1{width:318px}.module-agent-level2{min-width:286px;max-height:min(560px,var(--radix-dropdown-menu-content-available-height))}
+.module-agent-head{font-size:11.5px;font-weight:500;color:var(--ui-muted,#95999e)}
+.module-agent-group{gap:10px!important;padding-top:8px!important;padding-bottom:8px!important}
+.module-agent-group-icon{flex:none;width:26px;height:26px;border-radius:7px;display:grid;place-items:center;background:color-mix(in srgb,currentColor 9%,transparent)}
+.module-agent-group-text{min-width:0;display:flex;flex-direction:column;line-height:1.35}.module-agent-group-text b{font-weight:600}.module-agent-group-text span{font-size:11px;color:var(--ui-muted,#95999e)}
+.module-agent-group-state{margin-left:auto;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:11.5px;color:var(--ui-muted,#95999e)}.module-agent-group-state em{font-style:normal;font-weight:600;color:#3fb985}
+.module-agent-group[data-current] .module-agent-group-text b::after{content:' · 正在用';font-weight:500;font-size:11px;color:#3fb985}
+.module-agent-name{flex:1;min-width:0}
+.module-agent-dot{flex:none;width:8px;height:8px;border-radius:50%;border:1.5px solid var(--ui-muted,#95999e);opacity:.55}
+.module-agent-dot.is-ready{border:0;opacity:1;background:#3fb985;box-shadow:0 0 0 3px #3fb98522;animation:module-agent-breathe 2s ease-in-out infinite}
+@keyframes module-agent-breathe{0%,100%{box-shadow:0 0 0 2px #3fb98522,0 0 4px #3fb98555}50%{box-shadow:0 0 0 5px #3fb98518,0 0 12px #3fb985bb}}
+@media(prefers-reduced-motion:reduce){.module-agent-dot.is-ready{animation:none}}
+.module-agent-menu [data-ready] small{color:#3fb985}
+.module-agent-menu small{margin-left:auto;color:var(--ui-muted,#95999e);font-size:11px}
+.module-effort-note{font-size:12px;line-height:1.5;color:var(--ui-muted,#949aa2)}
+.module-fields{display:flex;align-items:center;flex-wrap:wrap;gap:8px;max-width:100%}
+
+[data-ui-theme=warm] .module-agent-trigger,[data-ui-theme=warm] .module-fields select{background:#fff8ed;color:var(--ui-ink);border-color:#c7bcad}
+.agent-module-row .module-agent-trigger{width:100%}
+@media(min-width:800px){.agent-module-head,.agent-module-row{grid-template-columns:minmax(160px,1.4fr) minmax(150px,1fr) minmax(170px,1.1fr) 232px;gap:14px}}
+@media(max-width:799px){.agent-module-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.agent-module-head{display:none}}
+.module-preview-record,.module-preview-new{margin:6vh auto;padding:24px;border:1px solid #79797966;border-radius:14px;background:#202329;color:#f4f5f7}
+.module-preview-record{width:min(94vw,1320px);min-height:75vh;display:grid;grid-template-columns:minmax(280px,32%) 1fr;gap:18px}
+.module-preview-record aside{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+.module-preview-record h3,.module-preview-new h2{font-weight:600}
+.module-preview-record section{display:grid;place-items:center;border-radius:10px;background:#151719;color:#92969e}
+.module-preview-message,.module-preview-record input{padding:10px 12px;border-radius:9px;border:1px solid #8885;background:#8881}
+.module-preview-message.mine{margin-left:18%;background:#a77ddd22}
+.module-preview-record input{margin-top:auto}
+.module-preview-new{max-width:850px;margin-top:14vh}.module-preview-new p{margin:10px 0 18px}
+[data-ui-theme=warm] :is(.module-preview-record,.module-preview-new){background:#fff8ed;color:#302c29}
+[data-ui-theme=warm] .module-preview-record section{background:#eae1d3;color:#665d54}
+
+/* 推理强度滑动胶囊（S先生 2026-11-29）：总宽固定、按档数等分，琥珀胶囊滑到选中的一档 */
+.module-effort{position:relative;display:flex;width:232px;min-width:232px;height:32px;padding:3px;box-sizing:border-box;border-radius:999px;background:color-mix(in srgb,currentColor 8%,transparent);border:1px solid var(--ui-line,#ffffff1c)}
+.module-effort-pill{position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/var(--effort-count));transform:translateX(calc(100% * var(--effort-index)));border-radius:999px;background:var(--ui-accent,#f5b316);box-shadow:0 1px 4px #0005;transition:transform .28s cubic-bezier(.3,.7,.2,1)}
+.module-effort button{position:relative;z-index:1;flex:1 1 0;min-width:0;padding:0;border:0;border-radius:999px;background:none;font:inherit;font-size:12px;white-space:nowrap;color:var(--ui-muted,#a2a6ad);cursor:pointer;transition:color .2s}
+.module-effort button:hover{color:var(--ui-text,#eef0f4)}
+.module-effort button[aria-checked=true]{color:var(--ui-accent-ink,#251800);font-weight:650}
+.module-effort button:focus-visible{outline:2px solid #9869dc;outline-offset:1px}
+.module-effort[aria-disabled] {opacity:.5}.module-effort button:disabled{cursor:not-allowed}
+@media(prefers-reduced-motion:reduce){.module-effort-pill{transition:none}}
+[data-ui-theme=warm] .module-effort{background:#efe5d5;border-color:#d8cbb8}[data-ui-theme=warm] .module-effort button:hover{color:#302a24}
+/* 设置弹窗里通用的 button 样式（底色、边框、相邻按钮的左间距）会盖住胶囊、把选中档的字压成看不见，这里一律复位（11-29） */
+.module-effort button{margin:0!important;padding:0!important;min-height:0!important;border:0!important;border-radius:999px!important;background:transparent!important;box-shadow:none!important;color:var(--ui-muted,#a2a6ad)!important;font-size:12px!important}
+.module-effort button:hover:not(:disabled){color:var(--ui-text,#eef0f4)!important}
+.module-effort button[aria-checked=true]{color:var(--ui-accent-ink,#251800)!important;font-weight:650!important}
+.module-effort-pill{background:var(--ui-accent,#f5b316)!important}
+[data-ui-theme=warm] .module-effort button:hover:not(:disabled){color:#302a24!important}
+/* 选中档用亮琥珀（S先生 2026-11-29：原来的黄太暗），不随主题变暗 */
+.module-effort-pill{background:#ffbf2f!important;box-shadow:0 0 0 1px #ffd36e,0 2px 10px #ffbf2f66!important}
+.module-effort button[aria-checked=true]{color:#241700!important;font-weight:700!important}
+.module-effort button{color:var(--ui-muted,#b3b7bd)!important}

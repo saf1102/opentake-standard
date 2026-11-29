@@ -1,3 +1,4 @@
+import {acpEffortInfo} from './acp-effort.ts';
 import platform from './platform.ts';
 import {deepseekHarnessRoute,deepseekKeyRejected,deepseekNoKey,deepseekAuthReply,deepseekAccountRejected,deepseekInvalidKeyHint,deepseekLoginHint,deepseekModelHint,deepseekSwitchHint} from './deepseek-harness.ts';
 import {execFileAsync} from './proc.ts';
@@ -77,6 +78,7 @@ async function checkHarnessSession(session:AcpResult,options:DshProbe,request:Re
    }
    const label=usingKey?'API 密钥':'DeepSeek 桌面账号';
    const models=deepseekHarnessRoute(configOptions,provider,route.model)?.models??route.models;
+   for(const model of models)if(model.id===route.model)Object.assign(model,acpEffortInfo(configOptions));
    const message=keyRejected?'已改用 DeepSeek 桌面账号':('当前使用'+label);
    return {state:'connected',...selection,models,deepseekKeyRejected:keyRejected,deepseekVerified:options.verify,message:warning+message+(options.verify?'，已验证。':'，可点「检查」验证。')};
   }catch(error){
@@ -129,7 +131,7 @@ export async function probeAcpAuthentication(executable:string,args:readonly str
   };
   const finish=(result:AuthProbeResult)=>{if(finished)return;finished=true;answer=result;clearTimeout(timeout);child.stdin?.end();terminate('SIGTERM');killTimer=setTimeout(()=>terminate('SIGKILL'),500);};
   const abort=()=>finish({state:'unknown',message:'检查已取消'});
-  const timeout=setTimeout(()=>finish({state:'unknown',message:'没查到，检查超时，请重新检查'}),options.timeoutMs??(options.verify||options.deepseek?.verify?60000:30000));
+  const timeout=setTimeout(()=>finish(answer??{state:'unknown',message:'没查到，检查超时，请重新检查'}),options.timeoutMs??(options.verify||options.deepseek?.verify?60000:30000));
   options.signal?.addEventListener('abort',abort,{once:true});
   if(options.signal?.aborted)abort();
   child.once('error',()=>{answer={state:'unknown',message:'没查到，命令行未能启动'};clean()});
@@ -168,7 +170,29 @@ export async function probeAcpAuthentication(executable:string,args:readonly str
    if(init.protocolVersion!==1){finish({state:'pending',message:'这个 ACP 版本待适配，可改用 API 密钥'});return;}
    const session=await request('session/new',{cwd,mcpServers:[]});sessionId=session.sessionId;
    if(typeof sessionId!=='string'||!sessionId){finish({state:'unknown',message:'没查到，没有返回有效会话'});return;}
-   finish(options.deepseek?await checkHarnessSession(session,options.deepseek,request,reply):options.verify?await verifyAgentReply(session,request,reply):{state:'connected',message:'已接通',...acpSessionModelInfo(session)});
+   const result=options.deepseek?await checkHarnessSession(session,options.deepseek,request,reply):options.verify?await verifyAgentReply(session,request,reply):{state:'connected' as const,message:'已接通',...acpSessionModelInfo(session)};
+   // Query each other model in this disposable session. A slow catalog must not invalidate a successful login.
+   answer=result;
+   if(result.state==='connected'&&result.models?.length){
+    const selector=Array.isArray(session.configOptions)?session.configOptions.find(o=>o?.type==='select'&&(o.category==='model'||o.id==='model')):undefined;
+    for(const model of result.models){
+     if(model.isDefault||finished)continue;
+     try{
+      let next:AcpResult;
+      if(options.deepseek){
+       const route=deepseekHarnessRoute(session.configOptions,result.deepseekRoute==='official'?'deepseek-official':'deepseek-account',model.id);
+       if(!route)continue;
+       next=await request('session/set_config_option',{sessionId,configId:route.configId,value:route.value});
+      }else if(selector){
+       next=await request('session/set_config_option',{sessionId,configId:selector.id,value:model.id});
+      }else if(acpEffortInfo(session.configOptions).efforts){
+       next=await request('session/set_model',{sessionId,modelId:model.id});
+      }else continue;
+      Object.assign(model,acpEffortInfo(next.configOptions));
+     }catch{/* Optional metadata was not advertised for this model. */}
+    }
+   }
+   finish(result);
   })().catch((error:AcpError)=>{
    if(options.deepseek?.useKey&&deepseekKeyRejected(error)){
     finish({state:'needs-login',deepseekKeyRejected:true,message:deepseekInvalidKeyHint+deepseekLoginHint});
@@ -197,7 +221,7 @@ export function acpSessionModelInfo(result:{models?:unknown;configOptions?:unkno
   return safeId(model.modelId)?[{id:model.modelId,name:typeof model.name==='string'?model.name.replace(/[\r\n\0]/g,' ').slice(0,100):model.modelId,isDefault:model.modelId===current}]:[];
  });
  if(!models.length&&Array.isArray(result.configOptions)){
-  const option=result.configOptions.find(value=>value&&typeof value==='object'&&(value as Record<string,unknown>).category==='model') as Record<string,unknown>|undefined;
+  const option=result.configOptions.find(value=>value&&typeof value==='object'&&['category','id'].some(key=>(value as Record<string,unknown>)[key]==='model')) as Record<string,unknown>|undefined;
   if(option&&Array.isArray(option.options))for(const value of option.options){
    const entries=value&&typeof value==='object'&&Array.isArray((value as Record<string,unknown>).options)?(value as {options:unknown[]}).options:[value];
    for(const item of entries){if(!item||typeof item!=='object')continue;const entry=item as Record<string,unknown>;
@@ -205,7 +229,12 @@ export function acpSessionModelInfo(result:{models?:unknown;configOptions?:unkno
    }
   }
  }
- return {models:models.slice(0,200),acpModelSelection:models.length>0};
+ const effort=acpEffortInfo(result.configOptions);
+ const currentModel=models.find(m=>m.isDefault);
+ if(currentModel)Object.assign(currentModel,effort);
+ const selectable=models.length>0;
+ if(!selectable&&effort.efforts)models.push({id:'default',name:'默认模型',isDefault:true,...effort});
+ return {models:models.slice(0,200),acpModelSelection:selectable};
 }
 
 /** CLI status commands may print an account name. Parse in memory, never return or log their raw output. */

@@ -1,3 +1,6 @@
+import {createRequire as createFontRequire} from 'node:module';
+const fontRequire=createFontRequire(import.meta.url);
+const fontRegistry=fontRequire('../../../../shared/fonts/registry.cjs');
 import {removeWithRetrySync} from '../../../../desktop/file-ops.cjs';
 // Node side of the layered film (version 2): prepares the compositor page's inputs, captures frames through it,
 // applies segment transitions and the opening / ending fades on the encoded picture, and mixes the sound tracks.
@@ -22,7 +25,8 @@ export function textPresets(style = process.env.CW_STYLE) {
   const read = file => { try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return undefined; } };
   const base = read(path.join(KIT, 'web', 'text-presets.json')) || { presets: {}, finishes: ['none'] };
   const own = style && /^[a-z0-9-]+$/.test(style) ? read(path.join(KIT, 'styles', style, 'text-presets.json')) : undefined;
-  return { presets: own?.presets || base.presets, all: { ...base.presets, ...own?.presets }, finishes: own?.finishes?.length ? [...new Set(['none', ...own.finishes])] : base.finishes, style: own ? style : undefined };
+  const mapped = rows => process.platform==='win32'?Object.fromEntries(Object.entries(rows).map(([key,value])=>[key,fontRegistry.preset(value)])):rows;
+  return { presets: mapped(own?.presets || base.presets), all: mapped({ ...base.presets, ...own?.presets }), finishes: own?.finishes?.length ? [...new Set(['none', ...own.finishes])] : base.finishes, style: own ? style : undefined };
 }
 
 /** Problems a version-2 film has against things normalizeFilm2 can't see: media lengths and preset / finish names. */
@@ -87,7 +91,7 @@ export async function composeSpec(film) {
       fonts.push({ family: preset.font, url: available.get(name), style, weight });
     }
   }
-  fs.writeFileSync(file, JSON.stringify({ film, frames, presets, fonts }));
+  fs.writeFileSync(file, JSON.stringify({ film, frames, presets, fonts, ...(process.platform==='win32'?{fontManifestSha256:fontRegistry.cacheIdentity()}:{} ) }));
   return { page: COMPOSE_PAGE, query: `spec=${encodeURIComponent(path.relative(WORK, file).split(path.sep).join('/'))}` };
 }
 

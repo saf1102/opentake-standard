@@ -239,7 +239,7 @@ export type OpenScreenHostSession = z.infer<typeof OpenScreenHostSessionSchema>
 export const OpenScreenBridgeMessageSchema = z.object({
   version: z.literal(1),
   id: z.string(),
-  type: z.enum(['ready', 'open', 'save-state', 'document-changed', 'recording-state', 'export-state', 'export-dialog', 'task-state', 'error']),
+  type: z.enum(['ready', 'open', 'save-state', 'document-changed', 'recording-state', 'export-state', 'export-dialog', 'task-state', 'agent-choice', 'error']),
   projectId: z.string(),
   documentId: z.string().optional(),
   payload: z.record(z.string(), z.unknown()).default({}),

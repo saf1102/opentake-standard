@@ -8,6 +8,8 @@ import path from 'node:path';
 import {createGeneral,findGeneral} from './general/store.ts';
 import {startFirst,stopRun,resumeRun,setGeneralRuntime,readSession} from './general/runner.ts';
 
+const fixtureTools={python:process.execPath,ffmpeg:process.execPath,ffprobe:process.execPath,chromium:process.execPath,codex:process.execPath};
+
 test('任务24：实际runner走ACP预检、共享工具、模型记录、失败和取消续做',async()=>{
  const root=fs.mkdtempSync(path.join(os.tmpdir(),'task24-acp-runner-'));
  const saved={LINK_READER_PROJECTS_DIR:process.env.LINK_READER_PROJECTS_DIR,LINKREADER_AGENT_SETTINGS_FILE:process.env.LINKREADER_AGENT_SETTINGS_FILE,LINKREADER_CONNECTION_SETTINGS_FILE:process.env.LINKREADER_CONNECTION_SETTINGS_FILE};
@@ -16,7 +18,7 @@ test('任务24：实际runner走ACP预检、共享工具、模型记录、失败
  const fake=path.join(root,'fake.cjs');
  fs.writeFileSync(fake,`process.on('SIGTERM',()=>setTimeout(()=>process.exit(0),1000));const fs=require('node:fs');const rl=require('node:readline').createInterface({input:process.stdin});const out=v=>console.log(JSON.stringify({jsonrpc:'2.0',...v}));rl.on('line',line=>{const m=JSON.parse(line);fs.appendFileSync('calls.jsonl',line+'\\n');if(m.method==='initialize')out({id:m.id,result:{protocolVersion:1}});else if(m.method==='session/new')out({id:m.id,result:{sessionId:'fixture-session',models:{currentModelId:'real-default',availableModels:[{modelId:'real-default',name:'Default'}]}}});else if(m.method==='session/prompt'){fs.writeFileSync('prompt.txt',m.params.prompt[0].text);out({method:'session/update',params:{sessionId:'fixture-session',update:{sessionUpdate:'plan',entries:[]}}});if(process.env.TEST_MODE==='error')out({id:m.id,error:{code:403,message:'当前订阅不含此模型 email=private@example.org'}});else setInterval(()=>{},1000);}else if(m.method==='session/cancel')fs.writeFileSync('cancelled','yes');});`);
  let mode='error',checks=0,renders=0;
- setGeneralRuntime({creationTools:async()=>{checks++;return undefined},resolveCodex:async()=>({agent:'kimi',transport:'acp',method:'cli',executable:process.execPath,args:[fake],model:'default',effort:'medium'}),baseEnv:()=>({PATH:process.env.PATH,TEST_MODE:mode}),agentReview:false,render:async()=>{renders++;throw Error('不应渲染')}});
+ setGeneralRuntime({creationTools:async()=>{checks++;return fixtureTools},resolveCodex:async()=>({agent:'kimi',transport:'acp',method:'cli',executable:process.execPath,args:[fake],model:'default',effort:'medium'}),baseEnv:()=>({PATH:process.env.PATH,TEST_MODE:mode}),agentReview:false,render:async()=>{renders++;throw Error('不应渲染')}});
  const wait=async(id:string,condition:()=>boolean)=>{for(let i=0;i<200;i++){if(condition())return;await new Promise(r=>setTimeout(r,20));}throw Error(`等待超时：${findGeneral(id).project.run?.state}`)};
  const fresh=()=>createGeneral({styleId:'whiteboard',settings:{length:15,aspect:'16:9'},inputs:{kind:'topic',text:'同题15秒模拟，不能调用真实模型'},agent:{agent:'kimi',model:'default',effort:'medium'}},'测试').project.id;
  let active:string|undefined;
@@ -55,7 +57,7 @@ if(process.env.BUSY_AGENT==='codex'){
 `,{mode:0o755});
  const codexFixture=fakeNodeCli(path.join(root,'codex-fixture'),fs.readFileSync(fake,'utf8'));
  let mode='always',agent:'kimi'|'codex'='kimi',resolved=0;
- setGeneralRuntime({busyRetryDelayMs:150,creationTools:async()=>undefined,resolveCodex:async()=>{resolved++;return {agent,...(agent==='kimi'?{transport:'acp' as const,args:[fake],executable:process.execPath}:{executable:codexFixture}),method:'cli',model:'default',effort:'medium'}},baseEnv:()=>({PATH:process.env.PATH,BUSY_MODE:mode,BUSY_AGENT:agent}),agentReview:false,render:async()=>{throw Error('不应渲染')}});
+ setGeneralRuntime({busyRetryDelayMs:150,creationTools:async()=>({...fixtureTools,codex:codexFixture}),resolveCodex:async()=>{resolved++;return {agent,...(agent==='kimi'?{transport:'acp' as const,args:[fake],executable:process.execPath}:{executable:codexFixture}),method:'cli',model:'default',effort:'medium'}},baseEnv:()=>({PATH:process.env.PATH,BUSY_MODE:mode,BUSY_AGENT:agent}),agentReview:false,render:async()=>{throw Error('不应渲染')}});
  const wait=async(id:string,condition:()=>boolean)=>{for(let i=0;i<300;i++){if(condition())return;await new Promise(r=>setTimeout(r,20))}throw Error(`等待超时：${findGeneral(id).project.run?.state}`)};
  const fresh=()=>createGeneral({styleId:'whiteboard',settings:{length:15,aspect:'16:9'},inputs:{kind:'topic',text:'模型繁忙模拟'},agent:{agent,model:'default',effort:'medium'}},'测试').project.id;
  let active:string|undefined;
@@ -104,7 +106,7 @@ test('任务24修复二：真实runner保留空回应分类与检查点，不伪
  const fake=path.join(root,'empty.cjs');
  fs.writeFileSync(fake,`const fs=require('node:fs'),rl=require('node:readline').createInterface({input:process.stdin});const out=v=>console.log(JSON.stringify({jsonrpc:'2.0',...v}));rl.on('line',line=>{const m=JSON.parse(line);if(m.method==='initialize')out({id:m.id,result:{protocolVersion:1}});else if(m.method==='session/new')out({id:m.id,result:{sessionId:'empty-session'}});else if(m.method==='session/prompt'){fs.appendFileSync('prompt-count','1');out({id:m.id,result:{stopReason:'end_turn'}})}});`);
  let renders=0;
- setGeneralRuntime({creationTools:async()=>undefined,resolveCodex:async()=>({agent:'kimi',transport:'acp',method:'cli',executable:process.execPath,args:[fake],model:'default',effort:'medium'}),baseEnv:()=>({PATH:process.env.PATH}),agentReview:false,render:async()=>{renders++;throw Error('不得渲染')}});
+ setGeneralRuntime({creationTools:async()=>fixtureTools,resolveCodex:async()=>({agent:'kimi',transport:'acp',method:'cli',executable:process.execPath,args:[fake],model:'default',effort:'medium'}),baseEnv:()=>({PATH:process.env.PATH}),agentReview:false,render:async()=>{renders++;throw Error('不得渲染')}});
  const {getConnectionConfig}=await import('./agent-connections.ts');const {isLive}=await import('./general/runner.ts');
  const id=createGeneral({styleId:'whiteboard',settings:{length:15,aspect:'16:9'},inputs:{kind:'topic',text:'空回应测试，不调用真实模型'},agent:{agent:'kimi',model:'default',effort:'medium'}},'测试').project.id;
  try{

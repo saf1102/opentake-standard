@@ -1,3 +1,6 @@
+import {screenAgentInfo} from '../../../../shared/screen-agent';
+import type {ConnectionView} from '../../../../shared/agent-connections';
+import type {AgentChoice,AgentSettingsView} from '../../../../src/studio/agent-settings';
 import { installBridgeEdition } from "./bridge-edition";
 import { compatibleOpenScreenDocument } from "../../../../shared/openscreen-compat";
 import { prepareSavedScreenExport } from "../../../../shared/openscreen-export-request";
@@ -901,53 +904,26 @@ export async function installLinkReaderBridge() {
 		return { assetId, document: saved.document };
 	};
 
-	// LinkReader deliberately exposes one already-authenticated provider here:
-	// the local Codex CLI owned by the 3010 service. The upstream provider
-	// settings remain outside this embedded product surface, so OpenScreen never
-	// asks users to configure a second set of model credentials.
-	const codexSnapshot = {
-		config: {
-			provider: "codex",
-			model: "Codex",
-			reasoningEffort: "medium",
-			allowAgentEdits: writable,
-		},
-		connectedProviders: ["codex"],
-		availableProviders: [{ id: "codex", label: "本机 Codex", authKind: "codex" }],
-		credentialSummary: [
-			{
-				providerId: "codex",
-				connected: true,
-				authKind: "codex",
-				credentialKind: "codex",
-			},
-		],
-	};
+	// Same effective choice as the host job: a project override takes precedence over the module default.
 	const hostAgentSnapshot = async () => {
-		const { settings } = await api<{
-			settings: { modules: { screenEditing: { model: string; effort: string } } };
-		}>("/api/editor/agent-settings");
-		return {
-			...codexSnapshot,
-			config: {
-				...codexSnapshot.config,
-				model: settings.modules.screenEditing.model,
-				reasoningEffort: settings.modules.screenEditing.effort,
-			},
-		};
+		const [view, project] = await Promise.all([
+			api<AgentSettingsView>("/api/editor/agent-settings"),
+			api<{choices:{screenEditing?:AgentChoice}}>(`/api/editor/projects/${encodeURIComponent(projectId)}/agent-choices/screen`),
+		]);
+		const choice = project.choices.screenEditing ?? view.settings.modules.screenEditing;
+		const connection = await api<ConnectionView>(`/api/editor/agent-connections/${encodeURIComponent(choice.agent || "codex")}`);
+		const host = screenAgentInfo(choice,connection,view.catalog);
+		return {config:{provider:host.provider,model:host.model,reasoningEffort:host.effort,allowAgentEdits:writable,host},
+			connectedProviders:host.connected?[host.provider]:[],
+			availableProviders:[{id:host.provider,label:host.providerName,authKind:connection.mode}],
+			credentialSummary:[{providerId:host.provider,connected:host.connected,authKind:connection.mode}]};
 	};
 	ai.llmGetSnapshot = hostAgentSnapshot;
-	ai.llmSetConfig = async () => ({
-		success: false,
-		error: "请在工作台首页的 Agent 设置中修改录屏编辑模型",
-	});
-	ai.llmSetApiKey = async () => ({
-		success: false,
-		error: "LinkReader 使用宿主机 Codex，无需设置 API Key",
-	});
-	ai.llmRemoveApiKey = async () => ({ success: false, error: "LinkReader 使用宿主机 Codex" });
-	ai.llmDisconnect = async () => ({ success: false, snapshot: codexSnapshot });
+	const changeInHost = async () => ({success:false,error:"请在工作台内更换录屏智能体"});
+	ai.llmSetConfig = ai.llmSetApiKey = ai.llmRemoveApiKey = changeInHost;
+	ai.llmDisconnect = async () => ({success:false,snapshot:await hostAgentSnapshot()});
 	ai.llmListProviderModels = async () => ({ models: [(await hostAgentSnapshot()).config.model] });
+	window.addEventListener("opentake:change-screen-agent",()=>bridgeMessage("agent-choice"));
 	ai.chatListSessions = async (documentId: string) => api(`${codexChatBase(documentId)}/sessions`);
 	ai.chatCreateSession = async (documentId: string, title?: string) =>
 		api(`${codexChatBase(documentId)}/sessions`, {
@@ -968,11 +944,11 @@ export async function installLinkReaderBridge() {
 			method: "DELETE",
 		});
 	ai.chatRun = async (documentId: string, sessionId: string, message: string, value?: unknown) => {
-		if (!writable) return { success: false, error: "当前工程为只读，Codex 不能应用编辑" };
+		if (!writable) return { success: false, error: "当前工程为只读，智能体不能应用编辑" };
 		const document = documentSchema.parse(value);
 		bridgeMessage("task-state", {
 			task: "codex",
-			label: "Codex 正在理解工程并生成编辑操作…",
+			label: "智能体正在理解工程并生成编辑操作…",
 			documentId,
 		});
 		try {
@@ -990,8 +966,8 @@ export async function installLinkReaderBridge() {
 			bridgeMessage("task-state", {
 				task: "codex",
 				label: result.operations.length
-					? `Codex 已生成 ${result.operations.length} 项可撤销编辑`
-					: "Codex 已完成分析",
+					? `智能体已生成 ${result.operations.length} 项可撤销编辑`
+					: "智能体已完成分析",
 				documentId,
 			});
 			return { ...result, document: next };

@@ -4,7 +4,7 @@
   {
    "id": "crayon-book",
    "name_zh": "蜡笔儿童绘本",
-   "description_zh": "月亮失眠了，小女孩爬上屋顶给它唱摇篮曲。",
+   "description_zh": "小刺猬在蜡笔画的雨里撑起一片大叶子当伞。",
    "category_zh": "手绘与绘画",
    "input_type": "topic",
    "user_provides": {
@@ -18,7 +18,7 @@
     "睡前故事",
     "儿童启蒙"
    ],
-   "attribution": "Preview/poster from “The Moon Can't Sleep”, a Lemo-Opuscar demo film by LemoLab (https://github.com/lemomo-ai/lemo-opuscar), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: trimmed to 6 s (28.5–34.5 s), downscaled to 640 px, 15 fps, re-encoded H.264 without audio; poster = one frame at 32.5 s, downscaled.",
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt adapted from Lemo-Opuscar by LemoLab (MIT, https://github.com/lemomo-ai/lemo-opuscar, version 3961ddb).",
    "third_party_in_preview": [],
    "preview": "/styles/crayon-book.mp4",
    "poster": "/styles/crayon-book.jpg"
@@ -26,7 +26,7 @@
   {
    "id": "watercolor",
    "name_zh": "水彩笔刷",
-   "description_zh": "跟着降雨从澳洲红色腹地一路画到绿色海岸，一镜到底。",
+   "description_zh": "水彩一层层晕开，一群候鸟飞过湿地的清晨。",
    "category_zh": "手绘与绘画",
    "input_type": "topic",
    "user_provides": {
@@ -40,7 +40,7 @@
     "旅行",
     "科普讲解"
    ],
-   "attribution": "Preview/poster from “Follow the Rain”, a Lemo-Opuscar demo film by LemoLab (https://github.com/lemomo-ai/lemo-opuscar), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: trimmed to 6 s (64.5–70.5 s), downscaled to 640 px, 15 fps, re-encoded H.264 without audio; poster = one frame at 68.16 s, downscaled.",
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt adapted from Lemo-Opuscar by LemoLab (MIT, https://github.com/lemomo-ai/lemo-opuscar, version 3961ddb).",
    "third_party_in_preview": [],
    "preview": "/styles/watercolor.mp4",
    "poster": "/styles/watercolor.jpg"
@@ -48,7 +48,7 @@
   {
    "id": "ink-wash",
    "name_zh": "中国水墨",
-   "description_zh": "侠客踏水过江，一剑断流。",
+   "description_zh": "墨色晕开，一叶扁舟穿过雾里的山峡。",
    "category_zh": "手绘与绘画",
    "input_type": "topic",
    "user_provides": {
@@ -62,7 +62,7 @@
     "文化品牌",
     "诗词"
    ],
-   "attribution": "Preview/poster from “The Swordsman and the River”, a Lemo-Opuscar demo film by LemoLab (https://github.com/lemomo-ai/lemo-opuscar), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: trimmed to 6 s (26–32 s), downscaled to 640 px, 15 fps, re-encoded H.264 without audio; poster = one frame at 31 s, downscaled.",
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt adapted from Lemo-Opuscar by LemoLab (MIT, https://github.com/lemomo-ai/lemo-opuscar, version 3961ddb).",
    "third_party_in_preview": [],
    "preview": "/styles/ink-wash.mp4",
    "poster": "/styles/ink-wash.jpg"
@@ -70,7 +70,7 @@
   {
    "id": "impasto",
    "name_zh": "油画厚涂",
-   "description_zh": "灰色雨中广场，第一把红伞撑开，圆舞曲把整个广场刷上颜色。",
+   "description_zh": "厚涂的笔触里，一片向日葵田在风里起伏。",
    "category_zh": "手绘与绘画",
    "input_type": "topic",
    "user_provides": {
@@ -84,7 +84,7 @@
     "艺术文化",
     "情感广告"
    ],
-   "attribution": "Preview/poster from “The Colour of Rain”, a Lemo-Opuscar demo film by LemoLab (https://github.com/lemomo-ai/lemo-opuscar), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: trimmed to 6 s (19.5–25.5 s), downscaled to 640 px, 15 fps, re-encoded H.264 without audio; poster = one frame at 24.5 s, downscaled.",
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt adapted from Lemo-Opuscar by LemoLab (MIT, https://github.com/lemomo-ai/lemo-opuscar, version 3961ddb).",
    "third_party_in_preview": [],
    "preview": "/styles/impasto.mp4",
    "poster": "/styles/impasto.jpg"
@@ -92,7 +92,7 @@
   {
    "id": "one-line",
    "name_zh": "一笔画",
-   "description_zh": "一根不离纸的线画完一个人的一生，再把笔交给孩子。",
+   "description_zh": "一根线不断开，从一颗种子画到一棵树，再画成一座房子。",
    "category_zh": "手绘与绘画",
    "input_type": "topic",
    "user_provides": {
@@ -106,7 +106,7 @@
     "人生节点",
     "极简广告"
    ],
-   "attribution": "Preview/poster from “The Line That Never Lifted”, a Lemo-Opuscar demo film by LemoLab (https://github.com/lemomo-ai/lemo-opuscar), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: trimmed to 6 s (16–22 s), downscaled to 640 px, 15 fps, re-encoded H.264 without audio; poster = one frame at 19.5 s, downscaled.",
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt adapted from Lemo-Opuscar by LemoLab (MIT, https://github.com/lemomo-ai/lemo-opuscar, version 3961ddb).",
    "third_party_in_preview": [],
    "preview": "/styles/one-line.mp4",
    "poster": "/styles/one-line.jpg"
@@ -114,7 +114,7 @@
   {
    "id": "whiteboard",
    "name_zh": "白板讲解",
-   "description_zh": "手机怎么知道你在哪：GPS、原子钟，和相对论每天多出的 38 微秒。",
+   "description_zh": "马克笔在白板上画出光合作用：太阳、叶子、箭头和一个公式。",
    "category_zh": "手绘与绘画",
    "input_type": "topic",
    "user_provides": {
@@ -128,7 +128,7 @@
     "网课",
     "科学"
    ],
-   "attribution": "Preview/poster from “Einstein in Your Pocket”, a Lemo-Opuscar demo film by LemoLab (https://github.com/lemomo-ai/lemo-opuscar), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: trimmed to 6 s (52–58 s), downscaled to 640 px, 15 fps, re-encoded H.264 without audio; poster = one frame at 55.5 s, downscaled.",
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt adapted from Lemo-Opuscar by LemoLab (MIT, https://github.com/lemomo-ai/lemo-opuscar, version 3961ddb).",
    "third_party_in_preview": [],
    "preview": "/styles/whiteboard.mp4",
    "poster": "/styles/whiteboard.jpg"
@@ -136,7 +136,7 @@
   {
    "id": "urban-sketch",
    "name_zh": "钢笔淡彩",
-   "description_zh": "公园只是一张钢笔速写，风把草帽吹到哪里，哪里才有颜色。",
+   "description_zh": "钢笔线勾出街角咖啡馆，淡彩慢慢铺上去。",
    "category_zh": "手绘与绘画",
    "input_type": "topic",
    "user_provides": {
@@ -150,15 +150,125 @@
     "建筑",
     "生活方式品牌"
    ],
-   "attribution": "Preview/poster from “Where the Wind Went”, a Lemo-Opuscar demo film by LemoLab (https://github.com/lemomo-ai/lemo-opuscar), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: trimmed to 6 s (8–14 s), downscaled to 640 px, 15 fps, re-encoded H.264 without audio; poster = one frame at 11 s, downscaled.",
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt adapted from Lemo-Opuscar by LemoLab (MIT, https://github.com/lemomo-ai/lemo-opuscar, version 3961ddb).",
    "third_party_in_preview": [],
    "preview": "/styles/urban-sketch.mp4",
    "poster": "/styles/urban-sketch.jpg"
   },
   {
+   "id": "chalk-lesson",
+   "name_zh": "黑板粉笔课",
+   "description_zh": "月亮为什么总是同一面朝着地球：它自转一圈的时间，正好等于绕地球一圈。",
+   "category_zh": "手绘与绘画",
+   "input_type": "topic",
+   "user_provides": {
+    "summary_zh": "一段文案或一个主题",
+    "own_video": "no",
+    "script_or_topic": "required",
+    "voice_over": "可选：用户自录或默认 TTS"
+   },
+   "uses": [
+    "科普讲解",
+    "网课",
+    "儿童启蒙"
+   ],
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt and text presets written by OpenTake.",
+   "third_party_in_preview": [],
+   "preview": "/styles/chalk-lesson.mp4",
+   "poster": "/styles/chalk-lesson.jpg"
+  },
+  {
+   "id": "sketch-notes",
+   "name_zh": "手绘笔记",
+   "description_zh": "番茄工作法：专注 25 分钟，休息 5 分钟，做完四轮再长休一次。",
+   "category_zh": "手绘与绘画",
+   "input_type": "topic",
+   "user_provides": {
+    "summary_zh": "一段文案或一个主题",
+    "own_video": "no",
+    "script_or_topic": "required",
+    "voice_over": "可选：用户自录或默认 TTS"
+   },
+   "uses": [
+    "讲解",
+    "网课",
+    "教程"
+   ],
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt and text presets written by OpenTake.",
+   "third_party_in_preview": [],
+   "preview": "/styles/sketch-notes.mp4",
+   "poster": "/styles/sketch-notes.jpg"
+  },
+  {
+   "id": "tablet-sketch",
+   "name_zh": "平板手绘讲解",
+   "description_zh": "一杯咖啡从豆子到杯子：烘焙、研磨、萃取三步。",
+   "category_zh": "手绘与绘画",
+   "input_type": "topic",
+   "user_provides": {
+    "summary_zh": "一段文案或一个主题",
+    "own_video": "no",
+    "script_or_topic": "required",
+    "voice_over": "可选：用户自录或默认 TTS"
+   },
+   "uses": [
+    "流程讲解",
+    "网课",
+    "餐饮"
+   ],
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt and text presets written by OpenTake.",
+   "third_party_in_preview": [],
+   "preview": "/styles/tablet-sketch.mp4",
+   "poster": "/styles/tablet-sketch.jpg"
+  },
+  {
+   "id": "marker-paper",
+   "name_zh": "马克笔速写",
+   "description_zh": "城市热岛：柏油和水泥白天吸热、晚上放热，城里比郊外更热。",
+   "category_zh": "手绘与绘画",
+   "input_type": "topic",
+   "user_provides": {
+    "summary_zh": "一段文案或一个主题",
+    "own_video": "no",
+    "script_or_topic": "required",
+    "voice_over": "可选：用户自录或默认 TTS"
+   },
+   "uses": [
+    "讲解",
+    "气候与科学",
+    "社交短视频"
+   ],
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt and text presets written by OpenTake.",
+   "third_party_in_preview": [],
+   "preview": "/styles/marker-paper.mp4",
+   "poster": "/styles/marker-paper.jpg"
+  },
+  {
+   "id": "colored-pencil",
+   "name_zh": "彩铅自然绘本",
+   "description_zh": "蒲公英的种子，靠一把小伞随风飞到远方。",
+   "category_zh": "手绘与绘画",
+   "input_type": "topic",
+   "user_provides": {
+    "summary_zh": "一段文案或一个主题",
+    "own_video": "no",
+    "script_or_topic": "required",
+    "voice_over": "可选：用户自录或默认 TTS"
+   },
+   "uses": [
+    "绘本",
+    "自然纪录片",
+    "儿童启蒙"
+   ],
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt and text presets written by OpenTake.",
+   "third_party_in_preview": [],
+   "preview": "/styles/colored-pencil.mp4",
+   "poster": "/styles/colored-pencil.jpg"
+  },
+  {
    "id": "shadow-puppet",
    "name_zh": "皮影戏",
-   "description_zh": "十日炙烤大地，后羿张弓射日。",
+   "description_zh": "灯幕后皮影书生骑马过桥，桥下水纹晃动。",
    "category_zh": "东方传统",
    "input_type": "topic",
    "user_provides": {
@@ -172,7 +282,7 @@
     "文化遗产",
     "节日"
    ],
-   "attribution": "Preview/poster from “Hou Yi Shoots the Suns”, a Lemo-Opuscar demo film by LemoLab (https://github.com/lemomo-ai/lemo-opuscar), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: trimmed to 6 s (20–26 s), downscaled to 640 px, 15 fps, re-encoded H.264 without audio; poster = one frame at 23 s, downscaled.",
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt adapted from Lemo-Opuscar by LemoLab (MIT, https://github.com/lemomo-ai/lemo-opuscar, version 3961ddb).",
    "third_party_in_preview": [],
    "preview": "/styles/shadow-puppet.mp4",
    "poster": "/styles/shadow-puppet.jpg"
@@ -180,7 +290,7 @@
   {
    "id": "ukiyoe",
    "name_zh": "浮世绘",
-   "description_zh": "旅人走向远山，每个镜头都是一幅版画；巨浪是高潮，结尾是远山与整幅画轴拉远。",
+   "description_zh": "雪后的山路上，旅人撑伞走过一座木桥。",
    "category_zh": "东方传统",
    "input_type": "topic",
    "user_provides": {
@@ -194,7 +304,7 @@
     "日本文化",
     "诗词"
    ],
-   "attribution": "Preview/poster from “Toward the Mountain”, a Lemo-Opuscar demo film by LemoLab (https://github.com/lemomo-ai/lemo-opuscar), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: trimmed to 6 s (24.5–30.5 s), downscaled to 640 px, 15 fps, re-encoded H.264 without audio; poster = one frame at 29 s, downscaled.",
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt adapted from Lemo-Opuscar by LemoLab (MIT, https://github.com/lemomo-ai/lemo-opuscar, version 3961ddb).",
    "third_party_in_preview": [],
    "preview": "/styles/ukiyoe.mp4",
    "poster": "/styles/ukiyoe.jpg"
@@ -202,7 +312,7 @@
   {
    "id": "papercut-red",
    "name_zh": "红色窗花剪纸",
-   "description_zh": "除夕年兽进村，小女孩剪出的大窗花照亮全村，把它吓跑。",
+   "description_zh": "一把剪刀沿折线剪开红纸，展开成锦鲤和福字。",
    "category_zh": "东方传统",
    "input_type": "topic",
    "user_provides": {
@@ -216,7 +326,7 @@
     "节日祝福",
     "民间故事"
    ],
-   "attribution": "Preview/poster from “Nian Comes to Town”, a Lemo-Opuscar demo film by LemoLab (https://github.com/lemomo-ai/lemo-opuscar), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: trimmed to 6 s (26–32 s), downscaled to 640 px, 15 fps, re-encoded H.264 without audio; poster = one frame at 30.6 s, downscaled.",
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt adapted from Lemo-Opuscar by LemoLab (MIT, https://github.com/lemomo-ai/lemo-opuscar, version 3961ddb).",
    "third_party_in_preview": [],
    "preview": "/styles/papercut-red.mp4",
    "poster": "/styles/papercut-red.jpg"
@@ -224,7 +334,7 @@
   {
    "id": "paper-lantern",
    "name_zh": "纸雕灯影",
-   "description_zh": "一枚月饼讲中秋的团圆与思念，纸雕灯箱层层透光。",
+   "description_zh": "层层纸雕亮起暖灯，一条老街在夜里透出光来。",
    "category_zh": "东方传统",
    "input_type": "topic",
    "user_provides": {
@@ -238,7 +348,7 @@
     "礼品品牌",
     "文化故事"
    ],
-   "attribution": "Preview/poster from “A Mooncake's Longing”, a Lemo-Opuscar demo film by LemoLab (https://github.com/lemomo-ai/lemo-opuscar), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: trimmed to 6 s (57–63 s), downscaled to 640 px, 15 fps, re-encoded H.264 without audio; poster = one frame at 60.9 s, downscaled.",
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt adapted from Lemo-Opuscar by LemoLab (MIT, https://github.com/lemomo-ai/lemo-opuscar, version 3961ddb).",
    "third_party_in_preview": [],
    "preview": "/styles/paper-lantern.mp4",
    "poster": "/styles/paper-lantern.jpg"
@@ -246,7 +356,7 @@
   {
    "id": "risograph",
    "name_zh": "Risograph 孔版印刷",
-   "description_zh": "周日早晨骑车穿过城市：面包店、公园、河边，每到一处加一版油墨，最后三版套印。",
+   "description_zh": "两色孔版印出一张独立书店的周末市集海报，套色微微错位。",
    "category_zh": "印刷与版画",
    "input_type": "topic",
    "user_provides": {
@@ -260,7 +370,7 @@
     "独立杂志",
     "生活方式"
    ],
-   "attribution": "Preview/poster from “Sunday Ride”, a Lemo-Opuscar demo film by LemoLab (https://github.com/lemomo-ai/lemo-opuscar), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: trimmed to 6 s (23–29 s), downscaled to 640 px, 15 fps, re-encoded H.264 without audio; poster = one frame at 26 s, downscaled.",
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt adapted from Lemo-Opuscar by LemoLab (MIT, https://github.com/lemomo-ai/lemo-opuscar, version 3961ddb).",
    "third_party_in_preview": [],
    "preview": "/styles/risograph.mp4",
    "poster": "/styles/risograph.jpg"
@@ -268,7 +378,7 @@
   {
    "id": "halftone-dossier",
    "name_zh": "复古半调案卷",
-   "description_zh": "橘猫胖橘被立案审查：测试重力、凌晨跑酷，最后无罪释放。",
+   "description_zh": "网点印刷的案卷里，一只柴犬的「通缉令」被盖上了章。",
    "category_zh": "印刷与版画",
    "input_type": "topic",
    "user_provides": {
@@ -282,7 +392,7 @@
     "宠物",
     "社交短视频"
    ],
-   "attribution": "Preview/poster from “Case File: Chubby”, a Lemo-Opuscar demo film by LemoLab (https://github.com/lemomo-ai/lemo-opuscar), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: trimmed to 6 s (7.5–13.5 s), downscaled to 640 px, 15 fps, re-encoded H.264 without audio; poster = one frame at 9.5 s, downscaled.",
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt adapted from Lemo-Opuscar by LemoLab (MIT, https://github.com/lemomo-ai/lemo-opuscar, version 3961ddb).",
    "third_party_in_preview": [],
    "preview": "/styles/halftone-dossier.mp4",
    "poster": "/styles/halftone-dossier.jpg"
@@ -290,7 +400,7 @@
   {
    "id": "woodcut",
    "name_zh": "木刻版画",
-   "description_zh": "村子用一整个冬天铸一口钟，钟声第一次响起，雪停了。",
+   "description_zh": "刀痕分明的木刻里，渔民在晨光中收网。",
    "category_zh": "印刷与版画",
    "input_type": "topic",
    "user_provides": {
@@ -304,7 +414,7 @@
     "手作品牌",
     "图书宣传"
    ],
-   "attribution": "Preview/poster from “The Bell Founder”, a Lemo-Opuscar demo film by LemoLab (https://github.com/lemomo-ai/lemo-opuscar), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: trimmed to 6 s (36–42 s), downscaled to 640 px, 15 fps, re-encoded H.264 without audio; poster = one frame at 39 s, downscaled.",
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt adapted from Lemo-Opuscar by LemoLab (MIT, https://github.com/lemomo-ai/lemo-opuscar, version 3961ddb).",
    "third_party_in_preview": [],
    "preview": "/styles/woodcut.mp4",
    "poster": "/styles/woodcut.jpg"
@@ -312,7 +422,7 @@
   {
    "id": "engraving",
    "name_zh": "铜版画",
-   "description_zh": "一张博物志图版自己刻出来：雕刀推开铜版，蜜蜂一线线成形，最后手工水彩上色。",
+   "description_zh": "细密排线刻出一台蒸汽机，齿轮一一标注。",
    "category_zh": "印刷与版画",
    "input_type": "topic",
    "user_provides": {
@@ -326,7 +436,7 @@
     "科普讲解",
     "品牌传承"
    ],
-   "attribution": "Preview/poster from “The Honeybee, Plate VII”, a Lemo-Opuscar demo film by LemoLab (https://github.com/lemomo-ai/lemo-opuscar), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: trimmed to 6 s (28–34 s), downscaled to 640 px, 15 fps, re-encoded H.264 without audio; poster = one frame at 31.5 s, downscaled.",
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt adapted from Lemo-Opuscar by LemoLab (MIT, https://github.com/lemomo-ai/lemo-opuscar, version 3961ddb).",
    "third_party_in_preview": [],
    "preview": "/styles/engraving.mp4",
    "poster": "/styles/engraving.jpg"
@@ -334,7 +444,7 @@
   {
    "id": "silkscreen-poster",
    "name_zh": "丝印旅行海报",
-   "description_zh": "三条步道各一张丝印海报，一色一刮印出来，再沿山脊一镜到底从正午爬到黄昏。",
+   "description_zh": "平涂的丝印海报：缆车驶向雪山，山顶写着度假地的名字。",
    "category_zh": "印刷与版画",
    "input_type": "topic",
    "user_provides": {
@@ -348,15 +458,103 @@
     "旅游",
     "活动海报"
    ],
-   "attribution": "Preview/poster from “Three Trails”, a Lemo-Opuscar demo film by LemoLab (https://github.com/lemomo-ai/lemo-opuscar), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: trimmed to 6 s (19.5–25.5 s), downscaled to 640 px, 15 fps, re-encoded H.264 without audio; poster = one frame at 24 s, downscaled.",
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt adapted from Lemo-Opuscar by LemoLab (MIT, https://github.com/lemomo-ai/lemo-opuscar, version 3961ddb).",
    "third_party_in_preview": [],
    "preview": "/styles/silkscreen-poster.mp4",
    "poster": "/styles/silkscreen-poster.jpg"
   },
   {
+   "id": "gilded-manuscript",
+   "name_zh": "金箔手抄本",
+   "description_zh": "在印刷术出现以前，一本书要靠人一笔一笔抄很久。",
+   "category_zh": "印刷与版画",
+   "input_type": "topic",
+   "user_provides": {
+    "summary_zh": "一段文案或一个主题",
+    "own_video": "no",
+    "script_or_topic": "required",
+    "voice_over": "可选：用户自录或默认 TTS"
+   },
+   "uses": [
+    "历史故事",
+    "文化遗产",
+    "图书宣传"
+   ],
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt and text presets written by OpenTake.",
+   "third_party_in_preview": [],
+   "preview": "/styles/gilded-manuscript.mp4",
+   "poster": "/styles/gilded-manuscript.jpg"
+  },
+  {
+   "id": "scratchboard",
+   "name_zh": "刮版画",
+   "description_zh": "一条老街从清晨醒来：开门、生火、叫卖。",
+   "category_zh": "印刷与版画",
+   "input_type": "topic",
+   "user_provides": {
+    "summary_zh": "一段文案或一个主题",
+    "own_video": "no",
+    "script_or_topic": "required",
+    "voice_over": "可选：用户自录或默认 TTS"
+   },
+   "uses": [
+    "文化故事",
+    "文化遗产",
+    "故事短片"
+   ],
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt and text presets written by OpenTake.",
+   "third_party_in_preview": [],
+   "preview": "/styles/scratchboard.mp4",
+   "poster": "/styles/scratchboard.jpg"
+  },
+  {
+   "id": "pop-art",
+   "name_zh": "波普艺术",
+   "description_zh": "周末大促，全场五折，只限今天！",
+   "category_zh": "印刷与版画",
+   "input_type": "topic",
+   "user_provides": {
+    "summary_zh": "一段文案或一个主题",
+    "own_video": "no",
+    "script_or_topic": "required",
+    "voice_over": "可选：用户自录或默认 TTS"
+   },
+   "uses": [
+    "复古广告",
+    "活动海报",
+    "社交短视频"
+   ],
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt and text presets written by OpenTake.",
+   "third_party_in_preview": [],
+   "preview": "/styles/pop-art.mp4",
+   "poster": "/styles/pop-art.jpg"
+  },
+  {
+   "id": "vintage-collage",
+   "name_zh": "复古拼贴",
+   "description_zh": "一张旧明信片，从上海寄到巴黎，走了四十天。",
+   "category_zh": "印刷与版画",
+   "input_type": "topic",
+   "user_provides": {
+    "summary_zh": "一段文案或一个主题",
+    "own_video": "no",
+    "script_or_topic": "required",
+    "voice_over": "可选：用户自录或默认 TTS"
+   },
+   "uses": [
+    "旅行",
+    "怀旧",
+    "独立杂志"
+   ],
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt and text presets written by OpenTake.",
+   "third_party_in_preview": [],
+   "preview": "/styles/vintage-collage.mp4",
+   "poster": "/styles/vintage-collage.jpg"
+  },
+  {
    "id": "swiss-motion",
    "name_zh": "瑞士动态排版",
-   "description_zh": "一张音乐会海报按瑞士设计的五条规则自己排版，第五条是只打破一条。",
+   "description_zh": "网格先立起来，大数字和黑条按拍落位，只有那块红色不守规矩。",
    "category_zh": "图形与排版",
    "input_type": "topic",
    "user_provides": {
@@ -370,7 +568,7 @@
     "活动",
     "设计教学"
    ],
-   "attribution": "Preview/poster from “Five Rules for a Poster”, a Lemo-Opuscar demo film by LemoLab (https://github.com/lemomo-ai/lemo-opuscar), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: trimmed to 6 s (27–33 s), downscaled to 640 px, 15 fps, re-encoded H.264 without audio; poster = one frame at 31.68 s, downscaled.",
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt adapted from Lemo-Opuscar by LemoLab (MIT, https://github.com/lemomo-ai/lemo-opuscar, version 3961ddb).",
    "third_party_in_preview": [],
    "preview": "/styles/swiss-motion.mp4",
    "poster": "/styles/swiss-motion.jpg"
@@ -378,7 +576,7 @@
   {
    "id": "spy-titles",
    "name_zh": "60s 间谍片头",
-   "description_zh": "虚构 1964 年间谍片的片头：追一把被偷的钥匙，几何碎片最后拼成片名。",
+   "description_zh": "剪纸人影提着黄色手提箱，踩着片头字幕搭成的台阶往上跑。",
    "category_zh": "图形与排版",
    "input_type": "topic",
    "user_provides": {
@@ -392,7 +590,7 @@
     "活动开场",
     "预告片"
    ],
-   "attribution": "Preview/poster from “The Velvet Cipher”, a Lemo-Opuscar demo film by LemoLab (https://github.com/lemomo-ai/lemo-opuscar), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: trimmed to 6 s (24.5–30.5 s), downscaled to 640 px, 15 fps, re-encoded H.264 without audio; poster = one frame at 27.6 s, downscaled.",
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt adapted from Lemo-Opuscar by LemoLab (MIT, https://github.com/lemomo-ai/lemo-opuscar, version 3961ddb).",
    "third_party_in_preview": [],
    "preview": "/styles/spy-titles.mp4",
    "poster": "/styles/spy-titles.jpg"
@@ -400,7 +598,7 @@
   {
    "id": "art-deco",
    "name_zh": "装饰艺术",
-   "description_zh": "1930 年的大饭店，门童赶在午夜前把一封信送上顶楼。",
+   "description_zh": "金色扇形光芒层层展开，一家新酒店的开幕请柬亮了出来。",
    "category_zh": "图形与排版",
    "input_type": "topic",
    "user_provides": {
@@ -414,7 +612,7 @@
     "晚会盛典",
     "邀请函"
    ],
-   "attribution": "Preview/poster from “Midnight at the Starlight Hotel”, a Lemo-Opuscar demo film by LemoLab (https://github.com/lemomo-ai/lemo-opuscar), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: trimmed to 6 s (42–48 s), downscaled to 640 px, 15 fps, re-encoded H.264 without audio; poster = one frame at 45.5 s, downscaled.",
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt adapted from Lemo-Opuscar by LemoLab (MIT, https://github.com/lemomo-ai/lemo-opuscar, version 3961ddb).",
    "third_party_in_preview": [],
    "preview": "/styles/art-deco.mp4",
    "poster": "/styles/art-deco.jpg"
@@ -422,7 +620,7 @@
   {
    "id": "blueprint",
    "name_zh": "蓝图 / 工程制图",
-   "description_zh": "发明家的蓝图自己画出一台接云机器，修订云线变成了真的雨云。",
+   "description_zh": "一台小型风力发电机在蓝图上被一笔笔画出来、标好尺寸。",
    "category_zh": "图形与排版",
    "input_type": "topic",
    "user_provides": {
@@ -436,7 +634,7 @@
     "硬件发布",
     "科技讲解"
    ],
-   "attribution": "Preview/poster from “Patent Pending: The Cloud Catcher”, a Lemo-Opuscar demo film by LemoLab (https://github.com/lemomo-ai/lemo-opuscar), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: trimmed to 6 s (28.5–34.5 s), downscaled to 640 px, 15 fps, re-encoded H.264 without audio; poster = one frame at 32.5 s, downscaled.",
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt adapted from Lemo-Opuscar by LemoLab (MIT, https://github.com/lemomo-ai/lemo-opuscar, version 3961ddb).",
    "third_party_in_preview": [],
    "preview": "/styles/blueprint.mp4",
    "poster": "/styles/blueprint.jpg"
@@ -444,7 +642,7 @@
   {
    "id": "stained-glass",
    "name_zh": "彩色玻璃窗",
-   "description_zh": "阳光从清晨移到黄昏，照到哪一格花窗，哪一格的故事就动起来。",
+   "description_zh": "阳光穿过彩色玻璃，窗上的灯塔和海浪一块块亮起来。",
    "category_zh": "图形与排版",
    "input_type": "topic",
    "user_provides": {
@@ -458,7 +656,7 @@
     "文化遗产",
     "节日故事"
    ],
-   "attribution": "Preview/poster from “The Dragon of the East Window”, a Lemo-Opuscar demo film by LemoLab (https://github.com/lemomo-ai/lemo-opuscar), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: trimmed to 6 s (35–41 s), downscaled to 640 px, 15 fps, re-encoded H.264 without audio; poster = one frame at 38.5 s, downscaled.",
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt adapted from Lemo-Opuscar by LemoLab (MIT, https://github.com/lemomo-ai/lemo-opuscar, version 3961ddb).",
    "third_party_in_preview": [],
    "preview": "/styles/stained-glass.mp4",
    "poster": "/styles/stained-glass.jpg"
@@ -466,7 +664,7 @@
   {
    "id": "ascii-crt",
    "name_zh": "ASCII / CRT 终端",
-   "description_zh": "月球基地的 AI 沉睡 40 年后被唤醒，用字符画出“家”来回复。",
+   "description_zh": "老显示器开机，字符拼出一颗旋转的地球，终端报告连线成功。",
    "category_zh": "图形与排版",
    "input_type": "topic",
    "user_provides": {
@@ -480,15 +678,147 @@
     "科幻",
     "科技品牌"
    ],
-   "attribution": "Preview/poster from “Tranquility.log”, a Lemo-Opuscar demo film by LemoLab (https://github.com/lemomo-ai/lemo-opuscar), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: trimmed to 6 s (35.5–41.5 s), downscaled to 640 px, 15 fps, re-encoded H.264 without audio; poster = one frame at 40 s, downscaled.",
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt adapted from Lemo-Opuscar by LemoLab (MIT, https://github.com/lemomo-ai/lemo-opuscar, version 3961ddb).",
    "third_party_in_preview": [],
    "preview": "/styles/ascii-crt.mp4",
    "poster": "/styles/ascii-crt.jpg"
   },
   {
+   "id": "bauhaus-geo",
+   "name_zh": "包豪斯构成",
+   "description_zh": "好设计的三句话：形式服从功能，少即是多，材料要诚实。",
+   "category_zh": "图形与排版",
+   "input_type": "topic",
+   "user_provides": {
+    "summary_zh": "一段文案或一个主题",
+    "own_video": "no",
+    "script_or_topic": "required",
+    "voice_over": "可选：用户自录或默认 TTS"
+   },
+   "uses": [
+    "设计教学",
+    "品牌形象",
+    "极简广告"
+   ],
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt and text presets written by OpenTake.",
+   "third_party_in_preview": [],
+   "preview": "/styles/bauhaus-geo.mp4",
+   "poster": "/styles/bauhaus-geo.jpg"
+  },
+  {
+   "id": "scale-journey",
+   "name_zh": "尺度漫游",
+   "description_zh": "一路放大：细胞、蚂蚁、人、城市、地球。",
+   "category_zh": "图形与排版",
+   "input_type": "topic",
+   "user_provides": {
+    "summary_zh": "一段文案或一个主题",
+    "own_video": "no",
+    "script_or_topic": "required",
+    "voice_over": "可选：用户自录或默认 TTS"
+   },
+   "uses": [
+    "科普讲解",
+    "儿童启蒙",
+    "太空"
+   ],
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt and text presets written by OpenTake.",
+   "third_party_in_preview": [],
+   "preview": "/styles/scale-journey.mp4",
+   "poster": "/styles/scale-journey.jpg"
+  },
+  {
+   "id": "word-flash",
+   "name_zh": "大字快闪",
+   "description_zh": "别等准备好了才开始，开始了才会准备好。",
+   "category_zh": "图形与排版",
+   "input_type": "topic",
+   "user_provides": {
+    "summary_zh": "一段文案或一个主题",
+    "own_video": "no",
+    "script_or_topic": "required",
+    "voice_over": "可选：用户自录或默认 TTS"
+   },
+   "uses": [
+    "开场",
+    "社交短视频",
+    "极简广告"
+   ],
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt and text presets written by OpenTake.",
+   "third_party_in_preview": [],
+   "preview": "/styles/word-flash.mp4",
+   "poster": "/styles/word-flash.jpg"
+  },
+  {
+   "id": "silhouette-beat",
+   "name_zh": "剪影节拍",
+   "description_zh": "每天跳绳十分钟，身体会慢慢变轻快。",
+   "category_zh": "图形与排版",
+   "input_type": "topic",
+   "user_provides": {
+    "summary_zh": "一段文案或一个主题",
+    "own_video": "no",
+    "script_or_topic": "required",
+    "voice_over": "可选：用户自录或默认 TTS"
+   },
+   "uses": [
+    "音乐 MV",
+    "生活方式",
+    "社交短视频"
+   ],
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt and text presets written by OpenTake.",
+   "third_party_in_preview": [],
+   "preview": "/styles/silhouette-beat.mp4",
+   "poster": "/styles/silhouette-beat.jpg"
+  },
+  {
+   "id": "pen-plotter",
+   "name_zh": "绘图仪线画",
+   "description_zh": "一张山地等高线图，由一支笔一圈圈画出来。",
+   "category_zh": "图形与排版",
+   "input_type": "topic",
+   "user_provides": {
+    "summary_zh": "一段文案或一个主题",
+    "own_video": "no",
+    "script_or_topic": "required",
+    "voice_over": "可选：用户自录或默认 TTS"
+   },
+   "uses": [
+    "地理",
+    "艺术文化",
+    "科学"
+   ],
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt and text presets written by OpenTake.",
+   "third_party_in_preview": [],
+   "preview": "/styles/pen-plotter.mp4",
+   "poster": "/styles/pen-plotter.jpg"
+  },
+  {
+   "id": "firefly-dots",
+   "name_zh": "萤光汇聚",
+   "description_zh": "一个人的光很小，一群人的光能照亮夜路。",
+   "category_zh": "图形与排版",
+   "input_type": "topic",
+   "user_provides": {
+    "summary_zh": "一段文案或一个主题",
+    "own_video": "no",
+    "script_or_topic": "required",
+    "voice_over": "可选：用户自录或默认 TTS"
+   },
+   "uses": [
+    "情感广告",
+    "众人合力",
+    "节日祝福"
+   ],
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt and text presets written by OpenTake.",
+   "third_party_in_preview": [],
+   "preview": "/styles/firefly-dots.mp4",
+   "poster": "/styles/firefly-dots.jpg"
+  },
+  {
    "id": "dataviz",
    "name_zh": "数据叙事",
-   "description_zh": "一百年的夏季气温，图表本身就是故事。",
+   "description_zh": "一条年平均气温的折线一年年爬升，最后一个点亮成警示色。",
    "category_zh": "信息与发布",
    "input_type": "material",
    "user_provides": {
@@ -502,17 +832,15 @@
     "报告",
     "气候与科学"
    ],
-   "attribution": "Preview/poster from “A Hundred Summers”, a Lemo-Opuscar demo film by LemoLab (https://github.com/lemomo-ai/lemo-opuscar), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: trimmed to 6 s (36.5–42.5 s), downscaled to 640 px, 15 fps, re-encoded H.264 without audio; poster = one frame at 41.5 s, downscaled. Third-party material in this excerpt: NASA GISS Surface Temperature Analysis (GISTEMP v4), public domain; ColorBrewer RdBu colour ramp (Apache-2.0).",
-   "third_party_in_preview": [
-    "NASA GISS Surface Temperature Analysis (GISTEMP v4), public domain; ColorBrewer RdBu colour ramp (Apache-2.0)"
-   ],
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt adapted from Lemo-Opuscar by LemoLab (MIT, https://github.com/lemomo-ai/lemo-opuscar, version 3961ddb).",
+   "third_party_in_preview": [],
    "preview": "/styles/dataviz.mp4",
    "poster": "/styles/dataviz.jpg"
   },
   {
    "id": "iso-infographic",
    "name_zh": "等距信息图",
-   "description_zh": "一杯咖啡从种植园到你手里的旅程。",
+   "description_zh": "一杯咖啡从咖啡园、烘焙厂到街角店的等距流程。",
    "category_zh": "信息与发布",
    "input_type": "topic",
    "user_provides": {
@@ -526,7 +854,7 @@
     "供应链",
     "年报"
    ],
-   "attribution": "Preview/poster from “From Bean to Cup”, a Lemo-Opuscar demo film by LemoLab (https://github.com/lemomo-ai/lemo-opuscar), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: trimmed to 6 s (13–19 s), downscaled to 640 px, 15 fps, re-encoded H.264 without audio; poster = one frame at 16.5 s, downscaled.",
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt adapted from Lemo-Opuscar by LemoLab (MIT, https://github.com/lemomo-ai/lemo-opuscar, version 3961ddb).",
    "third_party_in_preview": [],
    "preview": "/styles/iso-infographic.mp4",
    "poster": "/styles/iso-infographic.jpg"
@@ -534,7 +862,7 @@
   {
    "id": "dark-keynote",
    "name_zh": "暗色科技发布",
-   "description_zh": "虚构 app Tidy 的发布片：被埋掉的光标一键把几百个窗口归位。",
+   "description_zh": "暗场里一行参数逐字点亮：续航 30 小时，重量 98 克。",
    "category_zh": "信息与发布",
    "input_type": "topic",
    "user_provides": {
@@ -548,7 +876,7 @@
     "SaaS 软件",
     "发布会"
    ],
-   "attribution": "Preview/poster from “Room to Think”, a Lemo-Opuscar demo film by LemoLab (https://github.com/lemomo-ai/lemo-opuscar), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: trimmed to 6 s (7–13 s), downscaled to 640 px, 15 fps, re-encoded H.264 without audio; poster = one frame at 8.4 s, downscaled.",
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt adapted from Lemo-Opuscar by LemoLab (MIT, https://github.com/lemomo-ai/lemo-opuscar, version 3961ddb).",
    "third_party_in_preview": [],
    "preview": "/styles/dark-keynote.mp4",
    "poster": "/styles/dark-keynote.jpg"
@@ -556,7 +884,7 @@
   {
    "id": "hologram-hud",
    "name_zh": "科幻全息界面",
-   "description_zh": "电助力车被扫描成全息线框，目标框依次锁定电池、电机、刹车。",
+   "description_zh": "全息扫描一架无人机，参数环绕着它一圈圈展开。",
    "category_zh": "信息与发布",
    "input_type": "topic",
    "user_provides": {
@@ -570,15 +898,191 @@
     "发布视频",
     "展会"
    ],
-   "attribution": "Preview/poster from “Volt · Spec Scan”, a Lemo-Opuscar demo film by LemoLab (https://github.com/lemomo-ai/lemo-opuscar), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: trimmed to 6 s (19.5–25.5 s), downscaled to 640 px, 15 fps, re-encoded H.264 without audio; poster = one frame at 22.4 s, downscaled.",
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt adapted from Lemo-Opuscar by LemoLab (MIT, https://github.com/lemomo-ai/lemo-opuscar, version 3961ddb).",
    "third_party_in_preview": [],
    "preview": "/styles/hologram-hud.mp4",
    "poster": "/styles/hologram-hud.jpg"
   },
   {
+   "id": "cutaway-line",
+   "name_zh": "线描剖面图",
+   "description_zh": "一支圆珠笔里有什么：笔珠、墨管、弹簧、按压机构。",
+   "category_zh": "信息与发布",
+   "input_type": "topic",
+   "user_provides": {
+    "summary_zh": "一段文案或一个主题",
+    "own_video": "no",
+    "script_or_topic": "required",
+    "voice_over": "可选：用户自录或默认 TTS"
+   },
+   "uses": [
+    "产品组装",
+    "科技讲解",
+    "规格讲解"
+   ],
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt and text presets written by OpenTake.",
+   "third_party_in_preview": [],
+   "preview": "/styles/cutaway-line.mp4",
+   "poster": "/styles/cutaway-line.jpg"
+  },
+  {
+   "id": "color-mech",
+   "name_zh": "彩色机械图解",
+   "description_zh": "自行车变速：链条在大小齿轮之间切换，改变踩一圈能走多远。",
+   "category_zh": "信息与发布",
+   "input_type": "topic",
+   "user_provides": {
+    "summary_zh": "一段文案或一个主题",
+    "own_video": "no",
+    "script_or_topic": "required",
+    "voice_over": "可选：用户自录或默认 TTS"
+   },
+   "uses": [
+    "工程",
+    "流程讲解",
+    "科普讲解"
+   ],
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt and text presets written by OpenTake.",
+   "third_party_in_preview": [],
+   "preview": "/styles/color-mech.mp4",
+   "poster": "/styles/color-mech.jpg"
+  },
+  {
+   "id": "manual-illustration",
+   "name_zh": "说明书图解",
+   "description_zh": "组装书架四步：放侧板、插隔板、拧螺丝、靠墙固定。",
+   "category_zh": "信息与发布",
+   "input_type": "topic",
+   "user_provides": {
+    "summary_zh": "一段文案或一个主题",
+    "own_video": "no",
+    "script_or_topic": "required",
+    "voice_over": "可选：用户自录或默认 TTS"
+   },
+   "uses": [
+    "安装指南",
+    "教程",
+    "帮助中心"
+   ],
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt and text presets written by OpenTake.",
+   "third_party_in_preview": [],
+   "preview": "/styles/manual-illustration.mp4",
+   "poster": "/styles/manual-illustration.jpg"
+  },
+  {
+   "id": "assembly-line",
+   "name_zh": "工厂流水线",
+   "description_zh": "一瓶汽水的诞生：吹瓶、灌装、封盖、贴标。",
+   "category_zh": "信息与发布",
+   "input_type": "topic",
+   "user_provides": {
+    "summary_zh": "一段文案或一个主题",
+    "own_video": "no",
+    "script_or_topic": "required",
+    "voice_over": "可选：用户自录或默认 TTS"
+   },
+   "uses": [
+    "供应链",
+    "流程讲解",
+    "餐饮"
+   ],
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt and text presets written by OpenTake.",
+   "third_party_in_preview": [],
+   "preview": "/styles/assembly-line.mp4",
+   "poster": "/styles/assembly-line.jpg"
+  },
+  {
+   "id": "desktop-cards",
+   "name_zh": "悬浮窗口",
+   "description_zh": "一天的工作：邮件、日程、文档、会议，一个窗口接着一个窗口。",
+   "category_zh": "信息与发布",
+   "input_type": "topic",
+   "user_provides": {
+    "summary_zh": "一段文案或一个主题",
+    "own_video": "no",
+    "script_or_topic": "required",
+    "voice_over": "可选：用户自录或默认 TTS"
+   },
+   "uses": [
+    "SaaS 软件",
+    "产品发布",
+    "新手引导"
+   ],
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt and text presets written by OpenTake.",
+   "third_party_in_preview": [],
+   "preview": "/styles/desktop-cards.mp4",
+   "poster": "/styles/desktop-cards.jpg"
+  },
+  {
+   "id": "spreadsheet-motion",
+   "name_zh": "电子表格动画",
+   "description_zh": "用一张表算清每月开销：房租、吃饭、交通，最后还剩多少。",
+   "category_zh": "信息与发布",
+   "input_type": "topic",
+   "user_provides": {
+    "summary_zh": "一段文案或一个主题",
+    "own_video": "no",
+    "script_or_topic": "required",
+    "voice_over": "可选：用户自录或默认 TTS"
+   },
+   "uses": [
+    "报告",
+    "数据短片",
+    "教程"
+   ],
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt and text presets written by OpenTake.",
+   "third_party_in_preview": [],
+   "preview": "/styles/spreadsheet-motion.mp4",
+   "poster": "/styles/spreadsheet-motion.jpg"
+  },
+  {
+   "id": "transit-lines",
+   "name_zh": "地铁线路图",
+   "description_zh": "一座城市的三条新线，在市中心交汇换乘。",
+   "category_zh": "信息与发布",
+   "input_type": "topic",
+   "user_provides": {
+    "summary_zh": "一段文案或一个主题",
+    "own_video": "no",
+    "script_or_topic": "required",
+    "voice_over": "可选：用户自录或默认 TTS"
+   },
+   "uses": [
+    "交通",
+    "城市规划",
+    "城市数据"
+   ],
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt and text presets written by OpenTake.",
+   "third_party_in_preview": [],
+   "preview": "/styles/transit-lines.mp4",
+   "poster": "/styles/transit-lines.jpg"
+  },
+  {
+   "id": "tactics-board",
+   "name_zh": "战术板",
+   "description_zh": "一次快速反击：断球、两脚传递、射门得分。",
+   "category_zh": "信息与发布",
+   "input_type": "topic",
+   "user_provides": {
+    "summary_zh": "一段文案或一个主题",
+    "own_video": "no",
+    "script_or_topic": "required",
+    "voice_over": "可选：用户自录或默认 TTS"
+   },
+   "uses": [
+    "讲解",
+    "直播活动",
+    "社交短视频"
+   ],
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt and text presets written by OpenTake.",
+   "third_party_in_preview": [],
+   "preview": "/styles/tactics-board.mp4",
+   "poster": "/styles/tactics-board.jpg"
+  },
+  {
    "id": "rubber-hose",
    "name_zh": "1930s 橡皮管卡通",
-   "description_zh": "一只咖啡杯满厨房追一块逃跑的方糖。",
+   "description_zh": "橡皮管手脚的咖啡壶跳起舞，蒸汽冒成音符。",
    "category_zh": "卡通与动画",
    "input_type": "topic",
    "user_provides": {
@@ -592,7 +1096,7 @@
     "复古广告",
     "儿童"
    ],
-   "attribution": "Preview/poster from “Coffee Cup Chase”, a Lemo-Opuscar demo film by LemoLab (https://github.com/lemomo-ai/lemo-opuscar), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: trimmed to 6 s (16–22 s), downscaled to 640 px, 15 fps, re-encoded H.264 without audio; poster = one frame at 19 s, downscaled.",
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt adapted from Lemo-Opuscar by LemoLab (MIT, https://github.com/lemomo-ai/lemo-opuscar, version 3961ddb).",
    "third_party_in_preview": [],
    "preview": "/styles/rubber-hose.mp4",
    "poster": "/styles/rubber-hose.jpg"
@@ -600,7 +1104,7 @@
   {
    "id": "cel-anime-80s",
    "name_zh": "80 年代赛璐璐动画",
-   "description_zh": "快递少女骑车穿过雨后霓虹都市，赶在黎明发射前送到一盘磁带。",
+   "description_zh": "霓虹城市的高架上，机车少女回头一笑。",
    "category_zh": "卡通与动画",
    "input_type": "topic",
    "user_provides": {
@@ -614,7 +1118,7 @@
     "游戏预告片",
     "怀旧"
    ],
-   "attribution": "Preview/poster from “City Lights, 1987”, a Lemo-Opuscar demo film by LemoLab (https://github.com/lemomo-ai/lemo-opuscar), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: trimmed to 6 s (15.5–21.5 s), downscaled to 640 px, 15 fps, re-encoded H.264 without audio; poster = one frame at 17.7 s, downscaled.",
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt adapted from Lemo-Opuscar by LemoLab (MIT, https://github.com/lemomo-ai/lemo-opuscar, version 3961ddb).",
    "third_party_in_preview": [],
    "preview": "/styles/cel-anime-80s.mp4",
    "poster": "/styles/cel-anime-80s.jpg"
@@ -622,7 +1126,7 @@
   {
    "id": "scifi-toon",
    "name_zh": "科幻情景喜剧卡通",
-   "description_zh": "厌世天才开传送门只想买杯咖啡，却穿过越来越离谱的平行宇宙。",
+   "description_zh": "小飞碟停在郊区车道上，外星人对着送报机器人发愣。",
    "category_zh": "卡通与动画",
    "input_type": "topic",
    "user_provides": {
@@ -636,7 +1140,7 @@
     "科技品牌",
     "社交短视频"
    ],
-   "attribution": "Preview/poster from “Coffee Run”, a Lemo-Opuscar demo film by LemoLab (https://github.com/lemomo-ai/lemo-opuscar), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: trimmed to 6 s (10.5–16.5 s), downscaled to 640 px, 15 fps, re-encoded H.264 without audio; poster = one frame at 15.5 s, downscaled.",
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt adapted from Lemo-Opuscar by LemoLab (MIT, https://github.com/lemomo-ai/lemo-opuscar, version 3961ddb).",
    "third_party_in_preview": [],
    "preview": "/styles/scifi-toon.mp4",
    "poster": "/styles/scifi-toon.jpg"
@@ -644,7 +1148,7 @@
   {
    "id": "midcentury-toon",
    "name_zh": "50s 扁平卡通",
-   "description_zh": "用 50 年代教育片的口吻，三步教你装好一台扫地机。",
+   "description_zh": "扁平小人三步装好一台台灯：拧、插、亮。",
    "category_zh": "卡通与动画",
    "input_type": "topic",
    "user_provides": {
@@ -658,15 +1162,81 @@
     "帮助中心",
     "教程"
    ],
-   "attribution": "Preview/poster from “Meet Pip”, a Lemo-Opuscar demo film by LemoLab (https://github.com/lemomo-ai/lemo-opuscar), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: trimmed to 6 s (15–21 s), downscaled to 640 px, 15 fps, re-encoded H.264 without audio; poster = one frame at 17 s, downscaled.",
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt adapted from Lemo-Opuscar by LemoLab (MIT, https://github.com/lemomo-ai/lemo-opuscar, version 3961ddb).",
    "third_party_in_preview": [],
    "preview": "/styles/midcentury-toon.mp4",
    "poster": "/styles/midcentury-toon.jpg"
   },
   {
+   "id": "stick-figure",
+   "name_zh": "火柴人小剧场",
+   "description_zh": "复利就像滚雪球：开始得越早，雪球滚得越大。",
+   "category_zh": "卡通与动画",
+   "input_type": "topic",
+   "user_provides": {
+    "summary_zh": "一段文案或一个主题",
+    "own_video": "no",
+    "script_or_topic": "required",
+    "voice_over": "可选：用户自录或默认 TTS"
+   },
+   "uses": [
+    "幽默",
+    "讲解",
+    "社交短视频"
+   ],
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt and text presets written by OpenTake.",
+   "third_party_in_preview": [],
+   "preview": "/styles/stick-figure.mp4",
+   "poster": "/styles/stick-figure.jpg"
+  },
+  {
+   "id": "history-cartoon",
+   "name_zh": "历史小剧场",
+   "description_zh": "古代驿站怎么送信：一站换一匹马，接力往下跑。",
+   "category_zh": "卡通与动画",
+   "input_type": "topic",
+   "user_provides": {
+    "summary_zh": "一段文案或一个主题",
+    "own_video": "no",
+    "script_or_topic": "required",
+    "voice_over": "可选：用户自录或默认 TTS"
+   },
+   "uses": [
+    "历史故事",
+    "幽默",
+    "儿童启蒙"
+   ],
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt and text presets written by OpenTake.",
+   "third_party_in_preview": [],
+   "preview": "/styles/history-cartoon.mp4",
+   "poster": "/styles/history-cartoon.jpg"
+  },
+  {
+   "id": "manga-panels",
+   "name_zh": "黑白漫画",
+   "description_zh": "深夜十二点，最后一班地铁的车门在面前关上了。",
+   "category_zh": "卡通与动画",
+   "input_type": "topic",
+   "user_provides": {
+    "summary_zh": "一段文案或一个主题",
+    "own_video": "no",
+    "script_or_topic": "required",
+    "voice_over": "可选：用户自录或默认 TTS"
+   },
+   "uses": [
+    "故事短片",
+    "社交短视频",
+    "情感广告"
+   ],
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt and text presets written by OpenTake.",
+   "third_party_in_preview": [],
+   "preview": "/styles/manga-panels.mp4",
+   "poster": "/styles/manga-panels.jpg"
+  },
+  {
    "id": "pixel-rpg",
    "name_zh": "16-bit 像素 RPG",
-   "description_zh": "勇士在最终 Boss 门前存档，存档画面闪回一路冒险。",
+   "description_zh": "像素勇者走进森林，对话框跳出「发现了宝箱」。",
    "category_zh": "游戏",
    "input_type": "topic",
    "user_provides": {
@@ -680,7 +1250,7 @@
     "回顾",
     "怀旧"
    ],
-   "attribution": "Preview/poster from “The Last Save Point”, a Lemo-Opuscar demo film by LemoLab (https://github.com/lemomo-ai/lemo-opuscar), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: trimmed to 6 s (24.5–30.5 s), downscaled to 640 px, 15 fps, re-encoded H.264 without audio; poster = one frame at 28.6 s, downscaled.",
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt adapted from Lemo-Opuscar by LemoLab (MIT, https://github.com/lemomo-ai/lemo-opuscar, version 3961ddb).",
    "third_party_in_preview": [],
    "preview": "/styles/pixel-rpg.mp4",
    "poster": "/styles/pixel-rpg.jpg"
@@ -688,7 +1258,7 @@
   {
    "id": "hd-2d",
    "name_zh": "HD-2D",
-   "description_zh": "灯塔熄灭，孙女提着最后一簇火穿过夜林、爬上风暴悬崖。",
+   "description_zh": "像素小人站在立体光影的古城广场，钟楼背后夕阳下沉。",
    "category_zh": "游戏",
    "input_type": "topic",
    "user_provides": {
@@ -702,7 +1272,7 @@
     "奇幻",
     "故事短片"
    ],
-   "attribution": "Preview/poster from “The Lampbearer”, a Lemo-Opuscar demo film by LemoLab (https://github.com/lemomo-ai/lemo-opuscar), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: trimmed to 6 s (55–61 s), downscaled to 640 px, 15 fps, re-encoded H.264 without audio; poster = one frame at 57.5 s, downscaled.",
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt adapted from Lemo-Opuscar by LemoLab (MIT, https://github.com/lemomo-ai/lemo-opuscar, version 3961ddb).",
    "third_party_in_preview": [],
    "preview": "/styles/hd-2d.mp4",
    "poster": "/styles/hd-2d.jpg"
@@ -710,7 +1280,7 @@
   {
    "id": "microgame",
    "name_zh": "微游戏快闪",
-   "description_zh": "见习宇航员闯五秒训练营，越来越快，Boss 关亲手降落回地球。",
+   "description_zh": "三秒一关：接住咖啡、躲开闹钟、按下发送。",
    "category_zh": "游戏",
    "input_type": "topic",
    "user_provides": {
@@ -724,7 +1294,7 @@
     "新手引导",
     "社交短视频"
    ],
-   "attribution": "Preview/poster from “Five-Second Astronaut”, a Lemo-Opuscar demo film by LemoLab (https://github.com/lemomo-ai/lemo-opuscar), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: trimmed to 6 s (27–33 s), downscaled to 640 px, 15 fps, re-encoded H.264 without audio; poster = one frame at 28.5 s, downscaled.",
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt adapted from Lemo-Opuscar by LemoLab (MIT, https://github.com/lemomo-ai/lemo-opuscar, version 3961ddb).",
    "third_party_in_preview": [],
    "preview": "/styles/microgame.mp4",
    "poster": "/styles/microgame.jpg"
@@ -732,7 +1302,7 @@
   {
    "id": "game-show",
    "name_zh": "综艺节奏扁平",
-   "description_zh": "把 AI 发展史做成一局节奏游戏，模型踩着拍登场，最后发成绩单。",
+   "description_zh": "色块按鼓点翻牌，一年的大事一格一格亮出来。",
    "category_zh": "游戏",
    "input_type": "topic",
    "user_provides": {
@@ -746,15 +1316,59 @@
     "年度回顾",
     "综艺"
    ],
-   "attribution": "Preview/poster from “Rhythm of AI, 1997 → 2026”, a Lemo-Opuscar demo film by LemoLab (https://github.com/lemomo-ai/lemo-opuscar), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: trimmed to 6 s (10.5–16.5 s), downscaled to 640 px, 15 fps, re-encoded H.264 without audio; poster = one frame at 13 s, downscaled.",
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt adapted from Lemo-Opuscar by LemoLab (MIT, https://github.com/lemomo-ai/lemo-opuscar, version 3961ddb).",
    "third_party_in_preview": [],
    "preview": "/styles/game-show.mp4",
    "poster": "/styles/game-show.jpg"
   },
   {
+   "id": "pixel-guide",
+   "name_zh": "像素角色带看界面",
+   "description_zh": "三步设置每日提醒：新建、选时间、保存。",
+   "category_zh": "游戏",
+   "input_type": "topic",
+   "user_provides": {
+    "summary_zh": "一段文案或一个主题",
+    "own_video": "no",
+    "script_or_topic": "required",
+    "voice_over": "可选：用户自录或默认 TTS"
+   },
+   "uses": [
+    "新手引导",
+    "教程",
+    "SaaS 软件"
+   ],
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt and text presets written by OpenTake.",
+   "third_party_in_preview": [],
+   "preview": "/styles/pixel-guide.mp4",
+   "poster": "/styles/pixel-guide.jpg"
+  },
+  {
+   "id": "one-bit",
+   "name_zh": "黑白点阵",
+   "description_zh": "只有黑和白两种点，也能画出明暗和光影。",
+   "category_zh": "游戏",
+   "input_type": "topic",
+   "user_provides": {
+    "summary_zh": "一段文案或一个主题",
+    "own_video": "no",
+    "script_or_topic": "required",
+    "voice_over": "可选：用户自录或默认 TTS"
+   },
+   "uses": [
+    "怀旧",
+    "科技品牌",
+    "游戏预告"
+   ],
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt and text presets written by OpenTake.",
+   "third_party_in_preview": [],
+   "preview": "/styles/one-bit.mp4",
+   "poster": "/styles/one-bit.jpg"
+  },
+  {
    "id": "silent-film",
    "name_zh": "1920s 默片",
-   "description_zh": "面包店学徒追一个滚走的面包，最后掰成两半分给饿肚子的小女孩。",
+   "description_zh": "黑白默片里，一阵风卷过空旷的街道，路人顶着风弯腰前行，插卡写着「起风了！」",
    "category_zh": "电影与时代",
    "input_type": "topic",
    "user_provides": {
@@ -768,15 +1382,18 @@
     "复古品牌",
     "无声叙事"
    ],
-   "attribution": "Preview/poster from “The Runaway Loaf”, a Lemo-Opuscar demo film by LemoLab (https://github.com/lemomo-ai/lemo-opuscar), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: trimmed to 6 s (15.5–21.5 s), downscaled to 640 px, 15 fps, re-encoded H.264 without audio; poster = one frame at 17.6 s, downscaled.",
-   "third_party_in_preview": [],
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt adapted from Lemo-Opuscar by LemoLab (MIT, https://github.com/lemomo-ai/lemo-opuscar, version 3961ddb). Third-party material in this excerpt: “Watersnood in Limburg” by Willy Mullens / Haghefilm — Public domain (https://commons.wikimedia.org/wiki/File:Watersnood_in_Limburg.webm); “April doet wat ie wil” by Polygoon Hollands Nieuws / Nederlands Instituut voor Beeld en Geluid — Public domain (https://commons.wikimedia.org/wiki/File:April_doet_wat_ie_wil.webm).",
+   "third_party_in_preview": [
+    "“Watersnood in Limburg” by Willy Mullens / Haghefilm — Public domain (https://commons.wikimedia.org/wiki/File:Watersnood_in_Limburg.webm)",
+    "“April doet wat ie wil” by Polygoon Hollands Nieuws / Nederlands Instituut voor Beeld en Geluid — Public domain (https://commons.wikimedia.org/wiki/File:April_doet_wat_ie_wil.webm)"
+   ],
    "preview": "/styles/silent-film.mp4",
    "poster": "/styles/silent-film.jpg"
   },
   {
    "id": "backrooms",
    "name_zh": "后室 / 新怪谈",
-   "description_zh": "新夜班员工拍下入职第一晚：无尽的黄色办公空间，和墙上的员工守则。",
+   "description_zh": "无尽的黄色走廊，日光灯嗡嗡闪了一下，尽头的门半开着。",
    "category_zh": "电影与时代",
    "input_type": "topic",
    "user_provides": {
@@ -790,15 +1407,59 @@
     "悬疑解谜",
     "游戏预告"
    ],
-   "attribution": "Preview/poster from “Night Shift Orientation”, a Lemo-Opuscar demo film by LemoLab (https://github.com/lemomo-ai/lemo-opuscar), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: trimmed to 6 s (6.5–12.5 s), downscaled to 640 px, 15 fps, re-encoded H.264 without audio; poster = one frame at 10 s, downscaled.",
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt adapted from Lemo-Opuscar by LemoLab (MIT, https://github.com/lemomo-ai/lemo-opuscar, version 3961ddb).",
    "third_party_in_preview": [],
    "preview": "/styles/backrooms.mp4",
    "poster": "/styles/backrooms.jpg"
   },
   {
+   "id": "film-scratch",
+   "name_zh": "胶片手刻",
+   "description_zh": "一颗心跳，从一下、两下，到越来越快。",
+   "category_zh": "电影与时代",
+   "input_type": "topic",
+   "user_provides": {
+    "summary_zh": "一段文案或一个主题",
+    "own_video": "no",
+    "script_or_topic": "required",
+    "voice_over": "可选：用户自录或默认 TTS"
+   },
+   "uses": [
+    "音乐 MV",
+    "艺术文化",
+    "开场"
+   ],
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt and text presets written by OpenTake.",
+   "third_party_in_preview": [],
+   "preview": "/styles/film-scratch.mp4",
+   "poster": "/styles/film-scratch.jpg"
+  },
+  {
+   "id": "double-exposure",
+   "name_zh": "双重曝光",
+   "description_zh": "每个人心里，都有一片回不去的故乡。",
+   "category_zh": "电影与时代",
+   "input_type": "topic",
+   "user_provides": {
+    "summary_zh": "一段文案或一个主题",
+    "own_video": "no",
+    "script_or_topic": "required",
+    "voice_over": "可选：用户自录或默认 TTS"
+   },
+   "uses": [
+    "情感广告",
+    "故事短片",
+    "旅行"
+   ],
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt and text presets written by OpenTake.",
+   "third_party_in_preview": [],
+   "preview": "/styles/double-exposure.mp4",
+   "poster": "/styles/double-exposure.jpg"
+  },
+  {
    "id": "brick-toy",
    "name_zh": "积木玩具",
-   "description_zh": "积木宇航员用零件拼出火箭，飞向积木月亮。",
+   "description_zh": "积木小火箭一块块拼起来，倒数后升空。",
    "category_zh": "材质与 3D",
    "input_type": "topic",
    "user_provides": {
@@ -812,17 +1473,15 @@
     "产品组装",
     "太空"
    ],
-   "attribution": "Preview/poster from “Rocket from Spare Parts”, a Lemo-Opuscar demo film by LemoLab (https://github.com/lemomo-ai/lemo-opuscar), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: trimmed to 6 s (36–42 s), downscaled to 640 px, 15 fps, re-encoded H.264 without audio; poster = one frame at 38.88 s, downscaled. Third-party material in this excerpt: Poly Haven “tea_set_01”, “photo_studio_loft_hall” HDRI and “American Walnut Veneer”, CC0.",
-   "third_party_in_preview": [
-    "Poly Haven “tea_set_01”, “photo_studio_loft_hall” HDRI and “American Walnut Veneer”, CC0"
-   ],
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt adapted from Lemo-Opuscar by LemoLab (MIT, https://github.com/lemomo-ai/lemo-opuscar, version 3961ddb).",
+   "third_party_in_preview": [],
    "preview": "/styles/brick-toy.mp4",
    "poster": "/styles/brick-toy.jpg"
   },
   {
    "id": "paper-popup",
    "name_zh": "纸片立体书",
-   "description_zh": "立体书在书桌上打开，小精灵 Pip 在纸片世界冒险，最后跳出书外。",
+   "description_zh": "翻开立体书，一座城堡从纸页里一层层立起来。",
    "category_zh": "材质与 3D",
    "input_type": "topic",
    "user_provides": {
@@ -836,17 +1495,15 @@
     "游戏预告片",
     "故事短片"
    ],
-   "attribution": "Preview/poster from “Pip's Paper Adventure”, a Lemo-Opuscar demo film by LemoLab (https://github.com/lemomo-ai/lemo-opuscar), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: trimmed to 6 s (22–28 s), downscaled to 640 px, 15 fps, re-encoded H.264 without audio; poster = one frame at 26.6 s, downscaled. Third-party material in this excerpt: Poly Haven HDRI, models and textures on the desk set, CC0.",
-   "third_party_in_preview": [
-    "Poly Haven HDRI, models and textures on the desk set, CC0"
-   ],
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt adapted from Lemo-Opuscar by LemoLab (MIT, https://github.com/lemomo-ai/lemo-opuscar, version 3961ddb).",
+   "third_party_in_preview": [],
    "preview": "/styles/paper-popup.mp4",
    "poster": "/styles/paper-popup.jpg"
   },
   {
    "id": "tilt-shift",
    "name_zh": "移轴微缩",
-   "description_zh": "玩具城的早高峰，一切都像模型。",
+   "description_zh": "移轴镜头下的十字路口，小车和行人像玩具一样移动。",
    "category_zh": "材质与 3D",
    "input_type": "topic",
    "user_provides": {
@@ -860,7 +1517,7 @@
     "房地产",
     "交通"
    ],
-   "attribution": "Preview/poster from “Toy Town Rush Hour”, a Lemo-Opuscar demo film by LemoLab (https://github.com/lemomo-ai/lemo-opuscar), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: trimmed to 6 s (14–20 s), downscaled to 640 px, 15 fps, re-encoded H.264 without audio; poster = one frame at 16.5 s, downscaled.",
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt adapted from Lemo-Opuscar by LemoLab (MIT, https://github.com/lemomo-ai/lemo-opuscar, version 3961ddb).",
    "third_party_in_preview": [],
    "preview": "/styles/tilt-shift.mp4",
    "poster": "/styles/tilt-shift.jpg"
@@ -868,7 +1525,7 @@
   {
    "id": "lowpoly-island",
    "name_zh": "低多边形等距",
-   "description_zh": "空海里一格格长出小岛和村庄，每放一块响一个音符，直到星空。",
+   "description_zh": "低多边形的小岛上，风车转动、帆船靠岸。",
    "category_zh": "材质与 3D",
    "input_type": "topic",
    "user_provides": {
@@ -882,7 +1539,7 @@
     "世界观搭建",
     "治愈系"
    ],
-   "attribution": "Preview/poster from “The Island That Grew”, a Lemo-Opuscar demo film by LemoLab (https://github.com/lemomo-ai/lemo-opuscar), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: trimmed to 6 s (15–21 s), downscaled to 640 px, 15 fps, re-encoded H.264 without audio; poster = one frame at 18.5 s, downscaled.",
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt adapted from Lemo-Opuscar by LemoLab (MIT, https://github.com/lemomo-ai/lemo-opuscar, version 3961ddb).",
    "third_party_in_preview": [],
    "preview": "/styles/lowpoly-island.mp4",
    "poster": "/styles/lowpoly-island.jpg"
@@ -890,7 +1547,7 @@
   {
    "id": "glass-product",
    "name_zh": "玻璃质感产品",
-   "description_zh": "虚构玻璃耳机 Aura 的开箱与特写。",
+   "description_zh": "一只玻璃质感的耳机盒悬在暗场里，一道光从表面扫过。",
    "category_zh": "材质与 3D",
    "input_type": "topic",
    "user_provides": {
@@ -904,15 +1561,81 @@
     "消费电子",
     "美妆"
    ],
-   "attribution": "Preview/poster from “Aura — Hear the Light”, a Lemo-Opuscar demo film by LemoLab (https://github.com/lemomo-ai/lemo-opuscar), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: trimmed to 6 s (16.5–22.5 s), downscaled to 640 px, 15 fps, re-encoded H.264 without audio; poster = one frame at 19.2 s, downscaled.",
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt adapted from Lemo-Opuscar by LemoLab (MIT, https://github.com/lemomo-ai/lemo-opuscar, version 3961ddb).",
    "third_party_in_preview": [],
    "preview": "/styles/glass-product.mp4",
    "poster": "/styles/glass-product.jpg"
   },
   {
+   "id": "circuit-board",
+   "name_zh": "电路板",
+   "description_zh": "按下开关，电流从电池出发，一路点亮一盏灯。",
+   "category_zh": "材质与 3D",
+   "input_type": "topic",
+   "user_provides": {
+    "summary_zh": "一段文案或一个主题",
+    "own_video": "no",
+    "script_or_topic": "required",
+    "voice_over": "可选：用户自录或默认 TTS"
+   },
+   "uses": [
+    "科技讲解",
+    "工程",
+    "硬件发布"
+   ],
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt and text presets written by OpenTake.",
+   "third_party_in_preview": [],
+   "preview": "/styles/circuit-board.mp4",
+   "poster": "/styles/circuit-board.jpg"
+  },
+  {
+   "id": "neon-sign",
+   "name_zh": "霓虹灯管",
+   "description_zh": "深夜食堂，营业到凌晨两点。",
+   "category_zh": "材质与 3D",
+   "input_type": "topic",
+   "user_provides": {
+    "summary_zh": "一段文案或一个主题",
+    "own_video": "no",
+    "script_or_topic": "required",
+    "voice_over": "可选：用户自录或默认 TTS"
+   },
+   "uses": [
+    "餐饮",
+    "城市影片",
+    "生活方式品牌"
+   ],
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt and text presets written by OpenTake.",
+   "third_party_in_preview": [],
+   "preview": "/styles/neon-sign.mp4",
+   "poster": "/styles/neon-sign.jpg"
+  },
+  {
+   "id": "isometric-people",
+   "name_zh": "等距微缩城市",
+   "description_zh": "早上八点，城市像一台开始运转的机器。",
+   "category_zh": "材质与 3D",
+   "input_type": "topic",
+   "user_provides": {
+    "summary_zh": "一段文案或一个主题",
+    "own_video": "no",
+    "script_or_topic": "required",
+    "voice_over": "可选：用户自录或默认 TTS"
+   },
+   "uses": [
+    "城市宣传",
+    "城市规划",
+    "讲解"
+   ],
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt and text presets written by OpenTake.",
+   "third_party_in_preview": [],
+   "preview": "/styles/isometric-people.mp4",
+   "poster": "/styles/isometric-people.jpg"
+  },
+  {
    "id": "satellite-briefing",
    "name_zh": "卫星简报",
-   "description_zh": "卫星照着地图去找咸海，找到的是沙漠；只有筑了坝的那一块回来了。",
+   "description_zh": "卫星图层层放大到一条河的入海口，标出泥沙扩散的范围。",
    "category_zh": "实证影像",
    "input_type": "material",
    "user_provides": {
@@ -926,9 +1649,9 @@
     "新闻解读",
     "地理"
    ],
-   "attribution": "Preview/poster from “The Map Still Says Sea”, a Lemo-Opuscar demo film by LemoLab (https://github.com/lemomo-ai/lemo-opuscar), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: trimmed to 6 s (8–14 s), downscaled to 640 px, 15 fps, re-encoded H.264 without audio; poster = one frame at 13.6 s, downscaled. Third-party material in this excerpt: Landsat imagery courtesy of the U.S. Geological Survey / NASA (public domain); NASA Blue Marble via GIBS.",
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt adapted from Lemo-Opuscar by LemoLab (MIT, https://github.com/lemomo-ai/lemo-opuscar, version 3961ddb). Third-party material in this excerpt: “Landsat 8 OLI/TIRS Collection 1 Level-1, LC08_L1TP_021040_20190416_20190423_01_T1” by USGS / NASA Landsat Program — Public domain (https://storage.googleapis.com/gcp-public-data-landsat/LC08/01/021/040/LC08_L1TP_021040_20190416_20190423_01_T1/LC08_L1TP_021040_20190416_20190423_01_T1_MTL.txt).",
    "third_party_in_preview": [
-    "Landsat imagery courtesy of the U.S. Geological Survey / NASA (public domain); NASA Blue Marble via GIBS"
+    "“Landsat 8 OLI/TIRS Collection 1 Level-1, LC08_L1TP_021040_20190416_20190423_01_T1” by USGS / NASA Landsat Program — Public domain (https://storage.googleapis.com/gcp-public-data-landsat/LC08/01/021/040/LC08_L1TP_021040_20190416_20190423_01_T1/LC08_L1TP_021040_20190416_20190423_01_T1_MTL.txt)"
    ],
    "preview": "/styles/satellite-briefing.mp4",
    "poster": "/styles/satellite-briefing.jpg"
@@ -936,7 +1659,7 @@
   {
    "id": "briefing-board",
    "name_zh": "工程简报板",
-   "description_zh": "一条河要架桥，四种桥型在一面简报墙上逐个受检，拍板的是桥下要过的船。",
+   "description_zh": "简报板上钉着桥梁两种方案的照片，红线标出差别。",
    "category_zh": "实证影像",
    "input_type": "material",
    "user_provides": {
@@ -950,17 +1673,15 @@
     "方案对比",
     "简报"
    ],
-   "attribution": "Preview/poster from “The Ship Decides”, a Lemo-Opuscar demo film by LemoLab (https://github.com/lemomo-ai/lemo-opuscar), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: trimmed to 6 s (20–26 s), downscaled to 640 px, 15 fps, re-encoded H.264 without audio; poster = one frame at 25 s, downscaled. Third-party material in this excerpt: “Kiiminkiriver Bridge 20100705” by Estormiz (public domain); “Fort Henry Bridge” and “East Huntington bridge” by Carol M. Highsmith, Library of Congress (public domain) — cut out, graded, modified.",
-   "third_party_in_preview": [
-    "“Kiiminkiriver Bridge 20100705” by Estormiz (public domain); “Fort Henry Bridge” and “East Huntington bridge” by Carol M. Highsmith, Library of Congress (public domain) — cut out, graded, modified"
-   ],
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt adapted from Lemo-Opuscar by LemoLab (MIT, https://github.com/lemomo-ai/lemo-opuscar, version 3961ddb).",
+   "third_party_in_preview": [],
    "preview": "/styles/briefing-board.mp4",
    "poster": "/styles/briefing-board.jpg"
   },
   {
    "id": "lidar-survey",
    "name_zh": "点云测绘",
-   "description_zh": "激光点云剥掉一片森林的树冠，露出当年农田的石墙：3.4 公里。",
+   "description_zh": "激光扫过一座古塔，点云一层层堆出塔身。",
    "category_zh": "实证影像",
    "input_type": "material",
    "user_provides": {
@@ -974,17 +1695,15 @@
     "环境",
     "场地勘测"
    ],
-   "attribution": "Preview/poster from “The Fields Under the Forest”, a Lemo-Opuscar demo film by LemoLab (https://github.com/lemomo-ai/lemo-opuscar), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: trimmed to 6 s (9–15 s), downscaled to 640 px, 15 fps, re-encoded H.264 without audio; poster = one frame at 13 s, downscaled. Third-party material in this excerpt: USGS 3D Elevation Program lidar (USGS_LPC_CT_Statewide_B8_2016), U.S. Geological Survey, public domain.",
-   "third_party_in_preview": [
-    "USGS 3D Elevation Program lidar (USGS_LPC_CT_Statewide_B8_2016), U.S. Geological Survey, public domain"
-   ],
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt adapted from Lemo-Opuscar by LemoLab (MIT, https://github.com/lemomo-ai/lemo-opuscar, version 3961ddb).",
+   "third_party_in_preview": [],
    "preview": "/styles/lidar-survey.mp4",
    "poster": "/styles/lidar-survey.jpg"
   },
   {
    "id": "white-model",
    "name_zh": "白模投影",
-   "description_zh": "投影机把数据一层层刷上鹿特丹白模：从 1940 年的空洞到今天的塔楼。",
+   "description_zh": "投影机把一层层彩色数据光投到纯白的城市模型上：先按楼高染色，再亮出一条新地铁线和每个站点步行十分钟能到的范围。",
    "category_zh": "实证影像",
    "input_type": "material",
    "user_provides": {
@@ -998,17 +1717,15 @@
     "展览",
     "城市数据"
    ],
-   "attribution": "Preview/poster from “How a Flattened City Grew Back”, a Lemo-Opuscar demo film by LemoLab (https://github.com/lemomo-ai/lemo-opuscar), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: trimmed to 6 s (12–18 s), downscaled to 640 px, 15 fps, re-encoded H.264 without audio; poster = one frame at 17 s, downscaled. Third-party material in this excerpt: 3DBAG (https://3dbag.nl) by 3DGI and the 3D geoinformation group, TU Delft, CC BY 4.0; BAG (Kadaster) and BGT (PDOK), CC0 — cropped, extruded.",
-   "third_party_in_preview": [
-    "3DBAG (https://3dbag.nl) by 3DGI and the 3D geoinformation group, TU Delft, CC BY 4.0; BAG (Kadaster) and BGT (PDOK), CC0 — cropped, extruded"
-   ],
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt adapted from Lemo-Opuscar by LemoLab (MIT, https://github.com/lemomo-ai/lemo-opuscar, version 3961ddb).",
+   "third_party_in_preview": [],
    "preview": "/styles/white-model.mp4",
    "poster": "/styles/white-model.jpg"
   },
   {
    "id": "data-physical",
    "name_zh": "数据实物化",
-   "description_zh": "十二年风电和太阳能装机叠成实物，绕表盘升成两条螺旋，2021 年太阳能反超。",
+   "description_zh": "四种能源的年发电量做成四根实物柱子，一根根长高。",
    "category_zh": "实证影像",
    "input_type": "material",
    "user_provides": {
@@ -1022,18 +1739,15 @@
     "投资人路演",
     "能源数据"
    ],
-   "attribution": "Preview/poster from “Two Spirals”, a Lemo-Opuscar demo film by LemoLab (https://github.com/lemomo-ai/lemo-opuscar), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: trimmed to 6 s (19–25 s), downscaled to 640 px, 15 fps, re-encoded H.264 without audio; poster = one frame at 21.5 s, downscaled. Third-party material in this excerpt: Solar and wind capacity data: IRENA (2026), processed by Our World in Data, CC BY 4.0 — https://ourworldindata.org/grapher/installed-solar-pv-capacity , https://ourworldindata.org/grapher/cumulative-installed-wind-energy-capacity-gigawatts; Poly Haven “photo_studio_loft_hall” HDRI and “American Walnut Veneer” texture, CC0.",
-   "third_party_in_preview": [
-    "Solar and wind capacity data: IRENA (2026), processed by Our World in Data, CC BY 4.0 — https://ourworldindata.org/grapher/installed-solar-pv-capacity , https://ourworldindata.org/grapher/cumulative-installed-wind-energy-capacity-gigawatts",
-    "Poly Haven “photo_studio_loft_hall” HDRI and “American Walnut Veneer” texture, CC0"
-   ],
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt adapted from Lemo-Opuscar by LemoLab (MIT, https://github.com/lemomo-ai/lemo-opuscar, version 3961ddb).",
+   "third_party_in_preview": [],
    "preview": "/styles/data-physical.mp4",
    "poster": "/styles/data-physical.jpg"
   },
   {
    "id": "teardown",
    "name_zh": "产品拆解",
-   "description_zh": "开源键盘的一半在一次环绕中逐层拆开，看到主控再合拢，标上真实尺寸。",
+   "description_zh": "一只无线耳机沿轴线拆开，零件悬浮排开并标注。",
    "category_zh": "实证影像",
    "input_type": "material",
    "user_provides": {
@@ -1047,18 +1761,15 @@
     "产品页",
     "规格讲解"
    ],
-   "attribution": "Preview/poster from “21 Keys, Opened”, a Lemo-Opuscar demo film by LemoLab (https://github.com/lemomo-ai/lemo-opuscar), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: trimmed to 6 s (5–11 s), downscaled to 640 px, 15 fps, re-encoded H.264 without audio; poster = one frame at 9.75 s, downscaled. Third-party material in this excerpt: Corne keyboard (crkbd) by foostan, CC BY 4.0, https://github.com/foostan/crkbd — geometry from its KiCad/STEP files, left half only, modified; Poly Haven “photo_studio_loft_hall” HDRI, CC0.",
-   "third_party_in_preview": [
-    "Corne keyboard (crkbd) by foostan, CC BY 4.0, https://github.com/foostan/crkbd — geometry from its KiCad/STEP files, left half only, modified",
-    "Poly Haven “photo_studio_loft_hall” HDRI, CC0"
-   ],
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt adapted from Lemo-Opuscar by LemoLab (MIT, https://github.com/lemomo-ai/lemo-opuscar, version 3961ddb).",
+   "third_party_in_preview": [],
    "preview": "/styles/teardown.mp4",
    "poster": "/styles/teardown.jpg"
   },
   {
    "id": "microscope",
    "name_zh": "显微叙事",
-   "description_zh": "一镜从肝组织玻片推到单个细胞核，两个圆逐像素数出 2.4 倍的蓝。",
+   "description_zh": "显微镜下细胞缓缓分裂，标尺显示 10 微米。",
    "category_zh": "实证影像",
    "input_type": "material",
    "user_provides": {
@@ -1072,17 +1783,15 @@
     "材料科学",
     "护肤科学"
    ],
-   "attribution": "Preview/poster from “Measured Blue”, a Lemo-Opuscar demo film by LemoLab (https://github.com/lemomo-ai/lemo-opuscar), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: trimmed to 6 s (24–30 s), downscaled to 640 px, 15 fps, re-encoded H.264 without audio; poster = one frame at 28.5 s, downscaled. Third-party material in this excerpt: Ventana-1.bif whole-slide scan (human liver, trichrome), credit PathAI, CC0, via the OpenSlide test-data index — cropped, graded.",
-   "third_party_in_preview": [
-    "Ventana-1.bif whole-slide scan (human liver, trichrome), credit PathAI, CC0, via the OpenSlide test-data index — cropped, graded"
-   ],
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt adapted from Lemo-Opuscar by LemoLab (MIT, https://github.com/lemomo-ai/lemo-opuscar, version 3961ddb).",
+   "third_party_in_preview": [],
    "preview": "/styles/microscope.mp4",
    "poster": "/styles/microscope.jpg"
   },
   {
    "id": "archive-lighttable",
    "name_zh": "档案灯台",
-   "description_zh": "电报说最长飞了 57 秒；放大镜下，莱特兄弟的底片和档案说是 59 秒。",
+   "description_zh": "灯台上排开一家老照相馆的底片，放大镜移过一张合影。",
    "category_zh": "实证影像",
    "input_type": "material",
    "user_provides": {
@@ -1096,17 +1805,169 @@
     "档案故事",
     "博物馆"
    ],
-   "attribution": "Preview/poster from “Two Seconds Short”, a Lemo-Opuscar demo film by LemoLab (https://github.com/lemomo-ai/lemo-opuscar), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: trimmed to 6 s (16–22 s), downscaled to 640 px, 15 fps, re-encoded H.264 without audio; poster = one frame at 17.5 s, downscaled. Third-party material in this excerpt: Wright brothers glass negatives (LC-DIG-ppprs-00626 and related), Library of Congress, public domain — inverted, masked, layered.",
-   "third_party_in_preview": [
-    "Wright brothers glass negatives (LC-DIG-ppprs-00626 and related), Library of Congress, public domain — inverted, masked, layered"
-   ],
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt adapted from Lemo-Opuscar by LemoLab (MIT, https://github.com/lemomo-ai/lemo-opuscar, version 3961ddb).",
+   "third_party_in_preview": [],
    "preview": "/styles/archive-lighttable.mp4",
    "poster": "/styles/archive-lighttable.jpg"
   },
   {
+   "id": "flow-field",
+   "name_zh": "风场流线",
+   "description_zh": "风从高压吹向低压，绕过山脉，汇成季风。",
+   "category_zh": "实证影像",
+   "input_type": "topic",
+   "user_provides": {
+    "summary_zh": "一段文案或一个主题",
+    "own_video": "no",
+    "script_or_topic": "required",
+    "voice_over": "可选：用户自录或默认 TTS"
+   },
+   "uses": [
+    "气候与科学",
+    "地理",
+    "科普讲解"
+   ],
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt and text presets written by OpenTake.",
+   "third_party_in_preview": [],
+   "preview": "/styles/flow-field.mp4",
+   "poster": "/styles/flow-field.jpg"
+  },
+  {
+   "id": "oscilloscope",
+   "name_zh": "示波器图形",
+   "description_zh": "声音是空气的振动：频率越高，音调越高。",
+   "category_zh": "实证影像",
+   "input_type": "topic",
+   "user_provides": {
+    "summary_zh": "一段文案或一个主题",
+    "own_video": "no",
+    "script_or_topic": "required",
+    "voice_over": "可选：用户自录或默认 TTS"
+   },
+   "uses": [
+    "科普讲解",
+    "音乐 MV",
+    "科技品牌"
+   ],
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt and text presets written by OpenTake.",
+   "third_party_in_preview": [],
+   "preview": "/styles/oscilloscope.mp4",
+   "poster": "/styles/oscilloscope.jpg"
+  },
+  {
+   "id": "xray-scan",
+   "name_zh": "安检透视",
+   "description_zh": "一个背包过安检：充电宝、雨伞、水杯，一眼看穿。",
+   "category_zh": "实证影像",
+   "input_type": "topic",
+   "user_provides": {
+    "summary_zh": "一段文案或一个主题",
+    "own_video": "no",
+    "script_or_topic": "required",
+    "voice_over": "可选：用户自录或默认 TTS"
+   },
+   "uses": [
+    "讲解",
+    "科学",
+    "社交短视频"
+   ],
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt and text presets written by OpenTake.",
+   "third_party_in_preview": [],
+   "preview": "/styles/xray-scan.mp4",
+   "poster": "/styles/xray-scan.jpg"
+  },
+  {
+   "id": "radar-sweep",
+   "name_zh": "雷达扫描",
+   "description_zh": "雷达每转一圈，就把附近的飞机重新找一遍。",
+   "category_zh": "实证影像",
+   "input_type": "topic",
+   "user_provides": {
+    "summary_zh": "一段文案或一个主题",
+    "own_video": "no",
+    "script_or_topic": "required",
+    "voice_over": "可选：用户自录或默认 TTS"
+   },
+   "uses": [
+    "交通",
+    "科普讲解",
+    "简报"
+   ],
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt and text presets written by OpenTake.",
+   "third_party_in_preview": [],
+   "preview": "/styles/radar-sweep.mp4",
+   "poster": "/styles/radar-sweep.jpg"
+  },
+  {
+   "id": "thermal-cam",
+   "name_zh": "热成像",
+   "description_zh": "冬天夜里的房子：窗户和门缝漏热最多。",
+   "category_zh": "实证影像",
+   "input_type": "topic",
+   "user_provides": {
+    "summary_zh": "一段文案或一个主题",
+    "own_video": "no",
+    "script_or_topic": "required",
+    "voice_over": "可选：用户自录或默认 TTS"
+   },
+   "uses": [
+    "科普讲解",
+    "环境",
+    "房地产"
+   ],
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt and text presets written by OpenTake.",
+   "third_party_in_preview": [],
+   "preview": "/styles/thermal-cam.mp4",
+   "poster": "/styles/thermal-cam.jpg"
+  },
+  {
+   "id": "terrain-map",
+   "name_zh": "地形沙盘",
+   "description_zh": "长江从青藏高原出发，一路向东流进大海。",
+   "category_zh": "实证影像",
+   "input_type": "topic",
+   "user_provides": {
+    "summary_zh": "一段文案或一个主题",
+    "own_video": "no",
+    "script_or_topic": "required",
+    "voice_over": "可选：用户自录或默认 TTS"
+   },
+   "uses": [
+    "地理",
+    "旅行",
+    "自然纪录片"
+   ],
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt and text presets written by OpenTake.",
+   "third_party_in_preview": [],
+   "preview": "/styles/terrain-map.mp4",
+   "poster": "/styles/terrain-map.jpg"
+  },
+  {
+   "id": "agent-sim",
+   "name_zh": "人群模拟",
+   "description_zh": "一个人插队，整条队伍都会慢下来。",
+   "category_zh": "实证影像",
+   "input_type": "topic",
+   "user_provides": {
+    "summary_zh": "一段文案或一个主题",
+    "own_video": "no",
+    "script_or_topic": "required",
+    "voice_over": "可选：用户自录或默认 TTS"
+   },
+   "uses": [
+    "讲解",
+    "科学",
+    "城市规划"
+   ],
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt and text presets written by OpenTake.",
+   "third_party_in_preview": [],
+   "preview": "/styles/agent-sim.mp4",
+   "poster": "/styles/agent-sim.jpg"
+  },
+  {
    "id": "caption-news",
    "name_zh": "字幕新闻",
-   "description_zh": "美国一年死掉 130 万箱蜜蜂，总数却涨了 6%：静音也能看懂的新闻。",
+   "description_zh": "港口吊车装卸集装箱，大字幕一句句跳出关键数字。",
    "category_zh": "剪辑与纪实",
    "input_type": "footage",
    "user_provides": {
@@ -1120,11 +1981,10 @@
     "报告解读",
     "数据短片"
    ],
-   "attribution": "Preview/poster from “The Bee Ledger”, a Lemo-Opuscar demo film by LemoLab (https://github.com/lemomo-ai/lemo-opuscar), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: trimmed to 6 s (19.5–25.5 s), downscaled to 640 px, 15 fps, re-encoded H.264 without audio; poster = one frame at 22.3 s, downscaled. Third-party material in this excerpt: “Te veel bijen in de Biesbosch…” by Altena TV (A-TV), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), https://commons.wikimedia.org/wiki/File:Te_veel_bijen_in_de_Biesbosch_door_bijenkasten_in_de_Noordwaard_-_Altena_TV.webm — cropped, logo cropped out, desaturated; “Three bee packages for Park” by vastateparksstaff (Virginia State Parks), CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/), https://commons.wikimedia.org/wiki/File:Three_bee_packages_for_Park_(16272512611).jpg — cropped, graded; “People's Garden Apiary and Pollinator Garden” (USDA) and “Queen Bee” (USGS Bee Inventory and Monitoring Lab), public domain.",
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt adapted from Lemo-Opuscar by LemoLab (MIT, https://github.com/lemomo-ai/lemo-opuscar, version 3961ddb). Third-party material in this excerpt: “Heavy Machinery Used In Seaports Unloading Containers From A Cargo Ship” by Tom Fisk — Pexels License (https://www.pexels.com/video/heavy-machinery-used-in-seaports-unloading-containers-from-a-cargo-ship-3058057/); “Drone Footage Of A Sea Harbor Operation At Night” by Tom Fisk — Pexels License (https://www.pexels.com/video/drone-footage-of-a-sea-harbor-operation-at-night-3075999/).",
    "third_party_in_preview": [
-    "“Te veel bijen in de Biesbosch…” by Altena TV (A-TV), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), https://commons.wikimedia.org/wiki/File:Te_veel_bijen_in_de_Biesbosch_door_bijenkasten_in_de_Noordwaard_-_Altena_TV.webm — cropped, logo cropped out, desaturated",
-    "“Three bee packages for Park” by vastateparksstaff (Virginia State Parks), CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/), https://commons.wikimedia.org/wiki/File:Three_bee_packages_for_Park_(16272512611).jpg — cropped, graded",
-    "“People's Garden Apiary and Pollinator Garden” (USDA) and “Queen Bee” (USGS Bee Inventory and Monitoring Lab), public domain"
+    "“Heavy Machinery Used In Seaports Unloading Containers From A Cargo Ship” by Tom Fisk — Pexels License (https://www.pexels.com/video/heavy-machinery-used-in-seaports-unloading-containers-from-a-cargo-ship-3058057/)",
+    "“Drone Footage Of A Sea Harbor Operation At Night” by Tom Fisk — Pexels License (https://www.pexels.com/video/drone-footage-of-a-sea-harbor-operation-at-night-3075999/)"
    ],
    "preview": "/styles/caption-news.mp4",
    "poster": "/styles/caption-news.jpg"
@@ -1132,7 +1992,7 @@
   {
    "id": "newsreel",
    "name_zh": "1920s 新闻影片",
-   "description_zh": "1926 年报纸说查尔斯顿会跳坏膝盖，福特工人野餐会上的孩子照跳不误。",
+   "description_zh": "1920 年代的新闻片：岸边人群围看，一架水上飞机滑过水面腾空而起。",
    "category_zh": "剪辑与纪实",
    "input_type": "footage",
    "user_provides": {
@@ -1146,9 +2006,10 @@
     "时代风潮",
     "周年纪念"
    ],
-   "attribution": "Preview/poster from “Knock-Knee Alert”, a Lemo-Opuscar demo film by LemoLab (https://github.com/lemomo-ai/lemo-opuscar), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: trimmed to 6 s (29.5–35.5 s), downscaled to 640 px, 15 fps, re-encoded H.264 without audio; poster = one frame at 32.5 s, downscaled. Third-party material in this excerpt: Ford Motor Company Film Collection, U.S. National Archives (FC-4158 and related reels, 1924–27) — copyright-free (rights transferred to NARA 1962).",
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt adapted from Lemo-Opuscar by LemoLab (MIT, https://github.com/lemomo-ai/lemo-opuscar, version 3961ddb). Third-party material in this excerpt: “[Dole Air Race, 1927]” by Kinograms / Prelinger Archives — Public domain (https://archive.org/details/DoleAirR1927); “Start of Epic Flight” by Pathé News / Prelinger Archives — Public domain in the United States (circa 1925 American newsreel) (https://archive.org/details/200677_Start_Of_Epic_Flight).",
    "third_party_in_preview": [
-    "Ford Motor Company Film Collection, U.S. National Archives (FC-4158 and related reels, 1924–27) — copyright-free (rights transferred to NARA 1962)"
+    "“[Dole Air Race, 1927]” by Kinograms / Prelinger Archives — Public domain (https://archive.org/details/DoleAirR1927)",
+    "“Start of Epic Flight” by Pathé News / Prelinger Archives — Public domain in the United States (circa 1925 American newsreel) (https://archive.org/details/200677_Start_Of_Epic_Flight)"
    ],
    "preview": "/styles/newsreel.mp4",
    "poster": "/styles/newsreel.jpg"
@@ -1156,7 +2017,7 @@
   {
    "id": "countdown",
    "name_zh": "实时倒计时分屏",
-   "description_zh": "阿尔忒弥斯二号发射的最后一分钟，一秒不剪：格子从 1 开到 9，点火合成 1。",
+   "description_zh": "火箭发射台分屏倒计时，最后三秒点火升空。",
    "category_zh": "剪辑与纪实",
    "input_type": "footage",
    "user_provides": {
@@ -1170,9 +2031,9 @@
     "倒计时",
     "直播活动"
    ],
-   "attribution": "Preview/poster from “Counting Itself Down”, a Lemo-Opuscar demo film by LemoLab (https://github.com/lemomo-ai/lemo-opuscar), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: trimmed to 6 s (26.5–32.5 s), downscaled to 640 px, 15 fps, re-encoded H.264 without audio; poster = one frame at 28.5 s, downscaled. Third-party material in this excerpt: NASA footage and photographs of the Artemis II launch (images.nasa.gov), U.S. federal government works, public domain — NASA did not make or endorse this.",
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt adapted from Lemo-Opuscar by LemoLab (MIT, https://github.com/lemomo-ai/lemo-opuscar, version 3961ddb). Third-party material in this excerpt: “Artemis I Launch - Engineering Views - Tracking” by NASA / Kennedy Space Center — U.S. Government work, public domain in the United States (https://images.nasa.gov/details/KSC-20221116-MH-NAS01-0001-Artemis_I_Launch_Engineering_Views_Tracking_LC_39B-3319023).",
    "third_party_in_preview": [
-    "NASA footage and photographs of the Artemis II launch (images.nasa.gov), U.S. federal government works, public domain — NASA did not make or endorse this"
+    "“Artemis I Launch - Engineering Views - Tracking” by NASA / Kennedy Space Center — U.S. Government work, public domain in the United States (https://images.nasa.gov/details/KSC-20221116-MH-NAS01-0001-Artemis_I_Launch_Engineering_Views_Tracking_LC_39B-3319023)"
    ],
    "preview": "/styles/countdown.mp4",
    "poster": "/styles/countdown.jpg"
@@ -1180,7 +2041,7 @@
   {
    "id": "city-symphony",
    "name_zh": "延时交响",
-   "description_zh": "纽约的一天：延时光河、踩着十六分音符的网格，1899 年和今天并排。",
+   "description_zh": "城市从清晨到夜晚：车流、地铁、窗口的灯，按节拍剪在一起。",
    "category_zh": "剪辑与纪实",
    "input_type": "footage",
    "user_provides": {
@@ -1194,11 +2055,12 @@
     "音乐混剪",
     "开场"
    ],
-   "attribution": "Preview/poster from “One Day in New York”, a Lemo-Opuscar demo film by LemoLab (https://github.com/lemomo-ai/lemo-opuscar), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: trimmed to 6 s (26.5–32.5 s), downscaled to 640 px, 15 fps, re-encoded H.264 without audio; poster = one frame at 29.5 s, downscaled. Third-party material in this excerpt: “New York in Motion” by Scott Herder (2018), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), https://commons.wikimedia.org/wiki/File:New_York_in_Motion.webm — scaled, cropped, split-screen, graded; “New Brooklyn to New York via Brooklyn Bridge, no. 2” (Edison, 1899), Library of Congress, public domain; “Interior, Grand Central Station” by Carol M. Highsmith, Library of Congress, public domain.",
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt adapted from Lemo-Opuscar by LemoLab (MIT, https://github.com/lemomo-ai/lemo-opuscar, version 3961ddb). Third-party material in this excerpt: “Time Lapse of Heavy Traffic on Highway Bridges at Dawn” by Jim Baker — Pexels License (https://www.pexels.com/video/time-lapse-of-heavy-traffic-on-highway-bridges-at-dawn-16452704/); “Time Lapse of a Subway Tunnel” by Video Fullness — Pexels License (https://www.pexels.com/video/time-lapse-of-a-subway-tunnel-13384569/); “Buildings Under the Evening Sky” by Furqan Raza — Pexels License (https://www.pexels.com/video/buildings-under-the-evening-sky-5368348/); “View from outside of people working in offices” by Adrian Frentescu — Pexels License (https://www.pexels.com/video/view-from-outside-of-people-working-in-offices-9674159/).",
    "third_party_in_preview": [
-    "“New York in Motion” by Scott Herder (2018), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), https://commons.wikimedia.org/wiki/File:New_York_in_Motion.webm — scaled, cropped, split-screen, graded",
-    "“New Brooklyn to New York via Brooklyn Bridge, no. 2” (Edison, 1899), Library of Congress, public domain",
-    "“Interior, Grand Central Station” by Carol M. Highsmith, Library of Congress, public domain"
+    "“Time Lapse of Heavy Traffic on Highway Bridges at Dawn” by Jim Baker — Pexels License (https://www.pexels.com/video/time-lapse-of-heavy-traffic-on-highway-bridges-at-dawn-16452704/)",
+    "“Time Lapse of a Subway Tunnel” by Video Fullness — Pexels License (https://www.pexels.com/video/time-lapse-of-a-subway-tunnel-13384569/)",
+    "“Buildings Under the Evening Sky” by Furqan Raza — Pexels License (https://www.pexels.com/video/buildings-under-the-evening-sky-5368348/)",
+    "“View from outside of people working in offices” by Adrian Frentescu — Pexels License (https://www.pexels.com/video/view-from-outside-of-people-working-in-offices-9674159/)"
    ],
    "preview": "/styles/city-symphony.mp4",
    "poster": "/styles/city-symphony.jpg"
@@ -1206,7 +2068,7 @@
   {
    "id": "visual-investigation",
    "name_zh": "视觉调查",
-   "description_zh": "新闻片、照片、证词和调查报告排上同一条时间轴，五路来源指向一处。",
+   "description_zh": "两段街头画面对齐时间线，标出同一辆车出现的位置。",
    "category_zh": "剪辑与纪实",
    "input_type": "footage",
    "user_provides": {
@@ -1220,10 +2082,10 @@
     "事实核查",
     "事故报告"
    ],
-   "attribution": "Preview/poster from “The Hindenburg: Four Minutes, 32 Seconds”, a Lemo-Opuscar demo film by LemoLab (https://github.com/lemomo-ai/lemo-opuscar), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: trimmed to 6 s (28–34 s), downscaled to 640 px, 15 fps, re-encoded H.264 without audio; poster = one frame at 31.5 s, downscaled. Third-party material in this excerpt: “Special Release – Zeppelin Explodes Scores Dead”, Universal Newsreel 1937, U.S. National Archives, public domain; FBI file “Hindenburg” (1937) and U.S. Navy photographs (Gus Pasquarella; NH 57973), public domain.",
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt adapted from Lemo-Opuscar by LemoLab (MIT, https://github.com/lemomo-ai/lemo-opuscar, version 3961ddb). Third-party material in this excerpt: “Drone Footage Cape Town's Main Road” by Taryn Elliott — Pexels License (https://www.pexels.com/video/drone-footage-cape-town-s-main-road-5664969/); “Traffic In The City Main Road” by Taryn Elliott — Pexels License (https://www.pexels.com/video/traffic-in-the-city-main-road-5664970/).",
    "third_party_in_preview": [
-    "“Special Release – Zeppelin Explodes Scores Dead”, Universal Newsreel 1937, U.S. National Archives, public domain",
-    "FBI file “Hindenburg” (1937) and U.S. Navy photographs (Gus Pasquarella; NH 57973), public domain"
+    "“Drone Footage Cape Town's Main Road” by Taryn Elliott — Pexels License (https://www.pexels.com/video/drone-footage-cape-town-s-main-road-5664969/)",
+    "“Traffic In The City Main Road” by Taryn Elliott — Pexels License (https://www.pexels.com/video/traffic-in-the-city-main-road-5664970/)"
    ],
    "preview": "/styles/visual-investigation.mp4",
    "poster": "/styles/visual-investigation.jpg"
@@ -1231,7 +2093,7 @@
   {
    "id": "kino-montage",
    "name_zh": "构成主义蒙太奇",
-   "description_zh": "帝国大厦的小册子写着建造者，工地实拍和老照片给出答案：每天 2,500 人。",
+   "description_zh": "齿轮、锤子、钢水，斜线构图里口号字一记记砸下来。",
    "category_zh": "剪辑与纪实",
    "input_type": "footage",
    "user_provides": {
@@ -1245,10 +2107,10 @@
     "里程碑",
     "众人合力"
    ],
-   "attribution": "Preview/poster from “410 Days”, a Lemo-Opuscar demo film by LemoLab (https://github.com/lemomo-ai/lemo-opuscar), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: trimmed to 6 s (7–13 s), downscaled to 640 px, 15 fps, re-encoded H.264 without audio; poster = one frame at 10.5 s, downscaled. Third-party material in this excerpt: “Empires of Steel” (American Bridge Company, 1930–31), Internet Archive, public domain; “What Everybody Wants to Know About Empire State” (1931 brochure), Columbia University Libraries, public domain.",
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt adapted from Lemo-Opuscar by LemoLab (MIT, https://github.com/lemomo-ai/lemo-opuscar, version 3961ddb). Third-party material in this excerpt: “Master Hands” by Jam Handy Organization / Prelinger Archives — Public domain in the United States (https://archive.org/details/masterhandscomplete4kh264); “Steel: A Symphony of Industry” by Audio Productions / Prelinger Archives — Public domain in the United States (https://archive.org/details/SteelASy1936).",
    "third_party_in_preview": [
-    "“Empires of Steel” (American Bridge Company, 1930–31), Internet Archive, public domain",
-    "“What Everybody Wants to Know About Empire State” (1931 brochure), Columbia University Libraries, public domain"
+    "“Master Hands” by Jam Handy Organization / Prelinger Archives — Public domain in the United States (https://archive.org/details/masterhandscomplete4kh264)",
+    "“Steel: A Symphony of Industry” by Audio Productions / Prelinger Archives — Public domain in the United States (https://archive.org/details/SteelASy1936)"
    ],
    "preview": "/styles/kino-montage.mp4",
    "poster": "/styles/kino-montage.jpg"
@@ -1256,7 +2118,7 @@
   {
    "id": "news-package",
    "name_zh": "电视新闻包装",
-   "description_zh": "一周四条 AI 新闻，一整套电视台包装：串联单、标题条、翻牌价格表、规格卡。",
+   "description_zh": "快讯条滑入，三条科技新闻轮番播报，行情数字跳动。",
    "category_zh": "剪辑与纪实",
    "input_type": "material",
    "user_provides": {
@@ -1270,10 +2132,8 @@
     "快讯",
     "行情播报"
    ],
-   "attribution": "Preview/poster from “The Week in AI”, a Lemo-Opuscar demo film by LemoLab (https://github.com/lemomo-ai/lemo-opuscar), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: trimmed to 6 s (15–21 s), downscaled to 640 px, 15 fps, re-encoded H.264 without audio; poster = one frame at 17.4 s, downscaled. Third-party material in this excerpt: KOSPI daily closes (Korea Exchange via Naver Finance) — facts; background plate AI-generated with the Codex image tool for the demo (labelled as illustration).",
-   "third_party_in_preview": [
-    "KOSPI daily closes (Korea Exchange via Naver Finance) — facts; background plate AI-generated with the Codex image tool for the demo (labelled as illustration)"
-   ],
+   "attribution": "Preview/poster: an original demo film made for OpenTake (2026-11), drawn in code with no video model. Style prompt adapted from Lemo-Opuscar by LemoLab (MIT, https://github.com/lemomo-ai/lemo-opuscar, version 3961ddb).",
+   "third_party_in_preview": [],
    "preview": "/styles/news-package.mp4",
    "poster": "/styles/news-package.jpg"
   }

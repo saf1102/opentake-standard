@@ -37,6 +37,17 @@ export function filmAgentArgs(agent:ResolvedFilmAgent,a:TurnArgs):string[] {
   // Additional provider options are session-local; default Codex args remain byte-for-byte unchanged.
   return agent.args?.length?[args[0],...agent.args,...args.slice(1)]:args;
 }
+/** Module callers retain their original sandbox. Read-only work does not inherit film tool approvals. */
+export function moduleAgentArgs(agent:ResolvedFilmAgent,turn:TurnArgs,readOnly:boolean){
+ const args=filmAgentArgs(agent,turn);
+ if(agent.agent==='claude'){
+  const index=args.indexOf('--tools');
+  if(readOnly&&index>=0)args[index+1]='Read,Glob,Grep';
+  return args;
+ }
+ const automaticApprovals=new Set(['--allow-all','--force','--dangerously-skip-permissions','--approval-mode','yolo','--permission-mode','bypass_permissions','bypassPermissions']);
+ return args.filter(arg=>!automaticApprovals.has(arg));
+}
 export function applyClaudeEvent(steps:GeneralStep[],event:Record<string,unknown>,at:string):EventOutcome {
   if(event.type==='system' && event.subtype==='init') return {steps,threadId:String(event.session_id||'')||undefined};
   if(event.type==='result') {
@@ -102,7 +113,7 @@ export function startFilmAgent(agent:ResolvedFilmAgent,args:string[],options:Par
       if(agent.env?.DEEPSEEK_API_KEY)env.DEEPSEEK_API_KEY=agent.env.DEEPSEEK_API_KEY;
       options={...options,env};
     }
-    return observe(startAcpAgent(agent.executable,args,{...options,...(id==='builtin'?{env:{...agent.env,...OFFLINE_PACKAGES,...Object.fromEntries(Object.entries(options.env).filter(([name])=>/^(CW_(WORK|MEDIA|KIT|BIN|FFMPEG|FFPROBE|CHROME|HFX_CHROME|PYTHON|NODE_MODULES|FONT_MANIFEST_SHA256|FONT_DIRS|ICONS_DIR|NETWORK|STYLE)|PATH|TMP|TEMP|TMPDIR|TMPPREFIX|ZDOTDIR|LINKREADER_BIN_DIR|PLAYWRIGHT_CHROMIUM_EXECUTABLE|PYTHON(UTF8|PATH|DONTWRITEBYTECODE|NOUSERSITE|PYCACHEPREFIX)|PIP_NO_INDEX|HF_HUB_OFFLINE|TRANSFORMERS_OFFLINE)$/i.test(name)))}}:{}),onEvent,agent:id,model:agent.model,redact:filmAgentRedactor(options.env)}));
+    return observe(startAcpAgent(agent.executable,args,{...options,...(id==='builtin'?{env:{...agent.env,...OFFLINE_PACKAGES,...Object.fromEntries(Object.entries(options.env).filter(([name])=>/^(CW_(WORK|MEDIA|KIT|BIN|FFMPEG|FFPROBE|CHROME|HFX_CHROME|PYTHON|NODE_MODULES|FONT_MANIFEST_SHA256|FONT_DIRS|ICONS_DIR|NETWORK|STYLE)|PATH|TMP|TEMP|TMPDIR|TMPPREFIX|ZDOTDIR|LINKREADER_BIN_DIR|PLAYWRIGHT_CHROMIUM_EXECUTABLE|PYTHON(UTF8|PATH|DONTWRITEBYTECODE|NOUSERSITE|PYCACHEPREFIX)|PIP_NO_INDEX|HF_HUB_OFFLINE|TRANSFORMERS_OFFLINE)$/i.test(name)))}}:{}),onEvent,agent:id,model:agent.model,effort:agent.effort,redact:filmAgentRedactor(options.env)}));
   }
   const prompt=id==='claude' && options.images?.length?`${options.prompt}\n\n请用 Read 查看以下参考图片：\n${options.images.join('\n')}`:options.prompt;
   const redact=filmAgentRedactor(options.env);

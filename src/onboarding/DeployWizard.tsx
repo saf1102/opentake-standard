@@ -1,6 +1,6 @@
-import {harnessRouteLabel} from '../../shared/agent-connections';
+import {harnessRouteLabel,AGENT_REGIONS,AGENT_REGION_LABELS,agentRegion} from '../../shared/agent-connections';
 import type {ConnectionView} from '../studio/connections';
-import {useEffect,useRef,useState,type CSSProperties} from 'react';
+import {useEffect,useRef,useState,type CSSProperties,type ReactNode} from 'react';
 import {createPortal} from 'react-dom';
 import {useNavigate} from 'react-router';
 import {AgentMark} from '@/studio/components/AgentMark';
@@ -23,6 +23,13 @@ function Ring({ok,total}:{ok:number;total:number}){
 }
 
 /** The header button: bright purple while something still needs doing, a quiet tick once this Mac is ready. */
+// 智能体分「中国区 · 中国大陆直连」「非中国区」两段（S先生 2026-11-28 定），内置智能体放最前；和设置里的分栏一致。
+function deployRegions<T extends {id:string}>(items:T[],render:(item:T)=>ReactNode){
+ const order=Object.keys(AGENT_REGIONS),loose=items.filter(item=>!agentRegion(item.id));
+ return <>{loose.length>0&&<div className="ot-deploy-agents ot-deploy-auto-agents">{loose.map(render)}</div>}
+  {(['cn','global'] as const).map(region=>{const list=items.filter(item=>agentRegion(item.id)===region).sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));return list.length?<div key={region} className="ot-deploy-region"><h6>{AGENT_REGION_LABELS[region].title}<span>{AGENT_REGION_LABELS[region].note}</span></h6><div className="ot-deploy-agents ot-deploy-auto-agents">{list.map(render)}</div></div>:null})}</>;
+}
+
 export function DeployButton(){
  useAccountAndFirstRun();
  const connections=useConnections();
@@ -98,9 +105,9 @@ export function DeployWizard(){
       <span className="ot-deploy-slot">{item.id==='agent'&&UNIFIED_AGENTS?<span className="ot-deploy-agent-manage"><button type="button" disabled={connections.loading} onClick={()=>void refreshConnections(true)}>重新查找</button><button type="button" onClick={()=>manage()}>在设置里管理 →</button></span>:done&&result?.action&&(state==='act'||state==='opt'||(state==='ok'&&result.action.kind==='system'))?<button className="ot-deploy-act" onClick={()=>void act(item.id,result.action!)}>{watching===item.id?'等待完成…':result.action.label}</button>:optional&&state==='ok'?<span className="ot-deploy-tag">可选</span>:null}</span>
       {item.id==='perf'&&<div className={`ot-deploy-chips${done?'':' is-pending'}`}>{(result?.chips||['CPU','GPU','内存','系统','系统盘','硬件编码']).map(chip=><span key={chip}>{chip}</span>)}</div>}
       {item.id==='agent'&&UNIFIED_AGENTS&&connections.error&&<p role="alert" className="ot-deploy-connection-error">{connections.error}</p>}
-      {item.id==='agent'&&UNIFIED_AGENTS&&connections.connections.length>0&&<><div className="ot-deploy-agents ot-deploy-auto-agents">{connections.connections.filter(item=>item.kind==='agent'&&prominent(item)).map(renderAgent)}</div>{connections.connections.some(item=>item.kind==='agent'&&!prominent(item))&&<details className="ot-deploy-agent-more"><summary>更多智能体 · {connections.connections.filter(item=>item.kind==='agent'&&!prominent(item)).length} 个未安装</summary><div className="ot-deploy-agents ot-deploy-auto-agents">{connections.connections.filter(item=>item.kind==='agent'&&!prominent(item)).map(renderAgent)}</div></details>}</>}
+      {item.id==='agent'&&UNIFIED_AGENTS&&connections.connections.length>0&&<>{deployRegions(connections.connections.filter(item=>item.kind==='agent'&&prominent(item)),renderAgent)}{connections.connections.some(item=>item.kind==='agent'&&!prominent(item))&&<details className="ot-deploy-agent-more"><summary>更多智能体 · {connections.connections.filter(item=>item.kind==='agent'&&!prominent(item)).length} 个未安装</summary>{deployRegions(connections.connections.filter(item=>item.kind==='agent'&&!prominent(item)),renderAgent)}</details>}</>}
 
-      {item.id==='agent'&&(!UNIFIED_AGENTS||!connections.connections.length)&&<div className="ot-deploy-agents">{(result?.agents||pendingAgents.map(id=>({id,name:{builtin:'内置智能体',codex:'Codex',claude:'Claude Code',kimi:'Kimi',deepseek:'DeepSeek',minimax:'MiniMax Code',codebuddy:'CodeBuddy / WorkBuddy',copilot:'GitHub Copilot',cursor:'Cursor',opencode:'OpenCode',qwen:'Qwen Code'}[id],line:'',state:'off' as const,status:''}))).map(tile=>
+      {item.id==='agent'&&(!UNIFIED_AGENTS||!connections.connections.length)&&<div className="ot-deploy-agents">{(result?.agents||pendingAgents.map(id=>({id,name:{builtin:'内置智能体',codex:'Codex',claude:'Claude Code',kimi:'Kimi',deepseek:'DeepSeek',minimax:'MiniMax Code',codebuddy:'CodeBuddy / WorkBuddy',antigravity:'Antigravity 反重力',doubao:'豆包 · TRAE CLI',copilot:'GitHub Copilot',cursor:'Cursor',opencode:'OpenCode',qwen:'Qwen Code'}[id],line:'',state:'off' as const,status:''}))).map(tile=>
        <div key={tile.id} className={`ot-deploy-agent${!result?' is-pending':tile.state==='on'?' is-on':tile.state==='off'?' is-off':''}`}>
         <span className="ot-deploy-logo"><AgentMark id={tile.id as AgentId} size={24}/></span>
         <b><i/>{tile.name}</b><small>{result?tile.line:' '}</small><span>{result?tile.status:state==='checking'?'检查中…':'等待检查'}</span>

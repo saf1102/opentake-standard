@@ -14,7 +14,7 @@ test('Windows 分享锁仅重试限定错误，并保留最终错误与次数上
  assert.equal(retrySync(()=>{if(++attempts<3)throw Object.assign(Error('locked'),{code:'EBUSY'});return 'saved';},'win32',(n:number)=>waits.push(n)),'saved');
  assert.deepEqual(waits,[15,30]);assert.equal(attempts,3);
  attempts=0;const denied=Object.assign(Error('locked'),{code:'EPERM'});
- assert.throws(()=>retrySync(()=>{attempts++;throw denied},'win32',()=>{}),error=>error===denied);assert.equal(attempts,7);
+ assert.throws(()=>retrySync(()=>{attempts++;throw denied},'win32',()=>{},{now:()=>0,timeoutMs:45}),error=>error===denied);assert.equal(attempts,2);
  attempts=0;assert.throws(()=>retrySync(()=>{attempts++;throw denied},'darwin',()=>{}));assert.equal(attempts,1);
  const space=Object.assign(Error('full'),{code:'ENOSPC'});attempts=0;
  assert.throws(()=>retrySync(()=>{attempts++;throw space},'win32',()=>{}),error=>error===space);assert.equal(attempts,1);

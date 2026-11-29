@@ -1,3 +1,4 @@
+import {fontTransport,fontRegistry} from '../font-runtime.ts';
 /**
  * The agent's pages run on their own origin, never the editor's: http://v<N>-<projectId>.localhost:<port>/<page>.
  * Each version gets its own host, so a page can reach only its snapshot (versions/vN/work), the project's media
@@ -55,10 +56,12 @@ async function handle(req: http.IncomingMessage, res: http.ServerResponse) {
   if (url.pathname === '/_ot/hf-edit.js') { res.writeHead(200, { 'content-type': TYPES['.js'], 'cache-control': 'no-store' }); return res.end(HF_EDITS); }
   if (url.pathname === '/_ot/hf-speed.js') { res.writeHead(200, { 'content-type': TYPES['.js'], 'cache-control': 'no-store' }); return res.end(HF_SPEED); }
   if (url.pathname === '/_hf/runtime.js') { res.writeHead(200, { 'content-type': TYPES['.js'], 'cache-control': 'no-cache' }); return res.end(runtimeSource()); }
+  const bundled=fontTransport.asset(url.pathname);if(bundled){res.writeHead(200,{'content-type':bundled.contentType});return res.end(bundled.body);}
   const file = (await kitResolver())(url.pathname, { work, media: path.join(dir, 'media') });
   if (!file || !fs.existsSync(file) || !fs.statSync(file).isFile()) return fail(404, 'file');
   const type = TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream';
   const headers: Record<string, string> = { 'content-type': type, 'content-security-policy': CSP, 'cache-control': 'no-cache', 'access-control-allow-origin': '*' };
+  if(process.platform==='win32')headers['ETag']='"'+fontRegistry.cacheIdentity()+'-'+fs.statSync(file).mtimeMs+'"';
   if (type.startsWith('text/html')) {
     let html = fs.readFileSync(file, 'utf8');
     if (isHyperframesWork(work)) {
@@ -82,8 +85,9 @@ async function handle(req: http.IncomingMessage, res: http.ServerResponse) {
       html = /<\/body>/i.test(html) ? html.replace(/<\/body>/i, `${tag}</body>`) : `${html}${tag}`;
     }
     res.writeHead(200, headers);
-    return res.end(req.method === 'HEAD' ? undefined : html);
+    return res.end(req.method === 'HEAD' ? undefined : fontRegistry.html(html));
   }
+  if(process.platform==='win32'&&type.startsWith('text/css')){res.writeHead(200,headers);return res.end(fontRegistry.css(fs.readFileSync(file,'utf8')));}
   const size = fs.statSync(file).size, range = /^bytes=(\d*)-(\d*)$/.exec(String(req.headers.range || ''));
   if (range) {
     const start = range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2])), end = range[1] && range[2] ? Math.min(size - 1, Number(range[2])) : size - 1;

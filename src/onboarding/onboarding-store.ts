@@ -1,5 +1,7 @@
+import {connectionReadyForFilm} from '../../shared/agent-connections';
 import {useSyncExternalStore} from 'react';
-import {connectionReadyForFilm,type ConnectionId,type ConnectionMode,type ConnectionView} from '../../shared/agent-connections';
+import {deploymentAgentHint} from '../general/platform';
+import type {ConnectionId,ConnectionMode,ConnectionView} from '../studio/connections';
 
 /** 一键部署：the rows of the check, the order they are shown and checked in, and which ones must pass before work starts. */
 export type CheckState='ok'|'warn'|'act'|'opt';
@@ -10,7 +12,7 @@ export type RowState='wait'|'checking'|CheckState;
 import {DEPLOY_ITEMS as editionItems} from './edition-config';
 export type DeployItem={id:DeployItemId;title:string;optional?:true};
 export const DEPLOY_ITEMS:readonly DeployItem[]=editionItems;
-export type DeployItemId='perf'|'parts'|'agent'|'account'|'disk'|'reader'|'stats'|'seedance'|'voice'|'openscreen';
+export type DeployItemId='perf'|'parts'|'agent'|'account'|'disk'|'speech'|'reader'|'stats'|'seedance'|'voice'|'openscreen';
 type Snapshot={rows:Partial<Record<DeployItemId,{state:RowState;result?:CheckResult}>>;running:boolean;checked:boolean};
 
 let snapshot:Snapshot={rows:{},running:false,checked:false};
@@ -39,7 +41,7 @@ export async function recheck(id:DeployItemId){
 export function syncDeployConnections(connections:ConnectionView[]){
  if(!connections.length)return;
  const agents=connections.filter(item=>item.kind==='agent'),ready=agents.filter(connectionReadyForFilm);
- const result:CheckResult={id:'agent',state:ready.length?'ok':'act',text:`找到 ${agents.filter(item=>item.cliInstalled).length} 个，已接通 ${agents.filter(item=>item.connected).length} 个${ready.length?'':`；给内置智能体填入模型密钥即可出片，也可以接通 Codex 等智能体`}`,agents:agents.map(item=>({id:item.id,name:item.name,line:item.id==='builtin'?'随软件提供':item.cliInstalled?'已找到命令行':'没找到命令行',state:item.connected?'on':item.cliInstalled?'found':'off',status:item.connected?'已接通':item.cliAuthMessage||'未接通'})),action:{kind:'settings',label:'管理智能体',target:'agents'}};
+ const result:CheckResult={id:'agent',state:ready.length?'ok':'act',text:`找到 ${agents.filter(item=>item.cliInstalled).length} 个，已接通 ${agents.filter(item=>item.connected).length} 个${ready.length?'':`；给内置智能体填入模型密钥即可出片，也可以接通 ${deploymentAgentHint()}`}`,agents:agents.map(item=>({id:item.id,name:item.name,line:item.id==='builtin'?'随软件提供':item.cliInstalled?'已找到命令行':'没找到命令行',state:item.connected?'on':item.cliInstalled?'found':'off',status:item.connected?'已接通':item.cliAuthMessage||'未接通'})),action:{kind:'settings',label:'管理智能体',target:'agents'}};
  setRow('agent',result.state,result);
 }
 let current:Promise<void>|null=null;

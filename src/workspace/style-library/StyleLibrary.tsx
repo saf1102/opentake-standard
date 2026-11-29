@@ -2,7 +2,7 @@ import catalog from '@/general/entrance-catalog.json'
 import {ProStyleDialog} from '@/standard/ProStyleDialog'
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react'
 import { useNavigate } from 'react-router'
-import { Check, ChevronLeft, ChevronRight, Pause, Play, Search, X } from 'lucide-react'
+import { Check, ChevronLeft, ChevronRight, Database, Pause, Play, Search, Type, Video, X } from 'lucide-react'
 import { LIBRARY_STYLES } from './library-styles'
 import {
   SOON_LABEL, STYLE_CREDIT_LINE, STYLE_INPUT_COPY, STYLE_INPUT_TYPES, countStyles, filterStyles, generalEditHref, groupStyles, isPickableStyle, neighbourStyle, rowEndIndex, styleCredit,
@@ -26,10 +26,9 @@ export type StyleLibraryProps = {
 )
 
 type Direction = 'previous' | 'next'
-const FILTERS: readonly { value: StyleFilter; label: string }[] = [
-  { value: 'all', label: '全部' },
-  ...STYLE_INPUT_TYPES.map(type => ({ value: type, label: STYLE_INPUT_COPY[type].label })),
-]
+/** The three things a person can bring, drawn the same in the big cards and the section headings (S先生 2026-11-29). */
+const TYPE_ICONS: Record<StyleInputType, typeof Video> = { footage: Video, topic: Type, material: Database }
+function SectionIcon({ type }: { type: StyleInputType }) { const Icon = TYPE_ICONS[type]; return <Icon className="sl-section__icon" size={22} strokeWidth={1.8} aria-hidden="true" /> }
 const HOVER_DELAY = 140
 
 const reducedMotion = () => typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -214,7 +213,7 @@ function StyleSection({ type, styles, order, openId, pickedId, picking, detailId
   const copy = STYLE_INPUT_COPY[type]
   return <section className="sl-section" aria-labelledby={headingId} style={{ '--sl-order': order } as CSSProperties}>
     <header className="sl-section__head">
-      <h2 id={headingId}>{copy.label}</h2>
+      <h2 id={headingId}><SectionIcon type={type} />{copy.label}</h2>
       <span className="sl-section__count">{styles.length} 种</span>
       
       <p>{copy.gives}</p>
@@ -319,12 +318,15 @@ export function StyleLibrary(props: StyleLibraryProps) {
         {query && <button type="button" className="sl-search__clear" aria-label="清除搜索" onClick={() => search('')}><X size={14} aria-hidden="true" /></button>}
       </div>
     </div>
-    <div className="sl-filters" role="group" aria-label="按你要准备的东西筛选">
-      {FILTERS.map(item => <button key={item.value} type="button" aria-pressed={filter === item.value} onClick={() => choose(item.value)}>
-        {item.label}<span className="sl-filters__count">{counts[item.value]}</span>
-      </button>)}
+    <div className="sl-types" role="group" aria-label="按你要准备的东西筛选">
+      {STYLE_INPUT_TYPES.map(type => { const Icon = TYPE_ICONS[type]; return <button key={type} type="button" className="sl-type" aria-pressed={filter === type} onClick={() => choose(filter === type ? 'all' : type)}>
+        <span className="sl-type__icon" aria-hidden="true"><Icon size={24} strokeWidth={1.8} /></span>
+        <span className="sl-type__text"><b>{STYLE_INPUT_COPY[type].label}</b><span>{STYLE_INPUT_COPY[type].gives}</span></span>
+        <em className="sl-type__count">{counts[type]}<small>种</small></em>
+      </button> })}
     </div>
-    <div className="sl-filters" role="group" aria-label="按九类用途筛选">{['全部',...categories.map(c=>c.name)].map(name=><button key={name} aria-pressed={category===name} onClick={()=>{setCategory(name);setOpenId(null)}}>{name}</button>)}<span>56 个风格 · 10 个可用</span></div>
+    <button type="button" className="sl-all" aria-pressed={filter === 'all'} onClick={() => choose('all')}>看全部 {counts.all} 个风格</button>
+    <div className="sl-filters sl-uses" role="group" aria-label="按九类用途筛选"><i className="sl-uses__label" aria-hidden="true">用途</i>{['全部',...categories.map(c=>c.name)].map(name=><button key={name} aria-pressed={category===name} onClick={()=>{setCategory(name);setOpenId(null)}}>{name}</button>)}<span>96 个风格 · 10 个可用</span></div>
     <ProStyleDialog id={proStyle} onClose={()=>setProStyle(null)}/>
     {groups.map((group, index) => <StyleSection key={group.type} type={group.type} styles={group.styles} order={index}
       openId={open ? open.id : null} pickedId={picked?.id} picking={props.mode === 'pick'}

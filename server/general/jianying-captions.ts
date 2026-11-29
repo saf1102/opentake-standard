@@ -1,3 +1,4 @@
+import {fontRegistry,fontAssets} from '../font-runtime.ts';
 /** Film text roles → the same native subtitle builder used by the spoken editor. */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -46,6 +47,7 @@ export async function generalJianyingCaptions(film: Film2, resources: string, st
   const packaged = new Map<string, string>();
   const copyFont = (file?: string) => {
     if (!file || !/\.(?:ttf|otf|ttc)$/i.test(file) || !fs.existsSync(file)) return undefined;
+    if(process.platform==='win32'){const row=fontRegistry.manifest.files.find(f=>path.resolve(file)===path.join(fontAssets.root(),f.file));if(!row)throw Error('Windows 剪映只允许随包开源字体');return fontAssets.copyFont(row.family,resources,row.weight[0],row.style==='italic').file;}
     if (packaged.has(file)) return packaged.get(file);
     // A stable filename inside Resources; never refer back to a machine font folder.
     const dest = `caption-font-${packaged.size}-${path.basename(file)}`;
@@ -53,13 +55,8 @@ export async function generalJianyingCaptions(film: Film2, resources: string, st
     packaged.set(file, dest); return dest;
   };
   let systemFonts: string[] | undefined;
-  const systemFont = (family: string) => {
-    if(process.platform==='win32'){
-      const names:Record<string,string[]>={'Kaiti SC':['simkai.ttf'],'Songti SC':['simsun.ttc'],'PingFang SC':['msyh.ttc','msyh.ttf'],'Noto Sans SC':['msyh.ttc','msyh.ttf']};
-      const dirs=[path.join(process.env.SystemRoot||'C:\\Windows','Fonts'),...fontDirs()];
-      for(const name of names[family]||[])for(const dir of dirs){const file=path.join(dir,name);if(fs.existsSync(file))return file;}
-      return undefined;
-    }
+  const systemFont = (family: string, weight=400) => {
+    if(process.platform==='win32'){const row=fontRegistry.fontEntry(family,weight);return row?path.join(fontAssets.root(),row.file):undefined;}
     const filenames: Record<string, string[]> = { 'Kaiti SC': ['Kaiti.ttc', 'STKaiti.ttf'], 'Songti SC': ['Songti.ttc'], 'PingFang SC': ['PingFang.ttc'] };
     const names = filenames[family] ?? [];
     for (const name of names) {
@@ -72,13 +69,13 @@ export async function generalJianyingCaptions(film: Film2, resources: string, st
   for (const { item, renderOrder } of splitJianyingText(film).captions) {
     const source = all[item.preset];
     if (!source) throw Error(`字幕「${item.id}」的风格预设「${item.preset}」不存在，无法导出对应样式`);
-    const preset = presetForRole(source, 'caption');
+    const preset = fontRegistry.preset(presetForRole(source, 'caption'));
     const short = Math.min(film.width, film.height), margin = .07 * short;
     const fontSizePx = number(preset.size, .042) * short * (SIZE_FACTOR[item.size ?? 'mid'] ?? 1);
     const fontFamily = string(preset.font, 'Noto Sans SC'), fallbackFamily = string(preset.fallback, 'PingFang SC');
     const requestedFont = string(preset.fontFile, defaults[fontFamily] ?? '');
     const primary = available.get(requestedFont) ?? systemFont(fontFamily);
-    const exactFallback = systemFont(fallbackFamily);
+    const exactFallback = systemFont(fallbackFamily,number(preset.weight,600));
     const pingfang = exactFallback ? undefined : systemFont('PingFang SC');
     const fallback = exactFallback ?? pingfang ?? available.get(defaults['Noto Sans SC']);
     const resolvedFallbackFamily = exactFallback ? fallbackFamily : pingfang ? 'PingFang SC' : 'Noto Sans SC';

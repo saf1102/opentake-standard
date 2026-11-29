@@ -8,9 +8,11 @@
   CreateDirectory "$otStage"
   SetOutPath "$otStage"
   ClearErrors
+  !insertmacro OpenTakeUpdateStage "正在解压新版和离线组件。"
   Nsis7z::ExtractWithDetails "${FILE}" "第 2/4 步 · 解压应用与离线组件 %s"
   IfErrors otExtractFailed
   !insertmacro MUI_HEADER_TEXT "核对安装文件" "第 3/4 步 · 检查组件并写入安装目录"
+  !insertmacro OpenTakeUpdateStage "正在核对安装文件。"
   DetailPrint "正在核对安装文件；此步骤不需要联网。"
   nsExec::ExecToStack /TIMEOUT=120000 '"$otStage\resources\runtimes\python\python.exe" -I -S -B "$otStage\resources\app\desktop\install-verify.py" "$otStage"'
   Pop $otResult
@@ -18,6 +20,7 @@
   StrCmp $otResult "0" 0 otExtractFailed
   DetailPrint "$otCheckOutput"
   SetOutPath "$INSTDIR"
+  !insertmacro OpenTakeUpdateStage "正在写入新版，完成后自动打开。"
   Call OpenTakePromotePayload
   StrCmp $otResult "0" 0 otExtractFailed
   SetOutPath "$INSTDIR"

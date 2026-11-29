@@ -7,16 +7,18 @@ async function install({target,candidate,backups,signal,launch,healthy,stop,prog
  const id=crypto.randomUUID(),rollback=target+'.rollback-'+id,staged=target+'.new-'+id;
  fs.mkdirSync(backups,{recursive:true});const backup=path.join(backups,'standard-'+id+'.app');
  const check=()=>{if(signal?.aborted)throw Error('更新已取消')};check();
+ progress(4,{installPhase:'backup'});
  fs.cpSync(candidate,staged,{recursive:true,errorOnExist:true,force:false,verbatimSymlinks:true});
  let moved=false,started;
  try{
   check();fs.cpSync(target,backup,{recursive:true,errorOnExist:true,force:false,verbatimSymlinks:true});check();
-  fs.renameSync(target,rollback);moved=true;fs.renameSync(staged,target);progress(3);
+  progress(4,{installPhase:'replace'});
+  fs.renameSync(target,rollback);moved=true;fs.renameSync(staged,target);progress(4,{installPhase:'health'});
   started=await launch(target);if(!await healthy(started))throw Error('新版启动自检失败');check();
   fs.rmSync(rollback,{recursive:true,force:true});moved=false;
   const entries=fs.readdirSync(backups).filter(n=>/^standard-[a-f0-9-]{36}\.app$/.test(n)).map(n=>({n,t:fs.statSync(path.join(backups,n)).mtimeMs})).sort((a,b)=>b.t-a.t);
   for(const e of entries.slice(2))fs.rmSync(path.join(backups,e.n),{recursive:true,force:true});
- }catch(e){if(started)await stop(started);if(moved){fs.rmSync(target,{recursive:true,force:true});fs.renameSync(rollback,target);await launch(target,true)}else if(fs.existsSync(target))await launch(target,true);throw e}
+ }catch(e){if(started)await stop(started);if(moved){fs.rmSync(target,{recursive:true,force:true});fs.renameSync(rollback,target);progress(4,{installPhase:'restore',rolledBack:true});await launch(target,true)}else if(fs.existsSync(target))await launch(target,true);throw e}
  finally{fs.rmSync(staged,{recursive:true,force:true})}
 }
 /** Streams one installer to disk while hashing; size and SHA-256 must both match before anything is opened. */

@@ -1,3 +1,4 @@
+import {platformShortcut} from './platform';
 /**
  * A layered version in the 口播 editor's frame (same layout, classes and timeline): media and style library on the
  * left, the preview, 对话 / 属性 on the right, the tracks below. The middle tier of editing: switch tracks off, change
@@ -157,7 +158,7 @@ function SceneSpeed({ clip, track, speedable, onPatch, hint }: { clip: TimelineC
   return <>
     <ClipSpeedControl rate={clipSpeed(clip)} sourceSeconds={span} minRate={next ? span / Math.max(0.05, next.start - clip.start) : undefined}
       range={[SCENE_SPEED_MIN, SCENE_SPEED_MAX]} marks={SCENE_SPEED_MARKS} animation onChange={rate => onPatch(c => setSceneSpeed(c, rate))} />
-    {hint && <div className="clip-radial-field"><p>按住 ⌥ 拖右边缘也能变速 · 双击滑条恢复 1×</p></div>}
+    {hint && <div className="clip-radial-field"><p>{platformShortcut('按住 ⌥ 拖右边缘也能变速 · 双击滑条恢复 1×')}</p></div>}
   </>
 }
 
@@ -174,7 +175,7 @@ function SpeedDragHint({ clipId, rate, from, to, pps }: { clipId: string; rate: 
     {pressed > 2 && <div className="clip-speed-drag-ghost" style={{ left: box.right, top: box.top, width: pressed, height: box.height }} aria-hidden="true">{pressed > 64 && <span>‹‹ 压进来</span>}</div>}
     <div className="clip-speed-drag-stem" style={{ left: box.right, top: box.top - 14 }} aria-hidden="true" />
     <div className="clip-speed-drag-hint" style={{ left: box.right, top: box.top - 14 }} role="status">
-      <div><kbd>⌥</kbd><span>变速</span><b>{rate < 1 ? rate.toFixed(2).replace(/0$/, '') : rate.toFixed(1).replace(/\.0$/, '')}×</b></div>
+      <div><kbd>{platformShortcut('⌥')}</kbd><span>变速</span><b>{rate < 1 ? rate.toFixed(2).replace(/0$/, '') : rate.toFixed(1).replace(/\.0$/, '')}×</b></div>
       <small>{from.toFixed(1)} 秒 → {to.toFixed(1)} 秒 · 动画完整播完</small>
     </div>
   </>, document.body)
@@ -465,7 +466,7 @@ export function GeneralEditor({ project, version, style, chat, onAsk, onRedoSegm
       <Wand2 aria-hidden />让智能体重做 · {layers.segments[segmentAt].name || `第 ${segmentAt + 1} 段`}
     </button>}
     {edited && <span className="ge-tl-saved" role="status">{saving ? '正在保存…' : '改动已保存'}</span>}
-    {edited && <button type="button" title="撤销（⌘Z）" onClick={undo}><RotateCcw aria-hidden />撤销</button>}
+    {edited && <button type="button" title={platformShortcut('撤销（⌘Z）')} onClick={undo}><RotateCcw aria-hidden />撤销</button>}
   </div>
 
   return <div className="studio-editor ge-editor" style={{ '--editor-top-height': '100vh', '--timeline-min-height': `${minimum}px` } as CSSProperties}>

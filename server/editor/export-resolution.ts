@@ -18,15 +18,30 @@ export function exportVideoFilter(canvas:Pick<EditProject['settings'],'width'|'h
     : `scale=${size.width}:${size.height}:flags=lanczos`;
 }
 
+/**
+ * Imported card shells are authored in project pixels. Scale them to the output canvas
+ * BEFORE director materialization: B-roll embed windows are measured from these shells
+ * (11-23: a 720p export measured a 4K shell on a 720p canvas and blew the window up 3x).
+ */
+export function scaleImportedShells(project: EditProject, authoredWidth: number) {
+  const ratio = project.settings.width / authoredWidth;
+  if (ratio === 1) return;
+  for (const track of project.timeline.tracks) track.clips = track.clips.map((clip) => {
+    const enhanced = clip.params.enhancedCode as {imported?: boolean; width?: number; height?: number} | undefined;
+    if (!enhanced?.imported || typeof enhanced.width !== 'number' || typeof enhanced.height !== 'number') return clip;
+    return {...clip, params: {...clip.params, enhancedCode: {...enhanced, width: enhanced.width * ratio, height: enhanced.height * ratio}}};
+  });
+}
+
 /** Apply authored pixel dimensions after director materialization, on the export copy only. */
-export function scaleExportMasks(project: EditProject, authoredWidth: number) {
+export function scaleExportMasks(project: EditProject, authoredWidth: number, shells = true) {
   const ratio = project.settings.width / authoredWidth;
   if (ratio === 1) return;
   for (const track of project.timeline.tracks) for (const clip of track.clips) {
     const enhanced = clip.params.enhancedCode as {imported?: boolean; width?: number; height?: number} | undefined;
     // Imported shells are authored in project pixels. The iframe still uses its
     // original composition size and fits itself into this scaled output shell.
-    if (enhanced?.imported && typeof enhanced.width === 'number' && typeof enhanced.height === 'number') {
+    if (shells && enhanced?.imported && typeof enhanced.width === 'number' && typeof enhanced.height === 'number') {
       clip.params = {...clip.params, enhancedCode: {...enhanced, width: enhanced.width * ratio, height: enhanced.height * ratio}};
     }
     const mask = clip.params.visualMask;

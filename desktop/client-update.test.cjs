@@ -5,6 +5,9 @@ test('Windows installer relaunch marks the update finished only for that version
  const s={status:'installing',version:'1.1.4',step:2,installer:'C:\\x\\OpenTake-Standard-Setup-1.1.4-x64.exe',totalBytes:9};
  assert.deepEqual(reconcileAfterInstall(s,'1.1.4',newer),{...s,status:'completed',step:3,installer:undefined});
  assert.equal(reconcileAfterInstall(s,'1.1.5',newer).status,'completed');
+ const sameVersion={...s,windowsBuild:2026112901};
+ assert.equal(reconcileAfterInstall(sameVersion,'1.1.4',newer,2026112702).status,'failed');
+ assert.equal(reconcileAfterInstall(sameVersion,'1.1.4',newer,2026112901).status,'completed');
  // Installer failed and the old version came back: keep the state so the user sees what happened.
  assert.equal(reconcileAfterInstall(s,'1.1.3',newer),null);
  for(const other of [{...s,status:'prepared'},{...s,status:'completed'},{status:'installing'},null])assert.equal(reconcileAfterInstall(other,'1.1.4',newer),null);

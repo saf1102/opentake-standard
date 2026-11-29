@@ -22,7 +22,7 @@ const knownSegments=new Set((
  '.nvm|versions|node|nodejs|.bun|.volta|.asdf|.local|share|mise|fnm|node-versions|installation|shims|.kimi-code|'+
  '.minimax-code|.opencode|.claude|Program Files|Program Files (x86)|AppData|Local|Roaming|Programs|Microsoft|WindowsApps|'+
  'WorkBuddy|DeepSeek Harness|app.asar.unpacked|dist|codebuddy-lite-wb|WinGet|Links|Volta|pnpm|Yarn|chocolatey|scoop|apps|current|npm|node_modules|vendor|runtime|cli|packages|.codex|@openai|app|'+
- 'codex|codex-cli|codexcli|claude|claude-code|kimi|deepseek|dsh|mcode|mmx-code|minimax|codebuddy|cbc|copilot|agent|cursor-agent|cursor|opencode|qwen|'+
+ 'codex|codex-cli|codexcli|claude|claude-code|kimi|deepseek|dsh|mcode|mmx-code|minimax|codebuddy|cbc|agy|antigravity|traecli|doubao|copilot|agent|cursor-agent|cursor|opencode|qwen|'+
  'v1|v2|v3|v4|api|openai|anthropic|compatible-mode|compatibility|coding|gateway|proxy|relay|models|messages|chat|completions|responses|'+
  'x86_64-pc-windows-msvc|codex-win32-x64'
 ).toLowerCase().split('|'));

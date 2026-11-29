@@ -133,3 +133,5 @@ html[data-ui-theme=warm] .workspace-preview-island button[aria-pressed=true] {ba
 @media(prefers-reduced-transparency:reduce){html[data-ui-theme=warm] .workspace-switch>button{backdrop-filter:none;background:#34312d}}
 @media(prefers-reduced-motion:reduce){html[data-ui-theme=warm] .workspace-switch>button,html[data-ui-theme=warm] .workspace-switch>button::before{transition:none}}
 @media(max-width:800px){.ui-theme-switch button{padding:5px 10px;}.workspace-wordmark{display:none;}}
+html[data-ui-theme=warm] .qe-folder-pick {background:#e8ddc42b;color:var(--ui-ink);border-color:var(--ui-line);}
+html[data-ui-theme=warm] .qe-folder-pick:hover {background:#f4ead6;color:#40362b;}

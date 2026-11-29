@@ -1,3 +1,4 @@
+import {acpEffortOption} from '../acp-effort.ts';
 import platform from '../platform.ts';
 import {deepseekHarnessRoute,possibleDeepseekAuthReply,deepseekAuthReply,deepseekNoKey,deepseekKeyRejected,deepseekAccountRejected,deepseekLoginHint,deepseekFallbackHint,deepseekBothRejectedHint,deepseekPartialTurnHint,deepseekSwitchHint,type DeepseekProvider} from '../deepseek-harness.ts';
 import {spawnAgentProcess} from '../agent-launch.ts';
@@ -94,7 +95,7 @@ export function applyAcpEvent(steps:GeneralStep[],event:Obj,at:string):EventOutc
  return {steps};
 }
 
-export type AcpOptions={agent:AgentConnectionId;cwd:string;projectRoot?:string;readOnly?:boolean;env:NodeJS.ProcessEnv;prompt:string;model?:string;eventLog?:string;lastMessage?:string;images?:string[];onEvent:(event:Obj)=>void;redact?:(text:string)=>string;timeoutMs?:number};
+export type AcpOptions={agent:AgentConnectionId;cwd:string;projectRoot?:string;readOnly?:boolean;env:NodeJS.ProcessEnv;prompt:string;model?:string;effort?:string;eventLog?:string;lastMessage?:string;images?:string[];onEvent:(event:Obj)=>void;redact?:(text:string)=>string;timeoutMs?:number};
 export function startAcpAgent(executable:string,args:readonly string[],options:AcpOptions):CodexProcess {
  assertAgentExecutionAllowed(options.agent);
  // ACP never hosts Codex/Claude adapters; check file identity too so an alias cannot evade the switch.
@@ -199,6 +200,18 @@ export function startAcpAgent(executable:string,args:readonly string[],options:A
   sessionId=String(session.sessionId||'');if(!sessionId)throw Error('ACP 没有返回有效会话');emit({type:'acp.session',sessionId});if(stopping){send({jsonrpc:'2.0',method:'session/cancel',params:{sessionId}});return;}
   const requested=options.model||'default';
   let configOptions=session.configOptions;
+  const configureEffort=async()=>{
+   const option=acpEffortOption(configOptions),effort=options.effort;
+   if(!option||!effort||effort==='none'){
+    emit({type:'acp.effort',effort:option?.current||'none'});
+    return;
+   }
+   const value=option.values.get(effort);
+   if(!value)throw Error('所选模型不支持此推理强度，请重新选择');
+   const reply=await rpc('session/set_config_option',{sessionId,configId:option.id,value});
+   if(reply.configOptions!==undefined&&acpEffortOption(reply.configOptions)?.current!==effort)throw Error('智能体未采用所选推理强度');
+   emit({type:'acp.effort',effort});
+  };
   const selectDeepseek=async(fallback=false)=>{
    let route=deepseekHarnessRoute(configOptions,provider,fallback?'default':requested);
    if(!route)throw Error(fallback?deepseekBothRejectedHint:deepseekLoginHint);
@@ -217,14 +230,19 @@ export function startAcpAgent(executable:string,args:readonly string[],options:A
 
   };
   if(options.agent!=='deepseek'){
-   const configs=(Array.isArray(session.configOptions)?session.configOptions:[]).map(object),config=configs.find(c=>c.category==='model'&&c.type==='select');
+   const configs=(Array.isArray(session.configOptions)?session.configOptions:[]).map(object),config=configs.find(c=>(c.category==='model'||c.id==='model')&&c.type==='select');
    const models=object(session.models);let actual=String(config?.currentValue||models.currentModelId||'default'),selected=false;
    const configValues=config?(Array.isArray(config.options)?config.options:[]).map(object).flatMap(o=>Array.isArray(o.options)?o.options.map(object):[o]):[],catalogued=Array.isArray(models.availableModels)&&models.availableModels.some(m=>object(m).modelId===requested);
-   if(requested!=='default'&&config&&(configValues.some(o=>o.value===requested)||!catalogued)){const values=configValues;if(!values.some(o=>o.value===requested))throw Error('所选模型不在智能体可用模型列表中，请修改工程模型设置');await rpc('session/set_config_option',{sessionId,configId:config.id,value:requested});actual=requested;selected=true;}
-   else if(requested!=='default'&&Array.isArray(models.availableModels)){if(!models.availableModels.some(m=>object(m).modelId===requested))throw Error('所选模型不在智能体可用模型列表中，请修改工程模型设置');await rpc('session/set_model',{sessionId,modelId:requested});actual=requested;selected=true;}
+   if(requested!=='default'&&config&&(configValues.some(o=>o.value===requested)||!catalogued)){const values=configValues;if(!values.some(o=>o.value===requested))throw Error('所选模型不在智能体可用模型列表中，请修改工程模型设置');const reply=await rpc('session/set_config_option',{sessionId,configId:config.id,value:requested});if(reply.configOptions!==undefined){
+    configOptions=reply.configOptions;
+    const modelOption=Array.isArray(configOptions)?configOptions.find(c=>c?.category==='model'||c?.id==='model'):undefined;
+    if(modelOption?.currentValue&&modelOption.currentValue!==requested)throw Error('智能体未采用所选模型');
+   }actual=requested;selected=true;}
+   else if(requested!=='default'&&Array.isArray(models.availableModels)){if(!models.availableModels.some(m=>object(m).modelId===requested))throw Error('所选模型不在智能体可用模型列表中，请修改工程模型设置');const reply=await rpc('session/set_model',{sessionId,modelId:requested});if(reply.configOptions!==undefined)configOptions=reply.configOptions;actual=requested;selected=true;}
    emit({type:'acp.model',model:actual,modelSelection:selected?'selected':'default',requestedModel:requested});if(stopping)return;
   }
-  const prompt=options.prompt+(options.images?.length?`\n\n请读取以下工程内参考图片：\n${options.images.filter(p=>acpPathInside(root,p)).join('\n')}`:'');
+  if(options.images?.some(file=>!acpPathInside(root,file)))throw Error('参考图超出工程范围');
+  const prompt=options.prompt+(options.images?.length?`\n\n请读取以下工程内参考图片：\n${options.images.join('\n')}`:'');
   const blocks:Obj[]=[{type:'text',text:options.agent==='builtin'?options.prompt:prompt}];
   if(options.agent==='builtin')for(const file of options.images||[]){
    if(!acpPathInside(root,file)||fs.statSync(file).size>16*1024*1024)throw Error('参考图超出工程范围或文件过大');
@@ -232,7 +250,7 @@ export function startAcpAgent(executable:string,args:readonly string[],options:A
    if(!mimeType)throw Error('参考图格式不支持');
    blocks.push({type:'image',mimeType,data:fs.readFileSync(file).toString('base64')});
   }
-  const promptSession=()=>rpc('session/prompt',{sessionId,prompt:blocks},options.timeoutMs??60*60*1000);
+  const promptSession=async()=>{await configureEffort();if(stopping)throw Error('已停止');return rpc('session/prompt',{sessionId,prompt:blocks},options.timeoutMs??60*60*1000)};
   const deepseekTurn=async()=>{
    for(;;){
     try{

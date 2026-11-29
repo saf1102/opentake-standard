@@ -3,7 +3,7 @@ OpenTake Standard — Third-party notices
 OpenTake original code: AGPL-3.0-only, see LICENSE. OpenTake name and T mark are excluded; see TRADEMARK.md.
 
 lemo-opuscar, copyright 2026 LemoLab, MIT; upstream https://github.com/lemomo-ai/lemo-opuscar (3961ddb3d24d8876e0e2754f7790d66908acee51). Standard includes ten style guides and common authoring helpers. Full MIT text: server/general/kit/LICENSE.lemo-opuscar. Attribution: server/general/kit/ATTRIBUTION.md.
-Style preview images and videos: copyright LemoLab, CC BY 4.0, excerpts cropped for preview; individual credits and other included material are listed in src/workspace/style-library/style-library.json and displayed in the style detail.
+Style preview images and videos: original OpenTake demo films (2026-11), drawn in code; public-domain and free-licence footage used in a few of them is credited per style in src/workspace/style-library/style-library.json and displayed in the style detail.
 
 HyperFrames, copyright HeyGen contributors, Apache-2.0. Source: https://github.com/heygen-com/hyperframes. The package license texts are retained under licenses/npm, and the authoring skill NOTICE follows:
 # 来源与授权
@@ -23,3 +23,5 @@ Electron: MIT, copyright Electron contributors, https://github.com/electron/elec
 OpenScreen: MIT, Siddharth Vaddem and contributors. Complete upstream notices: vendor/openscreen/LICENSE and vendor/openscreen/THIRD-PARTY-NOTICES.md. OpenTake modifications are AGPL-3.0.
 
 Default cursor PNG artwork and normalized hotspots are synchronized from the locally installed official OpenScreen 2.1.2 distribution (MIT), copyright 2025 Siddharth Vaddem and 2025–2026 OpenScreen contributors. The browser zoom transition adapter follows that version's compositor behavior. Full license: vendor/openscreen/LICENSE. No OpenScreen executable is included.
+
+Agent marks in public/agent-marks: LobeHub Icons Static SVG 1.106.0, copyright LobeHub, MIT. https://github.com/lobehub/lobe-icons

@@ -1,3 +1,10 @@
+const progressArg = process.argv.find(arg => arg.startsWith('--opentake-update-progress='));
+if (progressArg) {
+ require('./update-progress-window.cjs').run(progressArg.slice('--opentake-update-progress='.length));
+} else {
+ startStandardApp();
+}
+function startStandardApp() {
 const {installFileDialogBridge}=require('./file-dialogs.cjs');
 const {app, BrowserWindow, Menu, dialog, desktopCapturer, ipcMain, session, shell, screen, systemPreferences} = require('electron');
 const {spawn} = require('node:child_process');
@@ -108,4 +115,5 @@ else {
  app.on('before-quit',event=>{if(recordingControls?.busy){event.preventDefault();quitAfterRecording=true;recordingControls.stop();return}closing=true;stopService()});
  app.on('will-quit',()=>recordingControls?.dispose());
  process.on('SIGTERM',()=>app.quit());process.on('SIGINT',()=>app.quit());
+}
 }

@@ -14,7 +14,7 @@ import {startFilmAgent} from './general/agent-adapter.ts';
 test('任务24：选择规则只接受已接通且有对应接法的智能体，API轻活与CLI出片边界独立',()=>{
  const view=(id:ConnectionId,patch:Partial<ConnectionView>={}):ConnectionView=>({...defaultConnection(id),...connectionDefinition(id),cliInstalled:true,connected:true,enabled:true,state:'connected',relay:false,...patch});
  for(const id of ['codex','claude','kimi','minimax','copilot','cursor','opencode','qwen','codebuddy'] as const){
-  assert.equal(connectionReadyForFilm(view(id)),id!=='claude'||process.platform!=='win32',id);assert.equal(connectionReadyForLight(view(id)),true,id);
+  assert.equal(connectionReadyForFilm(view(id)),true,id);assert.equal(connectionReadyForLight(view(id)),true,id);
   assert.equal(connectionReadyForFilm(view(id,{connected:false})),false);assert.equal(connectionReadyForLight(view(id,{connected:false})),false);
   assert.equal(connectionReadyForFilm(view(id,{enabled:false})),false);assert.equal(connectionReadyForLight(view(id,{enabled:false})),false);
  }
@@ -91,8 +91,8 @@ if(r.method==='session/prompt'){if(JSON.stringify(r.params).includes('WAIT_FOR_C
   const recovered=await refreshAgentConnection('kimi');assert.equal(recovered.connected,true);
   fs.writeFileSync(process.env.LINKREADER_CONNECTION_SETTINGS_FILE!,JSON.stringify({kimi:{...defaultConnection('kimi'),cliPath:fake,authRejectedAt:new Date().toISOString()}}));
   fs.writeFileSync(process.env.LINKREADER_CONNECTION_SETTINGS_FILE!,JSON.stringify({kimi:{...defaultConnection('kimi'),cliPath:fake,mode:'api',connected:true,hasKey:true}}));
-  await assert.rejects(validateModuleAgentChoice('generalEditing',{agent:'kimi',model:'default',effort:'none'}),/已适配的命令行/,'Kimi API 轻活不能误当出片接法');
-  await assert.rejects(validateModuleAgentChoice('screenEditing',{agent:'kimi',model:'default',effort:'none'}),/待适配/);
+  await assert.rejects(validateModuleAgentChoice('generalEditing',{agent:'kimi',model:'default',effort:'none'}),/这一项要命令行智能体/,'Kimi API 轻活不能误当出片接法');
+  await assert.rejects(validateModuleAgentChoice('screenEditing',{agent:'kimi',model:'default',effort:'none'}),/这一项要命令行智能体/);
   save(path.join(dir,'missing'));await assert.rejects(resolveAgent('captionTranslation',settings),/所选智能体未接通/);await assert.rejects(runAgent(agent,['exec','断开后不能换人']),/所选智能体未接通/);
  }finally{if(previousSettings===undefined)delete process.env.LINKREADER_AGENT_SETTINGS_FILE;else process.env.LINKREADER_AGENT_SETTINGS_FILE=previousSettings;if(previousConnections===undefined)delete process.env.LINKREADER_CONNECTION_SETTINGS_FILE;else process.env.LINKREADER_CONNECTION_SETTINGS_FILE=previousConnections;fs.rmSync(dir,{recursive:true,force:true});}
 });

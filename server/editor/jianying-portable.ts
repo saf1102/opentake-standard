@@ -6,6 +6,7 @@ import {findJianyingDraftDir} from './settings-host.ts';
 /** macOS source edition uses its readable importer, without shipping precompiled launchers. */
 export function writePortableJianyingImporters(folder:string) {
  if(process.platform==='win32') {
+  fs.copyFileSync(fileURLToPath(new URL('../file_ops.py',import.meta.url)),path.join(folder,'file_ops.py'));
   for(const name of ['import-windows.py','import-windows.ps1'])fs.writeFileSync(path.join(folder,name),(name.endsWith('.ps1')?'\ufeff':'')+fs.readFileSync(fileURLToPath(new URL('./jianying/portable/'+name,import.meta.url)),'utf8'));
   fs.writeFileSync(path.join(folder,'import-runtime.json'),JSON.stringify({python:jianyingRuntime().python,draftRoot:findJianyingDraftDir()||''},null,2));
   fs.writeFileSync(path.join(folder,'导入剪映-Windows.cmd'),'@echo off\r\nchcp 65001 >nul\r\npowershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "%~dp0import-windows.ps1"\r\npause\r\n','utf8');

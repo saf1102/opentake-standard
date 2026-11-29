@@ -621,8 +621,14 @@ async function turn(id: string, dir: string, phase: Phase, runId: string, recove
         updateGeneral(id,p=>{p.messages.push(message('system',notice));});
       }
       if(event.type==='acp.model'&&typeof event.model==='string'){
-        codex.model=event.model;agentRecord.model=event.model;agentRecord.modelSelection=event.modelSelection==='selected'?'selected':'default';
+        codex.model=event.model;agentRecord.model=event.model;agentRecord.reportedModel=event.model;agentRecord.modelSelection=event.modelSelection==='selected'?'selected':'default';
         patchRun(id,r=>{r.model=String(event.model);r.modelSelection=event.modelSelection==='selected'?'selected':'default';});
+        persistAgentRun(agentRecord);
+      }
+      if(event.type==='acp.effort'&&typeof event.effort==='string'){
+        if(event.effort!==agentRecord.effort)agentRecord.requested??={agent:agentId,model:codex.model,effort:agentRecord.effort};
+        agentRecord.effort=event.effort;agentRecord.reportedEffort=event.effort;
+        patchRun(id,r=>{r.effort=String(event.effort)});
         persistAgentRun(agentRecord);
       }
       if(event.type==='acp.error'){agentRecord.errorKind=String(event.kind||'other');agentRecord.errorExcerpt=String(event.excerpt||'').slice(0,240);}

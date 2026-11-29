@@ -6,7 +6,7 @@ import {agentSettingsFile,atomicAgentJson} from './agent-settings.ts';
 import {agentInstallationStatus} from './agent-installations.ts';
 import {defaultProjectRoot,pathStatus} from './system-settings.ts';
 import {openScreenEnvironmentStatus} from './editor/openscreen.ts';
-export type OnboardingCheck='perf'|'parts'|'agent'|'disk'|'reader'|'stats'|'seedance'|'voice'|'openscreen';
+export type OnboardingCheck='perf'|'parts'|'agent'|'disk'|'speech'|'reader'|'stats'|'seedance'|'voice'|'openscreen';
 /** ok：好了；warn：能用但要知道；act：必须补上才能开工；opt：可选，没接入时哪些功能用不了。 */
 export type CheckState='ok'|'warn'|'act'|'opt';
 /** 要动手时去哪里：登录 Codex（在终端里）、读取器浏览器登录、设置的某一栏、某个页面、外部下载页。 */

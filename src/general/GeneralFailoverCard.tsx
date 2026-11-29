@@ -1,3 +1,4 @@
+import {agentFilmUnavailableReason,modelEffort,modelInfo,moduleModels} from '../../shared/agent-connections'
 import { useEffect } from 'react'
 import { connectionDefinition, connectionReadyForFilm, type ConnectionView } from '@/studio/connections'
 import { refreshConnections, useConnections } from '@/studio/connection-store'
@@ -18,7 +19,7 @@ export function GeneralFailoverCard({ run, busy, onSwitch, onResume }: {
   const noResponse = run.errorKind === 'no-response'
   const officialPage = run.agent === 'kimi' ? 'https://www.kimi.com/code/#pricing' : connectionDefinition(run.agent).page
   const choices = state.error ? [] : failoverCandidates(run, state.connections)
-  const switchTo = (connection: ConnectionView) => onSwitch({ agent: connection.id as GeneralAgentChoice['agent'], model: 'default', effort: 'medium' })
+  const switchTo = (connection: ConnectionView) => onSwitch({ agent: connection.id as GeneralAgentChoice['agent'], model: 'default', effort: connection.id==='codex' && connection.mode==='cli' ? 'medium' : modelEffort(modelInfo(moduleModels(connection),'default')) })
   return <div className="ge-runnote ge-failover" data-tone="failed" role="alert">
     <b>{noResponse ? `${name}没有回应` : run.error || `${name} 这次没做完`}</b>
     {noResponse && <p className="ge-failover-reason">常见原因是套餐不含这项服务或额度用完，请到<a href={officialPage} target="_blank" rel="noreferrer">{name}官网确认</a>。</p>}

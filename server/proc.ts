@@ -143,6 +143,8 @@ export type ClosedStdinProcessOptions = {
   inactivityTimeout?: number;
   onStdout?: (chunk: string) => void;
   onStderr?: (chunk: string) => void;
+  /** 给子进程标准输入写这段文字后立即关闭（用于长提示词：Windows 一条命令最长约 3.2 万字符）。 */
+  stdinText?: string;
 };
 
 /**
@@ -164,11 +166,15 @@ export function runWithClosedStdin(
     const child = spawnAgentProcess(executable, args, {
       cwd: options.cwd,
       env: platform.pythonEnv(options.env||process.env),
-      stdio: ["ignore", "pipe", "pipe"],
+      stdio: [options.stdinText === undefined ? "ignore" : "pipe", "pipe", "pipe"],
       // Owned children lead their own process group so cancellation kills the tree.
       detached: processOwner.getStore() !== undefined && process.platform !== 'win32',
     });
     const owner = trackOwned(child);
+    if (options.stdinText !== undefined && child.stdin) {
+      child.stdin.on("error", () => {});
+      child.stdin.end(options.stdinText, "utf8");
+    }
     const stdout: Buffer[] = [];
     const stderr: Buffer[] = [];
     let stdoutBytes = 0;
@@ -234,7 +240,7 @@ export function runWithClosedStdin(
       }
     };
 
-    child.stdout.on("data", (value: Buffer | string) => {
+    child.stdout!.on("data", (value: Buffer | string) => {
       armInactivityTimer();
       const chunk = Buffer.isBuffer(value) ? value : Buffer.from(value);
       stdoutBytes += chunk.byteLength;
@@ -245,7 +251,7 @@ export function runWithClosedStdin(
       stdout.push(chunk);
       runCallback(options.onStdout, chunk);
     });
-    child.stderr.on("data", (value: Buffer | string) => {
+    child.stderr!.on("data", (value: Buffer | string) => {
       armInactivityTimer();
       const chunk = Buffer.isBuffer(value) ? value : Buffer.from(value);
       stderrBytes += chunk.byteLength;

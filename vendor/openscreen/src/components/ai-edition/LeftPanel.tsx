@@ -1,3 +1,4 @@
+import {ScreenAgentSummary,type ScreenAgentInfo} from '../../../../../src/studio/components/ScreenAgentSummary';
 import { ArrowLeft, Check, Film, Loader2, MessageSquare, Plus, Search, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -318,7 +319,7 @@ interface ChatDisplayMessage {
 	content: string;
 	time?: string;
 	toolCalls?: AiEditionToolCallSummary[];
-	// ponytail: axcut parity — non-null on user messages that have a
+	// Non-null on user messages that have a
 	// rewind-able document snapshot, so the per-message ↩ button shows.
 	checkpointId?: string | null;
 	// ponytail: when an assistant message carries the model's reasoning trace
@@ -328,11 +329,8 @@ interface ChatDisplayMessage {
 	thinking?: string;
 }
 
-// Quick-access model picker anchored to the composer's model pill — mirrors
-// axcut's LlmPopover in "models"/"providers" mode (a lightweight popover, not
-// the full AI-settings modal). "Provider settings…" in the providers screen
-// is the escape hatch into that full modal (same one the header gear opens),
-// matching axcut's `openProviderSettings` from its popover's providers screen.
+// Quick-access model picker anchored to the composer's model pill. "Provider settings…" in the providers screen
+// is the escape hatch into that full modal (same one the header gear opens).
 function ModelQuickPopover({
 	anchorRect,
 	llmConfig,
@@ -742,7 +740,12 @@ function ChatStripPanel() {
 	const dialogSection = useEditorDialogSection();
 	const { openDialog } = useEditorDialogActions();
 	const providerSettingsOpen = dialogSection === "providers";
-	const openProviderSettings = useCallback(() => openDialog("providers"), [openDialog]);
+	const embedded = new URLSearchParams(location.search).has("linkreaderProjectId");
+	const host = (llmConfig as (AiEditionLlmConfig & {host?:ScreenAgentInfo})|null)?.host;
+	const openProviderSettings = useCallback(() => {
+		if(embedded)window.dispatchEvent(new Event("opentake:change-screen-agent"));
+		else openDialog("providers");
+	}, [openDialog,embedded]);
 	const [chatsOpen, setChatsOpen] = useState(false);
 	const [sessions, setSessions] = useState<
 		Array<{ id: string; title: string; messageCount: number; createdAt: string }>
@@ -787,15 +790,29 @@ function ChatStripPanel() {
 		maxHeight: number;
 	} | null>(null);
 
+	const snapshotRevision=useRef(0);
 	const refreshLlm = useCallback(async () => {
+		const revision=++snapshotRevision.current;
 		try {
 			const snap = await nativeBridgeClient.aiEdition.llmGetSnapshot();
+			if(revision!==snapshotRevision.current)return;
 			setLlmConfig(snap.config);
 			setConnectedProviders(snap.connectedProviders);
 		} catch {
-			// ponytail: silent
+			if(embedded && revision===snapshotRevision.current){setLlmConfig(null);setConnectedProviders([])}
 		}
-	}, []);
+	}, [embedded]);
+
+	useEffect(()=>{
+		if(!embedded)return;
+		const refresh=()=>void refreshLlm();
+		window.parent.addEventListener('opentake:project-agent-changed',refresh);
+		window.parent.addEventListener('opentake-connections-changed',refresh);
+		return ()=>{
+			window.parent.removeEventListener('opentake:project-agent-changed',refresh);
+			window.parent.removeEventListener('opentake-connections-changed',refresh);
+		};
+	},[embedded,refreshLlm]);
 
 	const refreshSessions = useCallback(async (pid: string, preferFirst = false) => {
 		try {
@@ -902,8 +919,7 @@ function ChatStripPanel() {
 		setThinkingExpanded(false);
 		thinkingRunSessionRef.current = null;
 		// ponytail: pre-seed the user message so the rewind ↩ button is
-		// available before the server confirms. Mirrors axcut's
-		// `before-message` checkpoint that runChat records in chat-service.
+		// available before the server confirms.
 		const optimisticUserId = `local_${Date.now()}_u`;
 		setMessages((prev) => [
 			...prev,
@@ -916,7 +932,7 @@ function ChatStripPanel() {
 			},
 		]);
 		try {
-			// Mirror axcut's `getOrCreateSession`: the composer works with zero
+			// The composer works with zero
 			// setup, so the first message on a project with no sessions yet
 			// silently starts one instead of no-op'ing.
 			let sessionId = activeSessionId;
@@ -1030,7 +1046,7 @@ function ChatStripPanel() {
 
 	// ponytail: per-user-message rewind. Pops a confirmation popover, then
 	// asks the main process to roll the session + document back to the
-	// snapshot taken right before the user hit Send. axcut parity.
+	// snapshot taken right before the user hit Send.
 	const [rewindFor, setRewindFor] = useState<{
 		messageId: string;
 		anchor: { left: number; bottom: number } | null;
@@ -1097,7 +1113,7 @@ function ChatStripPanel() {
 	}, [rewindFor]);
 
 	const modelLabel = llmConfig ? llmConfig.model : t("chat.configureModel");
-	const providerSupportsReasoning = Boolean(
+	const providerSupportsReasoning = !embedded && Boolean(
 		llmConfig &&
 			PROVIDER_DEFINITIONS.find((d) => d.id === llmConfig.provider)?.supportsReasoningEffort,
 	);
@@ -1147,7 +1163,7 @@ function ChatStripPanel() {
 	}, []);
 
 	const toggleModelPopoverOpen = useCallback(() => {
-		// Mirrors axcut's providerButtonRef handler: with no provider configured
+		// With no provider configured
 		// yet there's nothing to quick-pick a model from, so go straight to the
 		// full settings modal (the "providers" screen) instead of toggling a
 		// popover that would render empty.
@@ -1273,7 +1289,7 @@ function ChatStripPanel() {
 	);
 
 	// ponytail: inline session rename. Click the title to edit, Enter saves,
-	// Escape cancels, blur saves when the value is non-empty (axcut parity).
+	// Escape cancels, blur saves when the value is non-empty.
 	const [editingSessionId, setEditingSessionId] = useState<string | null>(null);
 	const [editingTitle, setEditingTitle] = useState("");
 	const editingInputRef = useRef<HTMLInputElement | null>(null);
@@ -1301,6 +1317,7 @@ function ChatStripPanel() {
 	return (
 		<aside className={styles.panel}>
 			<div className={styles.panelHeader}>
+                {host&&<ScreenAgentSummary agent={host} onChange={openProviderSettings}/>}
 				<div className={styles.chatStrip}>
 					<div className={styles.chatStripRow}>
 						<span
@@ -1773,7 +1790,7 @@ function ChatStripPanel() {
 						aria-label={t("chat.modelLabel")}
 						aria-haspopup="menu"
 						aria-expanded={modelPopoverOpen}
-						onClick={toggleModelPopoverOpen}
+						onClick={embedded?openProviderSettings:toggleModelPopoverOpen}
 					>
 						<svg
 							width={12}

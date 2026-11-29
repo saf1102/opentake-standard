@@ -1,3 +1,4 @@
+import {platformShortcut} from '../../general/platform';
 import {timelineHasCards, diagramCardTracks, cardSlotState, CARD_SLOT_LEGEND, CutRangeOverlay, voiceAnnotationsForClip, VoiceTimelineAnnotations, VoiceWaveform, MOTION_CARD_TIMELINE_LABELS, timelineClipAppearance, timelineClipLabel, presentationLayoutIntervals, librarySlotDropPreview, TimelineSmartTools, type CardTaskState, type PendingCut, type VoiceClipAnnotations, type LibrarySlotDropPreview, type SlotDropPreview} from '../timeline-edition';
 import type { CSSProperties, ReactNode } from "react";
 import { timelineZoomShortcut } from '../timeline-shortcuts';
@@ -668,7 +669,7 @@ export function TimelineEditor({
         <button
           className="timeline-zoom-button"
           onClick={() => onZoomChange(stepTimelineZoom(zoom, -1))}
-          title="缩小（Ctrl/Cmd -）"
+          title={platformShortcut('缩小（Ctrl/Cmd -）')}
           aria-label="缩小时间线"
         >
           <ZoomOut />
@@ -685,7 +686,7 @@ export function TimelineEditor({
         <button
           className="timeline-zoom-button"
           onClick={() => onZoomChange(stepTimelineZoom(zoom, 1))}
-          title="放大（Ctrl/Cmd +）"
+          title={platformShortcut('放大（Ctrl/Cmd +）')}
           aria-label="放大时间线"
         >
           <ZoomIn />
@@ -693,7 +694,7 @@ export function TimelineEditor({
         <button
           className="timeline-zoom-button"
           onClick={fitTimeline}
-          title="完整显示全部轨道（Ctrl/Cmd 0）"
+          title={platformShortcut('完整显示全部轨道（Ctrl/Cmd 0）')}
           aria-label="完整显示全部轨道"
         >
           <Maximize2 />

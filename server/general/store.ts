@@ -1,5 +1,5 @@
 import {autoBackup} from '../editor/project-backups.ts';
-import {AGENT_CONNECTION_IDS} from '../../shared/agent-connections.ts';
+import {restoreStoredAgent,AGENT_CONNECTION_IDS} from '../../shared/agent-connections.ts';
 import {canCreateLegacyProjectRoot} from './edition.ts';
 import {renameWithRetrySync} from '../file-ops.ts';
 import os from 'node:os';
@@ -38,6 +38,7 @@ const now = () => new Date().toISOString();
 function readStored(dir: string): Stored | undefined {
   try {
     const raw = JSON.parse(fs.readFileSync(path.join(dir, GENERAL_FILE), 'utf8'));
+    restoreStoredAgent(raw?.agent);
     return raw && raw.kind === 'general' && typeof raw.id === 'string' ? raw as Stored : undefined;
   } catch { return undefined; }
 }

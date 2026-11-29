@@ -179,7 +179,7 @@ function windowsInstalledApps(env,options={}){
      $item=$root.OpenSubKey($name)
      if ($item) { try {
       $display=$item.GetValue('DisplayName')
-      if ($display -match '^(CodeBuddy|WorkBuddy|Kimi|MiniMax|DeepSeek Harness|OpenCode|Cursor|Qwen)(?:\b|$)') {
+      if ($display -match '^(CodeBuddy|WorkBuddy|Kimi|MiniMax|DeepSeek Harness|OpenCode|Cursor|Qwen|Antigravity)(?:\b|$)') {
        $folder=$item.GetValue('InstallLocation')
        $desktopIcon=if (!$folder -and $display -match '^WorkBuddy(?:\s|$)') { $item.GetValue('DisplayIcon') }
        @{name=$display;path=$folder;icon=$desktopIcon}

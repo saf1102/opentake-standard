@@ -518,7 +518,18 @@ for track in content['tracks']:
 # Use the same Chinese system font as the web preview, and retain the actual
 # font reference in the package instead of letting Jianying choose its default.
 font_file=res/'PingFang.ttc'
-if not font_file.exists():
+font_family='PingFang SC'
+if sys.platform == 'win32':
+    font_meta=res/'opentake-caption-font.json'
+    if any(material['id'] not in general_captions for material in content['materials']['texts']):
+        if not font_meta.exists(): raise RuntimeError('缺少随包开源字幕字体，请修复安装后重试')
+        bundled=json.loads(font_meta.read_text(encoding='utf-8'))
+        font_file=packaged_font(bundled['file'])
+        if not font_file: raise RuntimeError('随包开源字幕字体文件缺失')
+        font_family=bundled['family']
+    else:
+        font_file=res/'unused-opentake-font.ttf'
+if sys.platform != 'win32' and not font_file.exists():
     import shutil
     fonts=list(Path('/System/Library/AssetsV2').glob('com_apple_MobileAsset_Font*/*.asset/AssetData/PingFang.ttc'))
     if fonts: shutil.copyfile(fonts[0],font_file)
@@ -529,7 +540,7 @@ if font_file.exists():
         for style in text['styles']: style['font']={'id':'','path':str(font_file)}
         material['content']=json.dumps(text,ensure_ascii=False)
         material['font_path']=str(font_file)
-        material['font_name']='PingFang SC'
+        material['font_name']=font_family
 
 for material in content['materials']['texts']:
     gs=general_captions.get(material['id'])
@@ -550,6 +561,8 @@ for material in content['materials']['texts']:
                 if 'underline' in run: style['underline']=run['underline']
                 if run.get('fontFile'): font=packaged_font(run['fontFile'])
         style['font']={'id':'','path':str(font)}
+        if sys.platform == 'win32' and 'LXGWWenKai-' in font.name:
+            style['bold']=False  # Regular/Medium bytes carry the true weight; never synthesize bold.
         # Range uses Unicode code points, as TextSegment.export_material does.
         if styles and {k:v for k,v in styles[-1].items() if k!='range'}=={k:v for k,v in style.items() if k!='range'}:
             styles[-1]['range'][1]=index+1

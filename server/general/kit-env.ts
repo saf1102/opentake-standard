@@ -1,5 +1,5 @@
+import {fontRegistry} from '../font-runtime.ts';
 import platform from '../platform.ts';
-import {standardEdition} from './edition.ts';
 import type {CreationTools} from '../../shared/creation-tools.ts';
 import {supportBin,ffmpegPath,ffprobePath,chromePath,pythonPath,fontDirs} from './runtime-tools.ts';
 export {supportBin,ffmpegPath,ffprobePath,chromePath,pythonPath,fontDirs};
@@ -77,11 +77,12 @@ export function prepareWork(projectDir: string, base: NodeJS.ProcessEnv, network
   if(process.platform!=='win32')for (const name of ['.zshenv', '.zprofile']) { const file = path.join(zdot, name); if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== front) fs.writeFileSync(file, front); }
   const env: NodeJS.ProcessEnv = {
     ...base,
-    ...(standardEdition && process.platform==='win32'?{TEMP:tmp,TMP:tmp}:{ZDOTDIR:zdot}),
-    
-    TMPDIR: tmp, TMPPREFIX: path.join(tmp, 'zsh', 'zsh'),
+    ...(process.platform==='win32'?{TEMP:tmp,TMP:tmp}:{ZDOTDIR:zdot}),
+
+    TMPDIR: tmp, ...(process.platform==='win32'?{}:{TMPPREFIX: path.join(tmp, 'zsh', 'zsh')}),
     CW_WORK: work, CW_MEDIA: path.join(projectDir, 'media'), CW_KIT: KIT_DIR, CW_BIN: bin,
     CW_FFMPEG: ffmpeg, CW_FFPROBE: ffprobe, CW_CHROME: chrome, ...(verified?.chromium?{CW_HFX_CHROME:chrome,PLAYWRIGHT_CHROMIUM_EXECUTABLE:chrome}:{}), CW_PYTHON: python, CW_NODE_MODULES: nodeModulesPath(),
+    ...(process.platform==='win32'?{CW_FONT_MANIFEST_SHA256:fontRegistry.cacheIdentity()}:{}),
     CW_FONT_DIRS: fontDirs().join(path.delimiter), LINKREADER_BIN_DIR: verified?.ffmpeg?path.dirname(ffmpeg):supportBin(),
     ...(iconsDir() ? { CW_ICONS_DIR: iconsDir() } : {}),
     PYTHONUTF8: '1', PYTHONPATH: path.join(KIT_DIR, 'audio'), PYTHONDONTWRITEBYTECODE: '1', PYTHONNOUSERSITE: '1', ...(process.env.PYTHONPYCACHEPREFIX ? { PYTHONPYCACHEPREFIX: process.env.PYTHONPYCACHEPREFIX } : {}),

@@ -8,7 +8,7 @@ import platform from './platform.ts';
 import {appBundleForExecutable,findOpenScreenExecutable} from './editor/openscreen.ts';
 
 /** Shared native-agent discovery. Command contracts come from each provider's official docs; no third-party implementation is read. */
-export type RosterAgentId='kimi'|'deepseek'|'minimax'|'codebuddy'|'copilot'|'cursor'|'opencode'|'qwen'|'openscreen';
+export type RosterAgentId='kimi'|'deepseek'|'minimax'|'codebuddy'|'antigravity'|'doubao'|'copilot'|'cursor'|'opencode'|'qwen'|'openscreen';
 type RosterAgent={id:RosterAgentId;name:string;kind?:'tool';names:string[];dirs?:(home:string,apps:string[])=>string[];app?:{name:string;match:RegExp};installer?:string;windowsInstaller?:string;page:string};
 export const ROSTER_AGENTS:readonly RosterAgent[]=[
  // Windows 官方安装说明（2026-11-20）https://www.kimi.com/code/docs/en/kimi-code-cli/guides/getting-started
@@ -24,6 +24,12 @@ export const ROSTER_AGENTS:readonly RosterAgent[]=[
  // Windows 官方安装说明（2026-11-20）https://www.codebuddy.cn/docs/cli/installation
  {id:'codebuddy',name:'CodeBuddy / WorkBuddy',names:['codebuddy','cbc'],app:{name:'CodeBuddy',match:/^(?:CodeBuddy|WorkBuddy).*\.app$/i},
   windowsInstaller:'irm https://www.codebuddy.cn/cli/install.ps1 | iex',installer:'curl -fsSL https://www.codebuddy.cn/cli/install.sh | bash',page:'https://www.codebuddy.cn/docs/cli/installation'},
+ // 官方安装说明（2026-11-28）https://antigravity.google/docs/getting-started ：install.sh 装到 ~/.local/bin/agy，install.ps1 装到 %LOCALAPPDATA%\agy\bin\agy.exe
+ {id:'antigravity',name:'Antigravity 反重力',names:['agy'],dirs:home=>[path.join(home,'.local','bin')],app:{name:'Antigravity',match:/^Antigravity\.app$/i},
+  windowsInstaller:'irm https://antigravity.google/cli/install.ps1 | iex',installer:'curl -fsSL https://antigravity.google/cli/install.sh | bash',page:'https://antigravity.google/docs/cli/acp'},
+ // 官方安装说明（2026-11-28）https://docs.trae.cn/cli_get-started-with-trae-cli-2 ：install_v2.sh 默认 ~/.local/bin/traecli；install_v2.ps1 默认 %LOCALAPPDATA%\Programs\TraeCLI\bin（traecli.cmd）
+ {id:'doubao',name:'豆包 · TRAE CLI',names:['traecli'],dirs:home=>[path.join(home,'.local','bin')],
+  windowsInstaller:'irm https://trae.cn/trae-cli/install_v2.ps1 | iex',installer:'sh -c "$(curl -fsSL https://trae.cn/trae-cli/install_v2.sh)"',page:'https://docs.trae.cn/cli_get-started-with-trae-cli-2'},
  // Windows 官方安装说明（2026-11-20）https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli
  {id:'copilot',name:'GitHub Copilot',names:['copilot'],windowsInstaller:'winget install GitHub.Copilot',installer:'npm install -g @github/copilot',page:'https://docs.github.com/en/copilot/get-started/cli-quickstart'},
  // Windows 官方安装说明（2026-11-20）https://cursor.com/docs/cli/installation
@@ -92,7 +98,7 @@ export async function bundleVersion(app:string){
 const appsMatching=(match:RegExp,apps:string[])=>apps.flatMap(dir=>{try{return fs.readdirSync(dir).filter(name=>match.test(name)).map(name=>path.join(dir,name)).filter(file=>{try{return fs.statSync(file).isDirectory()}catch{return false}})}catch{return []}});
 const windowsDisplayNames:Partial<Record<RosterAgentId,RegExp>>={
  codebuddy:/^(?:CodeBuddy|WorkBuddy)(?:\b|$)/i,kimi:/^Kimi(?:\b|$)/i,minimax:/^MiniMax(?:\b|$)/i,
- deepseek:/^DeepSeek Harness(?:\b|$)/i,opencode:/^OpenCode(?:\b|$)/i,cursor:/^Cursor(?:\b|$)/i,qwen:/^Qwen(?:\b|$)/i,
+ deepseek:/^DeepSeek Harness(?:\b|$)/i,opencode:/^OpenCode(?:\b|$)/i,cursor:/^Cursor(?:\b|$)/i,qwen:/^Qwen(?:\b|$)/i,antigravity:/^Antigravity(?:\b|$)/i,
 };
 function registeredApps(agent:RosterAgent,options:RosterOptions){
  const match=windowsDisplayNames[agent.id];
@@ -145,6 +151,10 @@ export function rosterExecutableCandidates(agent:RosterAgent,options:RosterOptio
   }
   // https://qwen-code-assets.oss-cn-hangzhou.aliyuncs.com/installation/install-qwen-standalone.ps1
   case 'qwen':extra=[...(env.QWEN_INSTALL_BIN_DIR?[env.QWEN_INSTALL_BIN_DIR]:[]),...[env.QWEN_INSTALL_ROOT||join(local,'qwen-code'),...roots].map(root=>join(root,'bin'))].map(dir=>join(dir,'qwen.cmd'));break;
+  // https://antigravity.google/cli/install.ps1（$env:LOCALAPPDATA\agy\bin\agy.exe）
+  case 'antigravity':extra=[join(local,'agy','bin','agy.exe')];break;
+  // https://trae.cn/trae-cli/install_v2.ps1（Programs\TraeCLI\bin 下的 traecli.cmd；旧版放在 trae-cli\bin）
+  case 'doubao':extra=[join(local,'Programs','TraeCLI','bin'),join(local,'trae-cli','bin')].flatMap(dir=>['traecli.cmd','traecli.exe'].map(name=>join(dir,name)));break;
   // https://cursor.com/docs/cli/installation ; https://cursor.com/install?win32=true
   case 'cursor':extra=env.LOCALAPPDATA?['agent.cmd','cursor-agent.cmd','agent.ps1','cursor-agent.ps1'].map(name=>join(env.LOCALAPPDATA!,'cursor-agent',name)):[];break;
   // https://github.com/deepseek-ai/deepseek-harness/blob/master/apps/desktop/README.md#bundled-command-runtime

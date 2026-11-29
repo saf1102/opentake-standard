@@ -6,6 +6,7 @@ import path from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {build} from 'esbuild';
 import {JSDOM} from 'jsdom';
+import {menuDomGlobals,openAgentGroup,menuAgent} from './agent-menu-test-fixture.ts';
 import {CONNECTION_DEFINITIONS} from '../shared/agent-connections.ts';
 import {defaultAgentSettings} from '../src/studio/agent-settings.ts';
 
@@ -17,7 +18,7 @@ async function mount(page:'deploy'|'project'|'models',offline=false){
  const dom=new JSDOM('<div id="root"></div>',{url:'http://localhost/general/projects/qa',pretendToBeVisual:true});
  Object.defineProperty(dom.window.navigator,'platform',{value:'Win32',configurable:true});
  const saved=new Map<string,PropertyDescriptor|undefined>();
- const globals:Record<string,unknown>={window:dom.window,document:dom.window.document,navigator:dom.window.navigator,IS_REACT_ACT_ENVIRONMENT:true};
+ const globals:Record<string,unknown>={...menuDomGlobals(dom as any),window:dom.window,document:dom.window.document,navigator:dom.window.navigator,IS_REACT_ACT_ENVIRONMENT:true};
  for(const key of ['HTMLElement','HTMLInputElement','Node','NodeFilter','Element','Event','CustomEvent','KeyboardEvent','MutationObserver'])globals[key]=(dom.window as any)[key];
  globals.getComputedStyle=dom.window.getComputedStyle.bind(dom.window);
  globals.requestAnimationFrame=dom.window.requestAnimationFrame.bind(dom.window);
@@ -78,7 +79,7 @@ test('Windows ready panel exposes all agent settings/install paths and returns f
  const h=await mount('deploy');
  try{
   await h.click('✓已就绪');assert.match(document.body.textContent||'',/智能体 · 至少要有一个/);
-  assert.equal(document.querySelectorAll('.ot-deploy-agent').length,11);
+  assert.equal(document.querySelectorAll('.ot-deploy-agent').length,13);
   for(const c of h.connections){
    const current=card(c.name);assert.ok([...current.querySelectorAll('button')].some(b=>b.textContent==='设置 ›'));
    if(c.id==='builtin'){assert.match(current.textContent||'',/模型密钥/);continue}
@@ -112,8 +113,7 @@ test('Windows ready panel exposes all agent settings/install paths and returns f
 test('Windows project agent pickers open the selected connection without changing the project or defaults',async()=>{
  const h=await mount('project');
  try{
-  await h.click(document.querySelector('.ge-model-pick')!.textContent!.trim());
-  await h.click('管理智能体接入 →',document.querySelector('.ge-model-pop')!);
+  await h.click('管理智能体接入 →',document.querySelector('.module-fields')!);
   assert.equal(document.querySelector('.ge-model-pop'),null);assert.ok(document.querySelector('#connection-editor-codex'));
   assert.equal(document.querySelector('.settings-back-deploy'),null);await h.click('关闭系统设置');
   await h.click('管理智能体接入 →',document.querySelector('.scoped-agent-choice')!);
@@ -127,9 +127,18 @@ test('Windows module selectors use supported connections and readiness excludes 
  try{
   const kimi=h.connections.find(c=>c.id==='kimi')!;Object.assign(kimi,{connected:true,mode:'api',cliInstalled:false,models:[{id:'kimi-model',name:'Kimi 模型'}]});
   await h.act(async()=>{window.dispatchEvent(new Event('opentake-connections-changed'));await h.refreshConnections();await tick()});
-  const options=(work:string)=>[...document.querySelectorAll<HTMLOptionElement>(`select[aria-label="${work}使用的 Agent"] option`)].map(o=>o.value);
-  assert.deepEqual(options('通用剪辑出片'),['codex']);assert.deepEqual(options('录屏编辑'),['codex']);assert.ok(options('录屏字幕翻译').includes('kimi'));
-  await h.change('录屏字幕翻译使用的 Agent','kimi');assert.match(document.querySelector('select[aria-label="录屏字幕翻译模型"]')!.textContent||'',/跟随 Kimi 默认/);
+  const openGroup=async(work:string,id:string)=>{
+   const trigger=document.querySelector<HTMLButtonElement>(`button[aria-label="${work}使用的 Agent"]`)!;
+   await h.act(async()=>{trigger.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowDown',bubbles:true}));await tick()});
+   await h.act(async()=>{openAgentGroup(id);await tick()});
+  };
+  const closeMenu=async()=>{for(let i=0;i<2;i++)await h.act(async()=>{document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));await tick()})};
+  for(const work of ['通用剪辑出片','录屏编辑']){
+   await openGroup(work,'kimi');assert.equal(menuAgent('kimi')?.getAttribute('aria-disabled'),'true');await closeMenu();
+  }
+  await openGroup('录屏字幕翻译','kimi');assert.ok(menuAgent('kimi'));assert.notEqual(menuAgent('kimi')!.getAttribute('aria-disabled'),'true');
+  await h.act(async()=>{menuAgent('kimi')!.click();await tick()});
+  assert.match(document.querySelector('select[aria-label="录屏字幕翻译模型"]')!.textContent||'',/跟随 Kimi 默认/);
   await h.change('录屏字幕翻译模型','kimi-model');await h.click('保存设置');
   assert.deepEqual(h.view.settings.modules.captionTranslation,{agent:'kimi',model:'kimi-model',effort:'none'});
   assert.deepEqual(h.view.settings.modules.generalEditing,{model:'default',effort:'medium'});
@@ -147,7 +156,7 @@ test('Windows project picker keeps settings and retry reachable when connections
   await h.click('管理智能体接入 →',document.querySelector('.ge-model-pop')!);
   assert.equal(document.querySelector('.ge-model-pop'),null);assert.ok(document.querySelector('.unified-connections'));
   await h.click('关闭系统设置');await h.click('接入读取失败');h.offline(false);await h.click('重新读取',document.querySelector('.ge-model-pop')!);
-  assert.match(document.querySelector('.ge-model-pop')?.textContent||'',/Codex/);assert.equal(document.querySelector('.ge-model-pop [role="alert"]'),null);
+  assert.match(document.querySelector('.module-fields')?.textContent||'',/Codex/);assert.equal(document.querySelector('.ge-model-pop [role="alert"]'),null);
   assert.equal(window.location.pathname,'/general/projects/qa');assert.ok(h.requests.every(r=>r.method==='GET'));
  }finally{await h.close()}
 });

@@ -1,4 +1,4 @@
-const windowsFiles=process.platform==='win32'?['native/windows/wgc-capture.exe','native/windows/build.json','native/windows/LICENSE']:[];
+const windowsFiles=process.platform==='win32'?['native/windows/wgc-capture.exe','assets/windows-fonts/**','native/windows/build.json','native/windows/LICENSE']:[];
 module.exports = {
  appId:'top.opentake.standard',productName:'OpenTake Standard',asar:false,
  directories:{output:'release'},electronDist:'node_modules/electron/dist',

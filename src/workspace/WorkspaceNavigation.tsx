@@ -14,6 +14,7 @@ import { DeployButton, DeployWizard } from '@/onboarding/DeployWizard'
 
 const moduleGroups = groupedModules()
 
+import { GO_HOME_EVENT } from '@/workspace/go-home'
 export function WorkspaceNavigation() {
   const { pathname } = useLocation()
   const current = workspaceModule(pathname)
@@ -78,7 +79,7 @@ export function WorkspaceNavigation() {
           setFocusIndex({index:next})
         }
       }}>
-      <Link to="/" className="workspace-brand" aria-label="OpenTake，返回首页" onClick={closeDock}>
+      <Link to="/" className="workspace-brand" aria-label="OpenTake，返回首页" onClick={() => { closeDock(); window.dispatchEvent(new Event(GO_HOME_EVENT)) }}>
         <img className="workspace-brand-icon" src="/opentake-mark.svg" alt="" width="32" height="32" />
         <svg className="workspace-brand-wordmark" viewBox="0 0 226 60" height="22" aria-hidden="true">
           <text x="0" y="44" fontSize="40" fontWeight="400" fill="currentColor" opacity=".72">Open</text>

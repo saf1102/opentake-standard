@@ -8,6 +8,7 @@ Var otItem
 Var otResult
 Var otCheckOutput
 Var otRenameAttempt
+Var otUpdateBanner
 !endif
 
 ; The upstream installer resolves helper includes from its current compile directory.
@@ -21,6 +22,19 @@ Var otRenameAttempt
     !include "install-lock.nsh"
     !insertmacro OpenTakeInstallerFunctions
   !endif
+!macroend
+
+; Keep the automatic installer unattended. The progress window belongs to
+; NSIS so closing the old app releases its installation directory.
+!macro OpenTakeUpdateStage message
+  ${If} ${Silent}
+  ${AndIf} ${isUpdated}
+    ${If} $otUpdateBanner == "1"
+      Banner::destroy
+    ${EndIf}
+    Banner::show /NOUNLOAD "OpenTake Standard 更新" "${message}"
+    StrCpy $otUpdateBanner "1"
+  ${EndIf}
 !macroend
 
 !macro customWelcomePage
@@ -117,6 +131,7 @@ FunctionEnd
   !ifndef BUILD_UNINSTALLER
     StrCpy $otCheckOutput ""
     ; 升级前确认安装目录没被占用，再让旧版卸载动文件。
+    !insertmacro OpenTakeUpdateStage "正在等待旧版退出，准备安装。"
     Call OpenTakeWaitUnlocked
   !endif
 !macroend
