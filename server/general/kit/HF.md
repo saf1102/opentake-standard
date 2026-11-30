@@ -46,7 +46,7 @@
 
 ## 交付
 
-`index.html`、`compositions/`、`assets/`、`fonts/`（旧片子还有 `vendor/`），加一段话的 `REPORT.md`。片中不能出现 LemoLab、Claude、Opus 等字样。风格说明（如果选了风格）在 `$CW_KIT/styles/…/STYLE.md`，它是起点，和用户的要求冲突时以用户为准。
+`index.html`、`compositions/`、`assets/`、`fonts/`（旧片子还有 `vendor/`），加一段话的 `REPORT.md`。自己写的脚本（`.js`）写在页面里或放在 `compositions/`，不要放进 `assets/`、`vendor/`：那两处只放素材和旧片子的库，别的代码文件会被当成下载的软件移走。片中不能出现 LemoLab、Claude、Opus 等字样。风格说明（如果选了风格）在 `$CW_KIT/styles/…/STYLE.md`，它是起点，和用户的要求冲突时以用户为准。
 
 ## 一次切对、一次处理声音
 

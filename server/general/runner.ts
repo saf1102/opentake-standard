@@ -512,7 +512,9 @@ function pageRepairPrompt(failure?: PageExecutionDiagnostic, legacyError?: strin
 function afterTurn(id: string, dir: string, phase: Phase) {
   const work = path.join(dir, 'work');
   // software the agent fetched (installers, programs, packages, code libraries) goes aside, 联网 or not
-  const blocked = quarantineSoftware(work, path.join(dir, 'agent', 'blocked', now().replace(/[:.]/g, '-')));
+  const relocated: string[] = [];
+  const network = findGeneral(id).project.network ?? readSession(dir).networkAllowed;
+  const blocked = quarantineSoftware(work, path.join(dir, 'agent', 'blocked', now().replace(/[:.]/g, '-')), undefined, { relocateOwnScripts: !network, relocated });
   if (blocked.length) updateGeneral(id, p => { p.messages.push(message('system', `出片时不能下载软件、插件、代码：已把 ${blocked.slice(0, 5).join('、')}${blocked.length > 5 ? ` 等 ${blocked.length} 项` : ''} 移到工程的 agent/blocked 文件夹（没有删除）。`)); });
   // the agent hands over a HyperFrames project (index.html); OpenTake renders it. Older films still bring out.mp4.
   if (phase !== 'plan' && !isHyperframesWork(work) && !fs.existsSync(path.join(work, 'out.mp4'))) {
