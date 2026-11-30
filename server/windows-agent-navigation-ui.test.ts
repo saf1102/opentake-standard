@@ -6,7 +6,6 @@ import path from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {build} from 'esbuild';
 import {JSDOM} from 'jsdom';
-import {menuDomGlobals,openAgentGroup,menuAgent} from './agent-menu-test-fixture.ts';
 import {CONNECTION_DEFINITIONS} from '../shared/agent-connections.ts';
 import {defaultAgentSettings} from '../src/studio/agent-settings.ts';
 
@@ -18,14 +17,14 @@ async function mount(page:'deploy'|'project'|'models',offline=false){
  const dom=new JSDOM('<div id="root"></div>',{url:'http://localhost/general/projects/qa',pretendToBeVisual:true});
  Object.defineProperty(dom.window.navigator,'platform',{value:'Win32',configurable:true});
  const saved=new Map<string,PropertyDescriptor|undefined>();
- const globals:Record<string,unknown>={...menuDomGlobals(dom as any),window:dom.window,document:dom.window.document,navigator:dom.window.navigator,IS_REACT_ACT_ENVIRONMENT:true};
+ const globals:Record<string,unknown>={window:dom.window,document:dom.window.document,navigator:dom.window.navigator,IS_REACT_ACT_ENVIRONMENT:true};
  for(const key of ['HTMLElement','HTMLInputElement','Node','NodeFilter','Element','Event','CustomEvent','KeyboardEvent','MutationObserver'])globals[key]=(dom.window as any)[key];
  globals.getComputedStyle=dom.window.getComputedStyle.bind(dom.window);
  globals.requestAnimationFrame=dom.window.requestAnimationFrame.bind(dom.window);
  globals.cancelAnimationFrame=dom.window.cancelAnimationFrame.bind(dom.window);
  for(const[key,value]of Object.entries(globals)){saved.set(key,Object.getOwnPropertyDescriptor(globalThis,key));Object.defineProperty(globalThis,key,{value,configurable:true,writable:true})}
  const connections=CONNECTION_DEFINITIONS.filter(c=>c.kind==='agent').map(c=>({
-  id:c.id,name:c.name,kind:c.kind,mode:c.id==='builtin'?'api':'cli',enabled:c.id!=='claude',connected:c.id==='codex',
+  id:c.id,name:c.name,kind:c.kind,mode:'cli',enabled:c.id!=='claude',connected:c.id==='codex',
   cliInstalled:['codex','kimi'].includes(c.id),heavySupported:c.id!=='claude',filmOutdated:false,
   cliAuthState:c.id==='codex'?'connected':c.id==='kimi'?'needs-login':'missing',cliLoginAvailable:c.id==='kimi',
   cliAuthMessage:c.id==='codex'?'已接通':'还没登录',cliPath:'',baseUrl:c.baseUrl,model:'default',models:[],hasKey:false,
@@ -38,7 +37,7 @@ async function mount(page:'deploy'|'project'|'models',offline=false){
  let failConnections=offline;
  globalThis.fetch=(async(input:any,options:any={})=>{
   const url=String(input),method=options.method||'GET';requests.push({url,method,body:options.body?JSON.parse(options.body):undefined});let result:unknown;
-  if(url==='/api/editor/agent-connections'&&method==='GET'||url==='/api/editor/agent-connections/recheck'&&method==='POST'){
+  if(url==='/api/editor/agent-connections'){
    if(failConnections)return Response.json({ok:false,error:'测试：暂时离线'},{status:503});
    result={connections};
   }else if(url==='/api/editor/system-settings')result={revision:1,preferences:{paths:{projects:'D:/QA',cache:'',exports:'',backups:''},reserveGB:1,export:{},backup:{}},paths:{},libraries:[]};
@@ -79,10 +78,9 @@ test('Windows ready panel exposes all agent settings/install paths and returns f
  const h=await mount('deploy');
  try{
   await h.click('✓已就绪');assert.match(document.body.textContent||'',/智能体 · 至少要有一个/);
-  assert.equal(document.querySelectorAll('.ot-deploy-agent').length,13);
+  assert.equal(document.querySelectorAll('.ot-deploy-agent').length,10);
   for(const c of h.connections){
    const current=card(c.name);assert.ok([...current.querySelectorAll('button')].some(b=>b.textContent==='设置 ›'));
-   if(c.id==='builtin'){assert.match(current.textContent||'',/模型密钥/);continue}
    if(!c.cliInstalled){const install=current.querySelector<HTMLAnchorElement>('a');assert.equal(install?.href,CONNECTION_DEFINITIONS.find(d=>d.id===c.id)!.page);assert.equal(install?.target,'_blank')}
   }
   await h.click('在设置里管理 →');assert.equal(document.querySelector('.ot-deploy'),null);assert.ok(document.querySelector('.unified-connections'));
@@ -93,19 +91,18 @@ test('Windows ready panel exposes all agent settings/install paths and returns f
    const selected=document.querySelector(`#connection-row-${id}`)!;assert.equal(selected.closest('details'),null,'deep links expose uninstalled agents');
    await h.click('← 回到一键部署');assert.ok(document.querySelector('.ot-deploy'));
   }
-  assert.ok(![...card('GitHub Copilot').querySelectorAll('button')].some(b=>b.textContent==='填密钥'),'未适配 API 的接入不能承诺可用');
-  await h.click('填密钥',card('MiniMax Code'));
-  const editor=document.querySelector('#connection-editor-minimax')!;
-  assert.ok(editor.querySelector('#connection-minimax-key'));assert.equal(editor.querySelector('button[aria-pressed="true"]')?.textContent,'API 密钥');
+  await h.click('填密钥',card('GitHub Copilot'));
+  const editor=document.querySelector('#connection-editor-copilot')!;
+  assert.ok(editor.querySelector('#connection-copilot-key'));assert.equal(editor.querySelector('button[aria-pressed="true"]')?.textContent,'API 密钥');
   await h.click('← 回到一键部署');assert.match(document.querySelector('.settings-confirm-modal')?.textContent||'',/未保存的修改/);
-  await h.click('继续编辑');assert.ok(document.querySelector('#connection-editor-minimax'));
+  await h.click('继续编辑');assert.ok(document.querySelector('#connection-editor-copilot'));
   await h.click('← 回到一键部署');await h.click('放弃修改');assert.ok(document.querySelector('.ot-deploy'));
   assert.ok(h.requests.every(r=>r.method==='GET'),'navigation never saves credentials or settings');
   h.offline(true);await h.click('重新查找');assert.match(document.querySelector('.ot-deploy-connection-error')?.textContent||'',/暂时离线/);
   h.offline(false);await h.click('重新查找');assert.equal(document.querySelector('.ot-deploy-connection-error'),null);
   await h.click('登录',card('Kimi'));assert.match(card('Kimi').textContent||'',/等你登录/);
   await h.click('取消',card('Kimi'));assert.ok([...card('Kimi').querySelectorAll('button')].some(b=>b.textContent==='登录'));
-  assert.deepEqual(h.requests.filter(r=>r.method!=='GET').map(r=>[r.method,r.url]),[['POST','/api/editor/agent-connections/recheck'],['POST','/api/editor/agent-connections/recheck'],['POST','/api/editor/agent-connections/kimi/login'],['DELETE','/api/editor/agent-connections/kimi/login']]);
+  assert.deepEqual(h.requests.filter(r=>r.method!=='GET').map(r=>[r.method,r.url]),[['POST','/api/editor/agent-connections/kimi/login'],['DELETE','/api/editor/agent-connections/kimi/login']]);
   assert.equal(window.location.pathname,'/general/projects/qa');
  }finally{await h.close()}
 });
@@ -113,7 +110,8 @@ test('Windows ready panel exposes all agent settings/install paths and returns f
 test('Windows project agent pickers open the selected connection without changing the project or defaults',async()=>{
  const h=await mount('project');
  try{
-  await h.click('管理智能体接入 →',document.querySelector('.module-fields')!);
+  await h.click(document.querySelector('.ge-model-pick')!.textContent!.trim());
+  await h.click('管理智能体接入 →',document.querySelector('.ge-model-pop')!);
   assert.equal(document.querySelector('.ge-model-pop'),null);assert.ok(document.querySelector('#connection-editor-codex'));
   assert.equal(document.querySelector('.settings-back-deploy'),null);await h.click('关闭系统设置');
   await h.click('管理智能体接入 →',document.querySelector('.scoped-agent-choice')!);
@@ -127,18 +125,9 @@ test('Windows module selectors use supported connections and readiness excludes 
  try{
   const kimi=h.connections.find(c=>c.id==='kimi')!;Object.assign(kimi,{connected:true,mode:'api',cliInstalled:false,models:[{id:'kimi-model',name:'Kimi 模型'}]});
   await h.act(async()=>{window.dispatchEvent(new Event('opentake-connections-changed'));await h.refreshConnections();await tick()});
-  const openGroup=async(work:string,id:string)=>{
-   const trigger=document.querySelector<HTMLButtonElement>(`button[aria-label="${work}使用的 Agent"]`)!;
-   await h.act(async()=>{trigger.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowDown',bubbles:true}));await tick()});
-   await h.act(async()=>{openAgentGroup(id);await tick()});
-  };
-  const closeMenu=async()=>{for(let i=0;i<2;i++)await h.act(async()=>{document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));await tick()})};
-  for(const work of ['通用剪辑出片','录屏编辑']){
-   await openGroup(work,'kimi');assert.equal(menuAgent('kimi')?.getAttribute('aria-disabled'),'true');await closeMenu();
-  }
-  await openGroup('录屏字幕翻译','kimi');assert.ok(menuAgent('kimi'));assert.notEqual(menuAgent('kimi')!.getAttribute('aria-disabled'),'true');
-  await h.act(async()=>{menuAgent('kimi')!.click();await tick()});
-  assert.match(document.querySelector('select[aria-label="录屏字幕翻译模型"]')!.textContent||'',/跟随 Kimi 默认/);
+  const options=(work:string)=>[...document.querySelectorAll<HTMLOptionElement>(`select[aria-label="${work}使用的 Agent"] option`)].map(o=>o.value);
+  assert.deepEqual(options('通用剪辑出片'),['codex']);assert.deepEqual(options('录屏编辑'),['codex']);assert.ok(options('录屏字幕翻译').includes('kimi'));
+  await h.change('录屏字幕翻译使用的 Agent','kimi');assert.match(document.querySelector('select[aria-label="录屏字幕翻译模型"]')!.textContent||'',/跟随 Kimi 默认/);
   await h.change('录屏字幕翻译模型','kimi-model');await h.click('保存设置');
   assert.deepEqual(h.view.settings.modules.captionTranslation,{agent:'kimi',model:'kimi-model',effort:'none'});
   assert.deepEqual(h.view.settings.modules.generalEditing,{model:'default',effort:'medium'});
@@ -156,7 +145,7 @@ test('Windows project picker keeps settings and retry reachable when connections
   await h.click('管理智能体接入 →',document.querySelector('.ge-model-pop')!);
   assert.equal(document.querySelector('.ge-model-pop'),null);assert.ok(document.querySelector('.unified-connections'));
   await h.click('关闭系统设置');await h.click('接入读取失败');h.offline(false);await h.click('重新读取',document.querySelector('.ge-model-pop')!);
-  assert.match(document.querySelector('.module-fields')?.textContent||'',/Codex/);assert.equal(document.querySelector('.ge-model-pop [role="alert"]'),null);
+  assert.match(document.querySelector('.ge-model-pop')?.textContent||'',/Codex/);assert.equal(document.querySelector('.ge-model-pop [role="alert"]'),null);
   assert.equal(window.location.pathname,'/general/projects/qa');assert.ok(h.requests.every(r=>r.method==='GET'));
  }finally{await h.close()}
 });

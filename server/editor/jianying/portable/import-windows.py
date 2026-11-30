@@ -4,7 +4,6 @@ Only stdlib is needed; this script also runs with OpenTake's embedded Python.
 import contextlib
 import csv
 import io
-import importlib.util
 import json
 import os
 from pathlib import Path
@@ -14,17 +13,6 @@ import subprocess
 import sys
 import time
 import uuid
-
-# Exported bundles carry this exact shared module beside the importer. Resolve
-# it explicitly because the PowerShell launcher uses isolated Python (-I).
-_file_ops_path = Path(__file__).resolve().with_name('file_ops.py')
-if not _file_ops_path.is_file():
-    _file_ops_path = Path(__file__).resolve().parents[3] / 'file_ops.py'
-_file_ops_spec = importlib.util.spec_from_file_location('opentake_file_ops', _file_ops_path)
-_file_ops = importlib.util.module_from_spec(_file_ops_spec)
-_file_ops_spec.loader.exec_module(_file_ops)
-rename_with_retry = _file_ops.rename_with_retry
-replace_with_retry = _file_ops.replace_with_retry
 
 def running():
     if sys.platform != 'win32':
@@ -152,12 +140,10 @@ def import_draft(package, destination):
             assert_stopped()
             if registry.read_bytes() != before: raise RuntimeError('剪映草稿索引已变化，请退出剪映后重试。')
             with backup.open('xb') as stream: stream.write(before); stream.flush(); os.fsync(stream.fileno())
-            def check_unchanged():
-                assert_stopped()
-                if registry.read_bytes() != before:
-                    raise RuntimeError('剪映草稿索引已变化，请重试。')
-            rename_with_retry(stage, target, before_attempt=check_unchanged); installed = True
-            replace_with_retry(temp_index, registry, before_attempt=check_unchanged); committed = True
+            stage.rename(target); installed = True
+            assert_stopped()
+            if registry.read_bytes() != before: raise RuntimeError('剪映草稿索引已变化，请重试。')
+            os.replace(temp_index,registry); committed = True
             return dict(draft_id=identity, directory=str(target), backup=str(backup))
         finally:
             if not committed:

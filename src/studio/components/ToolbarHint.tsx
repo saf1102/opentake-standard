@@ -1,4 +1,3 @@
-import {platformShortcut} from '../../general/platform';
 import type { ReactNode } from "react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
@@ -16,7 +15,7 @@ export function ToolbarHint({ title, detail, shortcut, children }: {
         <span className="toolbar-hint-anchor">{children}</span>
       </TooltipTrigger>
       <TooltipContent side="bottom" sideOffset={8} className="toolbar-hint">
-        <span className="toolbar-hint__head"><b>{title}</b>{shortcut ? <kbd>{platformShortcut(shortcut)}</kbd> : null}</span>
+        <span className="toolbar-hint__head"><b>{title}</b>{shortcut ? <kbd>{shortcut}</kbd> : null}</span>
         {detail ? <span className="toolbar-hint__detail">{detail}</span> : null}
       </TooltipContent>
     </Tooltip>

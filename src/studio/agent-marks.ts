@@ -15,15 +15,3 @@ export const AGENT_MARKS:Record<AgentId,{viewBox:string;d:string;color:string}>=
   minimax:{viewBox:'0 0 24 24',color:'#F23F5D',d:'M11.43 3.92a.86.86 0 1 0-1.718 0v14.236a1.999 1.999 0 0 1-3.997 0V9.022a.86.86 0 1 0-1.718 0v3.87a1.999 1.999 0 0 1-3.997 0V11.49a.57.57 0 0 1 1.139 0v1.404a.86.86 0 0 0 1.719 0V9.022a1.999 1.999 0 0 1 3.997 0v9.134a.86.86 0 0 0 1.719 0V3.92a1.998 1.998 0 1 1 3.996 0v11.788a.57.57 0 1 1-1.139 0zm10.572 3.105a2 2 0 0 0-1.999 1.997v7.63a.86.86 0 0 1-1.718 0V3.923a1.999 1.999 0 0 0-3.997 0v16.16a.86.86 0 0 1-1.719 0V18.08a.57.57 0 1 0-1.138 0v2a1.998 1.998 0 0 0 3.996 0V3.92a.86.86 0 0 1 1.719 0v12.73a1.999 1.999 0 0 0 3.996 0V9.023a.86.86 0 1 1 1.72 0v6.686a.57.57 0 0 0 1.138 0V9.022a2 2 0 0 0-1.998-1.997'},
   openscreen:{viewBox:'0 0 24 24',color:'#04C442',d:'M16.73 15.5L17.44 22.69A12 12 0 0 1 7.29 23.04ZM10.87 19.02L6.4 22.62A12 12 0 0 1 0.15 13.9ZM5.75 15.44L0.02 12.67A12 12 0 0 1 4.47 2.66ZM6.23 9.67L5.44 1.95A12 12 0 0 1 16.04 0.7ZM11.97 5.79L17.09 1.13A12 12 0 0 1 23.97 11.18ZM17.07 9.22L24 12.29A12 12 0 0 1 18.42 22.14Z'},
 };
-
-/** Separate SVG documents preserve maker gradients, masks and local fragment IDs. */
-export const AGENT_SVG_MARKS:Record<string,string>={
-  antigravity:'/agent-marks/antigravity-color.svg',
-  doubao:'/agent-marks/doubao-color.svg',
-  qwen:'/agent-marks/qwen-color.svg',
-  copilot:'/agent-marks/githubcopilot.svg',
-  cursor:'/agent-marks/cursor.svg',
-  opencode:'/agent-marks/opencode.svg',
-  minimax:'/agent-marks/minimax-color.svg',
-  codebuddy:'/agent-marks/codebuddy-color.svg',
-};

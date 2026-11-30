@@ -1,6 +1,6 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import { LinkReaderI18nProvider } from "./I18nProvider";
+import { I18nProvider } from "../contexts/I18nContext";
 import { installBrowserShims } from "../native/browserShim";
 import { installLinkReaderBridge } from "./bridge";
 import "../index.css";
@@ -36,9 +36,9 @@ async function boot() {
 	const { default: App } = await import("../App.tsx");
 	ReactDOM.createRoot(document.getElementById("root")!).render(
 		<React.StrictMode>
-			<LinkReaderI18nProvider>
+			<I18nProvider>
 				<App />
-			</LinkReaderI18nProvider>
+			</I18nProvider>
 		</React.StrictMode>,
 	);
 }

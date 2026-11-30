@@ -1,6 +1,3 @@
-import {createRequire as createFontRequire} from 'node:module';
-const fontRequire=createFontRequire(import.meta.url);
-const fontTransport=fontRequire('../../../shared/fonts/transport.cjs');
 import {sampleArgs} from '../../../shared/browser-launch.cjs';
 // hfx — OpenTake's tools for a HyperFrames film, usable inside the agent's sandbox (offline, nothing to install, no port).
 //   hfx check        HyperFrames' own lint, plus OpenTake's rules: every visual change is its own clip, sound has a role,
@@ -112,7 +109,6 @@ if (cmd === 'check') {
       if (url.pathname.startsWith('/__ot_frames/')) return route.fulfill({ body: fs.readFileSync(path.join(tmp, url.pathname.slice(13))), contentType: 'image/jpeg' });
       if (url.origin !== 'http://hf.localhost') return route.abort();
       if (/\.(mp4|mov|m4v|webm|wav|mp3|m4a|aac|ogg)$/i.test(url.pathname)) return route.fulfill({ body: '', contentType: 'application/octet-stream' });
-      const bundled=fontTransport.asset(url.pathname);if(bundled)return route.fulfill(bundled);
       const r = await globalThis.__hfFetch(new Request(url.href, { headers: route.request().headers() }));
       let body = Buffer.from(await r.arrayBuffer());
       if (url.pathname === '/' || url.pathname === '/index.html') body = Buffer.from(injectPageScripts(String(body), `<script>window.__otFps=30;window.__otVideos=${JSON.stringify(videos)}</script><script>${shim}</script>`));

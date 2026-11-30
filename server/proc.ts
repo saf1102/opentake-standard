@@ -43,8 +43,14 @@ export function isProcessOwnerCancelled() {
  * Export chains like 服务→准备 worker→FFmpeg must die as a tree, not one link.
  */
 function signalProcessTree(child: ChildProcess, signal: NodeJS.Signals): void {
-  if(child.pid){platform.killTree(child.pid,signal);return;}
-  try {child.kill(signal)} catch {/* already gone */}
+  if(child.pid && process.platform==='win32'){platform.killTree(child.pid,signal);return;}
+  try {
+    if (child.pid && process.platform !== 'win32') {
+      process.kill(-child.pid, signal)
+      return
+    }
+  } catch { /* group gone or not a leader — signal the direct child */ }
+  try { child.kill(signal) } catch { /* already gone */ }
 }
 
 /** SIGTERM every live child owned by `owner`, escalating to SIGKILL. Returns count. */
@@ -74,7 +80,6 @@ export function resetProcessOwnerKill(owner: string): void {
  * owner are SIGTERMed immediately instead of being tracked.
  */
 export function trackChildProcess(child: ChildProcess): void {
-  platform.trackWorker(child)
   const owner = processOwner.getStore()
   if (!owner) return
   if (killedOwners.has(owner)) {
@@ -122,7 +127,7 @@ export function execFileAsync(
   const detach = processOwner.getStore() !== undefined && process.platform !== 'win32'
   // detached is honoured at runtime (execFile forwards options to spawn) but is
   // missing from the ExecFileOptions type — hence the cast.
-  const execOptions = { encoding: 'utf8', ...options, env:platform.pythonEnv(options.env||process.env), detached: detach } as unknown as ExecFileOptionsWithStringEncoding
+  const execOptions = { encoding: 'utf8', ...options, detached: detach } as unknown as ExecFileOptionsWithStringEncoding
   return new Promise((resolve, reject) => {
     const launch = agentLaunch(file, args, execOptions)
     const child = execFile(launch.file, launch.args, launch.options, (error, stdout, stderr) => {
@@ -130,7 +135,6 @@ export function execFileAsync(
       if (error) reject(error)
       else resolve({ stdout, stderr })
     })
-    platform.trackWorker(child)
     const owner = trackOwned(child)
   })
 }
@@ -143,8 +147,6 @@ export type ClosedStdinProcessOptions = {
   inactivityTimeout?: number;
   onStdout?: (chunk: string) => void;
   onStderr?: (chunk: string) => void;
-  /** 给子进程标准输入写这段文字后立即关闭（用于长提示词：Windows 一条命令最长约 3.2 万字符）。 */
-  stdinText?: string;
 };
 
 /**
@@ -165,16 +167,12 @@ export function runWithClosedStdin(
   return new Promise((resolve, reject) => {
     const child = spawnAgentProcess(executable, args, {
       cwd: options.cwd,
-      env: platform.pythonEnv(options.env||process.env),
-      stdio: [options.stdinText === undefined ? "ignore" : "pipe", "pipe", "pipe"],
+      env: options.env,
+      stdio: ["ignore", "pipe", "pipe"],
       // Owned children lead their own process group so cancellation kills the tree.
       detached: processOwner.getStore() !== undefined && process.platform !== 'win32',
     });
     const owner = trackOwned(child);
-    if (options.stdinText !== undefined && child.stdin) {
-      child.stdin.on("error", () => {});
-      child.stdin.end(options.stdinText, "utf8");
-    }
     const stdout: Buffer[] = [];
     const stderr: Buffer[] = [];
     let stdoutBytes = 0;
@@ -240,7 +238,7 @@ export function runWithClosedStdin(
       }
     };
 
-    child.stdout!.on("data", (value: Buffer | string) => {
+    child.stdout.on("data", (value: Buffer | string) => {
       armInactivityTimer();
       const chunk = Buffer.isBuffer(value) ? value : Buffer.from(value);
       stdoutBytes += chunk.byteLength;
@@ -251,7 +249,7 @@ export function runWithClosedStdin(
       stdout.push(chunk);
       runCallback(options.onStdout, chunk);
     });
-    child.stderr!.on("data", (value: Buffer | string) => {
+    child.stderr.on("data", (value: Buffer | string) => {
       armInactivityTimer();
       const chunk = Buffer.isBuffer(value) ? value : Buffer.from(value);
       stderrBytes += chunk.byteLength;

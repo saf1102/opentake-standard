@@ -536,25 +536,3 @@ html[data-ui-theme=warm] .ge-failover-button.primary { background:#e9a516;color:
 .ge-agent[data-failover] .ge-ahead .st i[data-tone=wait] { background:#9869dc; }
 .ge-runnote.ge-failover > .ge-failover-reason, .ge-failover-reason a { color:#9869dc; }
 .ge-failover-reason a { text-decoration:underline;text-underline-offset:3px; }
-
-/* ② 放素材：选好的风格放在最上面，封面大图 + 名字和一句话（S先生 2026-11-29） */
-.ge-picked--hero { position:relative;display:block;width:100%;margin:16px 0 22px;height:clamp(170px,22vw,260px);border-radius:16px;overflow:hidden;background:var(--ge-media);font-size:13px;box-shadow:0 10px 30px #0004; }
-.ge-picked--hero video { position:absolute;inset:0;width:100%;height:100%;object-fit:cover; }
-.ge-picked--hero::after { content:'';position:absolute;inset:0;background:linear-gradient(180deg,#0000 35%,#000b 100%);pointer-events:none; }
-.ge-picked__text { position:absolute;z-index:1;left:20px;right:150px;bottom:16px;display:flex;flex-direction:column;gap:3px;color:#fff;text-shadow:0 1px 3px #0008; }
-.ge-picked__text small { font-size:12px;color:#ffffffc8; }
-.ge-picked__text b { font-size:24px;line-height:1.25;font-weight:700;color:#fff; }
-.ge-picked__text span { font-size:13px;line-height:1.5;color:#ffffffd9;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden; }
-.ge-picked--hero button { position:absolute;z-index:1;right:16px;bottom:18px;margin:0;background:#0000006b;color:#fff;border-color:#ffffff55;backdrop-filter:blur(6px); }
-.ge-picked--hero button:hover:not(:disabled) { background:#000000a0;border-color:#fff; }
-/* 放素材页底部（S先生 2026-11-29）：「X 来做」一行；下面智能体 · 模型 · 推理强度 · 联网 排成一行；最下面一个大的「开始生成」 */
-.ge-go:has(.module-fields) { flex-direction:column;align-items:stretch;gap:18px; }
-.ge-go:has(.module-fields) > div { width:100%; }
-.ge-go .ge-who { flex-wrap:wrap;row-gap:10px; }
-.ge-model-group:has(.module-fields) { flex-basis:100%;height:auto;overflow:visible;border:0;background:none;flex-wrap:nowrap;align-items:center;gap:8px;min-width:0; }
-.ge-model-group:has(.module-fields) > .ge-model { flex:none; }
-.ge-model-group .module-fields { flex:1;flex-wrap:nowrap;min-width:0; }
-.ge-model-group .module-fields select { flex:1 1 auto;min-width:120px; }
-.ge-model-group .module-fields .module-agent-trigger { flex:none;max-width:190px; }
-.ge-model-group:has(.module-fields) .ge-net { flex:none;height:32px;border:1px solid var(--ge-line2);border-radius:999px;background:var(--ge-chip); }
-.ge-go:has(.module-fields) .ge-primary { width:100%;height:52px;justify-content:center;font-size:16px;border-radius:14px; }

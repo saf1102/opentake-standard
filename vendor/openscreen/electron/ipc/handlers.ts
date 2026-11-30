@@ -54,7 +54,6 @@ import { DocumentService } from "../ai-edition/document-service";
 import { LlmConfigStore } from "../ai-edition/llm-config-store";
 import { isDiagnosticModeEnabled, mainLogBuffer } from "../diagnostics/main-log-buffer";
 import { mainT } from "../i18n";
-import { recordingSourceName } from "../../src/i18n/recordingSourceName";
 import { getInstallChannel } from "../install-channel";
 import { RECORDINGS_DIR } from "../main";
 import { type AudioPeaksResult, getAudioPeaks } from "../media/audioPeaks";
@@ -1680,7 +1679,7 @@ export async function exportDiagnosticFile(payload: {
 	logs: string[];
 }) {
 	const { filePath, canceled } = await dialog.showSaveDialog({
-		title: mainT("common", "actions.saveDiagnostics"),
+		title: "Save Diagnostic File",
 		defaultPath: `openscreen-diagnostic-${Date.now()}.json`,
 		filters: [{ name: "JSON", extensions: ["json"] }],
 	});
@@ -1820,7 +1819,7 @@ export function registerIpcHandlers(
 		lastEnumeratedSources = new Map(sources.map((source) => [source.id, source]));
 		return sources.map((source) => ({
 			id: source.id,
-			name: recordingSourceName(source.name, source.id, (key, vars) => mainT("common", key, vars)),
+			name: source.name,
 			display_id: source.display_id,
 			thumbnail: source.thumbnail ? source.thumbnail.toDataURL() : null,
 			appIcon: source.appIcon ? source.appIcon.toDataURL() : null,
@@ -1920,14 +1919,14 @@ export function registerIpcHandlers(
 			const mainWin = getMainWindow();
 			const detail =
 				access.status === "missing-helper"
-					? mainT("common", "recordingPermissions.cursorHelperMissing")
-					: mainT("common", "recordingPermissions.accessibilityDetail");
+					? "The cursor helper couldn't be found in this build, so the editable cursor can't be enabled. Rebuild the native helper (npm run build:native:mac) or switch the HUD cursor mode to system."
+					: "Allow OpenScreen under System Settings → Privacy & Security → Accessibility, then press record again to start the countdown.";
 			const messageOptions = {
 				type: "warning",
-				buttons: [mainT("common", "recordingPermissions.accessibilitySettings"), mainT("common", "actions.cancel")],
+				buttons: ["Open Accessibility Settings", "Cancel"],
 				defaultId: 0,
 				cancelId: 1,
-				message: mainT("common", "recordingPermissions.accessibilityTitle"),
+				message: "Accessibility access is required for the editable cursor",
 				detail,
 			} satisfies Electron.MessageBoxOptions;
 			const result =
@@ -1964,12 +1963,12 @@ export function registerIpcHandlers(
 				const mainWin = getMainWindow();
 				const messageOptions = {
 					type: "warning",
-					buttons: [mainT("common", "recordingPermissions.systemSettings"), mainT("common", "actions.cancel")],
+					buttons: ["Open System Settings", "Cancel"],
 					defaultId: 0,
 					cancelId: 1,
-					message: mainT("common", "recordingPermissions.screenTitle"),
+					message: "Screen Recording permission is required",
 					detail:
-						mainT("common", "recordingPermissions.screenDetail"),
+						"Allow OpenScreen in macOS System Settings, then come back and choose a screen or window.",
 				} satisfies Electron.MessageBoxOptions;
 				const result =
 					mainWin && !mainWin.isDestroyed()
@@ -2199,13 +2198,13 @@ export function registerIpcHandlers(
 		async (_, request: NativeLinuxRecordingRequest) => {
 			try {
 				if (process.platform !== "linux") {
-					return { success: false, error: mainT("common", "recordingErrors.linuxRequired") };
+					return { success: false, error: "Native Linux capture requires Linux." };
 				}
 				if (linuxNativeCaptureSession) {
-					return { success: false, error: mainT("common", "recordingErrors.linuxRunning") };
+					return { success: false, error: "Native Linux capture is already running." };
 				}
 				if (!findPipeWireCursorHelperPath()) {
-					return { success: false, error: mainT("common", "recordingErrors.linuxHelperMissing") };
+					return { success: false, error: "Native Linux capture helper is not available." };
 				}
 
 				const recordingId =
@@ -2288,7 +2287,7 @@ export function registerIpcHandlers(
 
 	ipcMain.handle("pause-native-linux-recording", async () => {
 		if (!linuxNativeCaptureSession) {
-			return { success: false, error: mainT("common", "recordingErrors.linuxNotRunning") };
+			return { success: false, error: "Native Linux capture is not running." };
 		}
 		linuxNativeCaptureSession.pause();
 		return { success: true };
@@ -2296,7 +2295,7 @@ export function registerIpcHandlers(
 
 	ipcMain.handle("resume-native-linux-recording", async () => {
 		if (!linuxNativeCaptureSession) {
-			return { success: false, error: mainT("common", "recordingErrors.linuxNotRunning") };
+			return { success: false, error: "Native Linux capture is not running." };
 		}
 		linuxNativeCaptureSession.resume();
 		return { success: true };
@@ -2308,7 +2307,7 @@ export function registerIpcHandlers(
 		const cursorCaptureMode = linuxNativeCaptureCursorMode;
 
 		if (!session) {
-			return { success: false, error: mainT("common", "recordingErrors.linuxNotRunning") };
+			return { success: false, error: "Native Linux capture is not running." };
 		}
 
 		try {
@@ -2387,22 +2386,22 @@ export function registerIpcHandlers(
 				if (!isWindowsGraphicsCaptureOsSupported()) {
 					return {
 						success: false,
-						error: mainT("common", "recordingErrors.windowsUnsupported"),
+						error: "Windows Graphics Capture requires Windows 10 build 19041 or newer.",
 					};
 				}
 				if (nativeWindowsCaptureProcess) {
-					return { success: false, error: mainT("common", "recordingErrors.windowsRunning") };
+					return { success: false, error: "Native Windows capture is already running." };
 				}
 
 				const helperPath = await findNativeWindowsCaptureHelperPath();
 				if (!helperPath) {
-					return { success: false, error: mainT("common", "recordingErrors.windowsHelperMissing") };
+					return { success: false, error: "Native Windows capture helper is not available." };
 				}
 
 				if (!request?.source?.sourceId) {
 					return {
 						success: false,
-						error: mainT("common", "recordingErrors.windowsSourceMissing"),
+						error: "Native Windows capture request is missing a source.",
 					};
 				}
 
@@ -2616,19 +2615,19 @@ export function registerIpcHandlers(
 	ipcMain.handle("start-native-mac-recording", async (_, request: NativeMacRecordingRequest) => {
 		try {
 			if (process.platform !== "darwin") {
-				return { success: false, error: mainT("common", "recordingErrors.macRequired") };
+				return { success: false, error: "Native macOS capture requires macOS." };
 			}
 			if (nativeMacCaptureProcess) {
-				return { success: false, error: mainT("common", "recordingErrors.macRunning") };
+				return { success: false, error: "Native macOS capture is already running." };
 			}
 
 			const helperPath = await findNativeMacCaptureHelperPath();
 			if (!helperPath) {
-				return { success: false, error: mainT("common", "recordingErrors.macHelperMissing") };
+				return { success: false, error: "Native macOS capture helper is not available." };
 			}
 
 			if (!request?.source?.sourceId) {
-				return { success: false, error: mainT("common", "recordingErrors.macSourceMissing") };
+				return { success: false, error: "Native macOS capture request is missing a source." };
 			}
 
 			const recordingId =
@@ -2759,18 +2758,18 @@ export function registerIpcHandlers(
 
 	ipcMain.handle("pause-native-mac-recording", async () => {
 		if (process.platform !== "darwin") {
-			return { success: false, error: mainT("common", "recordingErrors.macRequired") };
+			return { success: false, error: "Native macOS capture requires macOS." };
 		}
 
 		const proc = nativeMacCaptureProcess;
 		if (!proc) {
-			return { success: false, error: mainT("common", "recordingErrors.macNotRunning") };
+			return { success: false, error: "Native macOS capture is not running." };
 		}
 		if (nativeMacIsPaused) {
 			return { success: true };
 		}
 		if (!proc.stdin.writable) {
-			return { success: false, error: mainT("common", "recordingErrors.macChannelClosed") };
+			return { success: false, error: "Native macOS capture command channel is closed." };
 		}
 
 		try {
@@ -2785,18 +2784,18 @@ export function registerIpcHandlers(
 
 	ipcMain.handle("resume-native-mac-recording", async () => {
 		if (process.platform !== "darwin") {
-			return { success: false, error: mainT("common", "recordingErrors.macRequired") };
+			return { success: false, error: "Native macOS capture requires macOS." };
 		}
 
 		const proc = nativeMacCaptureProcess;
 		if (!proc) {
-			return { success: false, error: mainT("common", "recordingErrors.macNotRunning") };
+			return { success: false, error: "Native macOS capture is not running." };
 		}
 		if (!nativeMacIsPaused) {
 			return { success: true };
 		}
 		if (!proc.stdin.writable) {
-			return { success: false, error: mainT("common", "recordingErrors.macChannelClosed") };
+			return { success: false, error: "Native macOS capture command channel is closed." };
 		}
 
 		try {
@@ -2812,13 +2811,13 @@ export function registerIpcHandlers(
 	ipcMain.handle("pause-native-windows-recording", async () => {
 		const proc = nativeWindowsCaptureProcess;
 		if (!proc) {
-			return { success: false, error: mainT("common", "recordingErrors.windowsNotRunning") };
+			return { success: false, error: "Native Windows capture is not running." };
 		}
 		if (nativeWindowsIsPaused) {
 			return { success: true };
 		}
 		if (!proc.stdin.writable) {
-			return { success: false, error: mainT("common", "recordingErrors.windowsChannelClosed") };
+			return { success: false, error: "Native Windows capture command channel is closed." };
 		}
 
 		try {
@@ -2834,13 +2833,13 @@ export function registerIpcHandlers(
 	ipcMain.handle("resume-native-windows-recording", async () => {
 		const proc = nativeWindowsCaptureProcess;
 		if (!proc) {
-			return { success: false, error: mainT("common", "recordingErrors.windowsNotRunning") };
+			return { success: false, error: "Native Windows capture is not running." };
 		}
 		if (!nativeWindowsIsPaused) {
 			return { success: true };
 		}
 		if (!proc.stdin.writable) {
-			return { success: false, error: mainT("common", "recordingErrors.windowsChannelClosed") };
+			return { success: false, error: "Native Windows capture command channel is closed." };
 		}
 
 		try {
@@ -2861,7 +2860,7 @@ export function registerIpcHandlers(
 		const cursorCaptureMode = nativeWindowsCursorCaptureMode;
 
 		if (!proc) {
-			return { success: false, error: mainT("common", "recordingErrors.windowsNotRunning") };
+			return { success: false, error: "Native Windows capture is not running." };
 		}
 
 		// Discarding does not need a finalized file, so it must not wait for one.
@@ -3056,7 +3055,7 @@ export function registerIpcHandlers(
 
 	ipcMain.handle("stop-native-mac-recording", async (_, discard?: boolean) => {
 		if (process.platform !== "darwin") {
-			return { success: false, error: mainT("common", "recordingErrors.macRequired") };
+			return { success: false, error: "Native macOS capture requires macOS." };
 		}
 
 		const proc = nativeMacCaptureProcess;
@@ -3065,7 +3064,7 @@ export function registerIpcHandlers(
 		const cursorCaptureMode = nativeMacCursorCaptureMode;
 
 		if (!proc) {
-			return { success: false, error: mainT("common", "recordingErrors.macNotRunning") };
+			return { success: false, error: "Native macOS capture is not running." };
 		}
 
 		try {
@@ -3260,7 +3259,7 @@ export function registerIpcHandlers(
 		"attach-native-mac-webcam-recording",
 		async (_, payload: AttachNativeMacWebcamRecordingInput) => {
 			if (process.platform !== "darwin") {
-				return { success: false, error: mainT("common", "recordingErrors.macWebcamRequired") };
+				return { success: false, error: "Native macOS webcam attachment requires macOS." };
 			}
 			return attachNativeWebcamRecording("macOS", payload);
 		},
@@ -3270,7 +3269,7 @@ export function registerIpcHandlers(
 		"attach-native-linux-webcam-recording",
 		async (_, payload: AttachNativeMacWebcamRecordingInput) => {
 			if (process.platform !== "linux") {
-				return { success: false, error: mainT("common", "recordingErrors.linuxWebcamRequired") };
+				return { success: false, error: "Native Linux webcam attachment requires Linux." };
 			}
 			return attachNativeWebcamRecording("Linux", payload);
 		},
@@ -3283,7 +3282,7 @@ export function registerIpcHandlers(
 			console.error("Failed to store recording session:", error);
 			return {
 				success: false,
-				message: mainT("common", "recordingErrors.storeFailed"),
+				message: "Failed to store recording session",
 				error: String(error),
 			};
 		}
@@ -3331,7 +3330,7 @@ export function registerIpcHandlers(
 				}
 				return {
 					success: false,
-					message: mainT("common", "recordingErrors.emptyFile", { bytes: screenStat.size }),
+					message: `Screen recording is empty (${screenStat.size} bytes). The screen capture did not produce any frames — this can happen on Windows when the display source changes during recording. Try recording again.`,
 				};
 			}
 		} catch (statError) {
@@ -3340,7 +3339,7 @@ export function registerIpcHandlers(
 			if ((statError as NodeJS.ErrnoException).code === "ENOENT") {
 				return {
 					success: false,
-					message: mainT("common", "recordingErrors.fileMissing"),
+					message: "Screen recording file is missing on disk.",
 				};
 			}
 		}
@@ -3406,7 +3405,7 @@ export function registerIpcHandlers(
 			console.error("Failed to store recorded video:", error);
 			return {
 				success: false,
-				message: mainT("common", "recordingErrors.storeVideoFailed"),
+				message: "Failed to store recorded video",
 				error: String(error),
 			};
 		}
@@ -3424,7 +3423,7 @@ export function registerIpcHandlers(
 			);
 
 			if (videoFiles.length === 0) {
-				return { success: false, message: mainT("common", "recordingErrors.noRecordedVideo") };
+				return { success: false, message: "No recorded video found" };
 			}
 
 			const latestVideo = videoFiles.sort().reverse()[0];
@@ -3433,7 +3432,7 @@ export function registerIpcHandlers(
 			return { success: true, path: videoPath };
 		} catch (error) {
 			console.error("Failed to get video path:", error);
-			return { success: false, message: mainT("common", "recordingErrors.videoPathFailed"), error: String(error) };
+			return { success: false, message: "Failed to get video path", error: String(error) };
 		}
 	});
 

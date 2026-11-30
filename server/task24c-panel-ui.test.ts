@@ -1,4 +1,3 @@
-import {menuDomGlobals,openModuleMenu,menuAgent,openAgentGroup} from './agent-menu-test-fixture.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';import os from 'node:os';import path from 'node:path';
@@ -11,7 +10,7 @@ test('修复二：真实选择器与空闲顶栏同步，运行中显示实际�
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'task24c-panel-'));fs.symlinkSync(path.join(root,'node_modules'),path.join(dir,'node_modules'),'dir');
  const dom=new JSDOM('<div id="root"></div>',{url:'http://localhost',pretendToBeVisual:true});Object.defineProperty(dom.window.navigator,'platform',{value:'MacIntel'});
  const saved=new Map<string,PropertyDescriptor|undefined>(),oldFetch=globalThis.fetch;
- for(const[key,value]of Object.entries({...menuDomGlobals(dom),window:dom.window,document:dom.window.document,navigator:dom.window.navigator,Event:dom.window.Event,CustomEvent:dom.window.CustomEvent,IS_REACT_ACT_ENVIRONMENT:true})){
+ for(const[key,value]of Object.entries({window:dom.window,document:dom.window.document,navigator:dom.window.navigator,Event:dom.window.Event,CustomEvent:dom.window.CustomEvent,IS_REACT_ACT_ENVIRONMENT:true})){
   saved.set(key,Object.getOwnPropertyDescriptor(globalThis,key));Object.defineProperty(globalThis,key,{value,configurable:true,writable:true});
  }
  const views=(['codex','kimi','minimax'] as ConnectionId[]).map(id=>({...defaultConnection(id),...connectionDefinition(id),enabled:true,connected:true,cliInstalled:true,state:'connected',cliAuthState:'connected',models:[]}));
@@ -27,9 +26,7 @@ test('修复二：真实选择器与空闲顶栏同步，运行中显示实际�
   const status=()=>document.querySelector('.ge-ahead .st')!.textContent;
   await h.act(async()=>render());assert.equal(name(),'Codex');assert.equal(status(),'没做完');
   await h.act(async()=>document.querySelector<HTMLButtonElement>('.ge-model-pick')!.click());
-  await h.act(async()=>openModuleMenu());
-  await h.act(async()=>openAgentGroup('kimi'));
-  await h.act(async()=>menuAgent('kimi')!.click());
+  await h.act(async()=>[...document.querySelectorAll<HTMLButtonElement>('.ge-model-opt')].find(el=>el.querySelector('b')?.textContent==='Kimi')!.click());
   assert.equal(name(),'Kimi');assert.equal(status(),'上一轮（Codex）没做完');assert.match(document.querySelector('.ge-model-pick')!.textContent!,/Kimi/);
   assert.equal(document.querySelector('.ge-ahead .st')!.getAttribute('data-tone'),'failed');
   project={...project,run:{...project.run,state:'running'}};await h.act(async()=>render());assert.equal(name(),'Codex');assert.match(status()!,/正在做片/);

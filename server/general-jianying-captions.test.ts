@@ -83,9 +83,7 @@ test('Swiss and ink actual presets keep their distinct alignment, family and ita
   assert.deepEqual(swiss.layout, { anchorX: 1, anchorY: 0, x: 1844.4, y: 75.60000000000001, maxWidth: 1152, bar: false, paddingX: 0, paddingY: 0 });
   const inkResult = await convert(film('宣纸旁白'), 'ink-wash'), ink = inkResult.subtitles[0].generalStyle;
   assertFamily(ink, 'Cormorant Garamond', inkResult.warnings);
-  // Windows 有随包字体登记表，宋体会换成登记过的衬线字体，不再报告缺失（11-29）
-  if(process.platform==='win32')assert.ok(ink.fallbackFamily,'Windows maps the system fallback to a registered font');
-  else if(ink.fallbackFamily!=='Songti SC')assert.ok(inkResult.warnings.some(line=>line.includes('Songti SC')),'an unavailable system fallback must be reported');
+  if(ink.fallbackFamily!=='Songti SC')assert.ok(inkResult.warnings.some(line=>line.includes('Songti SC')),'an unavailable system fallback must be reported');
   assert.equal(ink.italic, true); assert.equal(ink.color, '#373A36'); assert.equal(ink.backgroundColor, 'transparent');
 });
 

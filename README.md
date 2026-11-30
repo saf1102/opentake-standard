@@ -35,12 +35,6 @@ npx --yes playwright-core@1.63.0 install chromium
 
 已经在用源码版的 Mac 用户不需要重装，软件内的更新照旧。**1.0.0 用户请对智能体说：按 AGENTS.md 更新到最新版。** 1.0.0 没有更新提醒；从 1.0.1 开始每天检查。
 
-## 1.1.4 更新
-
-1.1.4 正在准备中。设置和一键部署改进了智能体查找、DeepSeek 账号与密钥的选择，以及 WorkBuddy 安装独立 CodeBuddy 命令行后的登录引导。两平台加入可使用自有模型密钥的内置智能体，并共用升 Pro 的申请、审核和分平台下载入口。真实账号、原生窗口、更新与安装尚待 Mac 和 Windows 复核。详见 [1.1.4 候选说明](RELEASE-NOTES-1.1.4.md)。
-
-Mac 一键更新时会显示下载、校验和安装进度。收起进度窗后可以继续剪辑，保存工作后再重启。升级时显示的界面取决于旧版自带的更新器。
-
 ## 1.1.3 更新
 
 OpenTake 1.1.3
@@ -267,7 +261,7 @@ node desktop/sign-local-app.cjs "$PWD/release/mac-arm64/OpenTake Standard.app"
 
 ## Windows 1.1.0 分支
 
-本分支合入官方 1.1.0 的智能体选择与失败切换、素材圆盘、0.1×–100× 变速、预览倍速和缩放、通用时间线编辑、独立音效与波形、剪映原生字幕。Windows 使用 Ctrl 点击素材、Alt 拖动动效卡边缘。Windows 的统一接入页面、PowerShell 登录与换账号、程序和目录选择器已接入；API 密钥以当前 Windows 用户的 DPAPI 加密保存，不写明文设置。真实 API 连通仍需用户自行输入密钥后检验。Claude Code 默认关闭，1.1.4 起也支持在 Windows 上出片。开启订阅账号前会提示风险。
+本分支合入官方 1.1.0 的智能体选择与失败切换、素材圆盘、0.1×–100× 变速、预览倍速和缩放、通用时间线编辑、独立音效与波形、剪映原生字幕。Windows 使用 Ctrl 点击素材、Alt 拖动动效卡边缘。Windows 的统一接入页面、PowerShell 登录与换账号、程序和目录选择器已接入；API 密钥以当前 Windows 用户的 DPAPI 加密保存，不写明文设置。真实 API 连通仍需用户自行输入密钥后检验。Claude Code 默认关闭，其 Windows 出片沙盒尚未适配，不列为可出片接入。
 
 安装器包含离线 Electron、OpenScreen、WGC 采集组件、LGPL FFmpeg/ffprobe、Python 科学计算库、匹配 Chromium 和 Codex CLI。运行时从安装目录发现，不修改系统 PATH。录屏控制栏、鼠标时钟修复、生成页面异常预检及有界修复、导出取消等待进程结束、安装阶段与进度显示继续保留。录屏 MP4 导出仍使用 OpenScreen 原生运行库。
 

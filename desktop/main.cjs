@@ -1,10 +1,3 @@
-const progressArg = process.argv.find(arg => arg.startsWith('--opentake-update-progress='));
-if (progressArg) {
- require('./update-progress-window.cjs').run(progressArg.slice('--opentake-update-progress='.length));
-} else {
- startStandardApp();
-}
-function startStandardApp() {
 const {installFileDialogBridge}=require('./file-dialogs.cjs');
 const {app, BrowserWindow, Menu, dialog, desktopCapturer, ipcMain, session, shell, screen, systemPreferences} = require('electron');
 const {spawn} = require('node:child_process');
@@ -64,7 +57,7 @@ async function start() {
  if(process.platform==='win32')buildTarget();
  const profile = app.getPath('userData');
  fs.mkdirSync(profile,{recursive:true});
- const env = distributionEnvironment({...process.env,OPENTAKE_HOST_VERSION:app.getVersion(),ELECTRON_RUN_AS_NODE:'1',
+ const env = distributionEnvironment({...process.env,ELECTRON_RUN_AS_NODE:'1',
   OPENTAKE_STANDARD_USER_DATA:profile,
   LINKREADER_SYSTEM_SETTINGS_FILE:process.env.LINKREADER_SYSTEM_SETTINGS_FILE || path.join(profile,'system-settings.json'),
   LINKREADER_AGENT_SETTINGS_FILE:process.env.LINKREADER_AGENT_SETTINGS_FILE || path.join(profile,'agent-settings.json')},
@@ -72,7 +65,7 @@ async function start() {
  let previous;try{previous=JSON.parse(fs.readFileSync(path.join(profile,'startup.json'),'utf8'))}catch{}
  child = spawn(process.execPath,[path.join(__dirname,'service.mjs'),app.isPackaged?'production':'development',String(rememberedPort(previous))],{cwd:root,env,detached:true,stdio:['ignore','inherit','inherit','ipc']});
  if(process.platform==='win32')installCaptureSourceBridge(child,async()=>captureSources(await desktopCapturer.getSources(SOURCE_OPTIONS),screen.getAllDisplays().map(display=>String(display.id))));
- installFileDialogBridge(child,dialog,()=>win);
+ if(process.platform==='win32')installFileDialogBridge(child,dialog,()=>win);
  recordServiceEvent(profile,'desktop-service-start');
  try{origin = await waitForService(child,{onPhase:stage=>recordServiceEvent(profile,'startup-phase',{stage})});}
  catch(error){recordServiceEvent(profile,'startup-failed',{error});throw error;}
@@ -81,7 +74,6 @@ async function start() {
  if(process.platform==='win32')win.on('page-title-updated',event=>event.preventDefault());
  if(process.platform==='darwin')app.dock.setIcon(path.join(assets,'opentake-icon-512.png'));
  permissions();
- require('./pro-download.cjs').installProDownload({ipcMain,trusted,getOrigin:()=>origin,shell});
  require('./client-update.cjs').installUpdateIPC({app,ipcMain,trusted,root,getOrigin:()=>origin});
  if(process.platform==='win32'){
   recordingControls=createRecordingControls({electron:require('electron'),root,parent:win,
@@ -115,5 +107,4 @@ else {
  app.on('before-quit',event=>{if(recordingControls?.busy){event.preventDefault();quitAfterRecording=true;recordingControls.stop();return}closing=true;stopService()});
  app.on('will-quit',()=>recordingControls?.dispose());
  process.on('SIGTERM',()=>app.quit());process.on('SIGINT',()=>app.quit());
-}
 }

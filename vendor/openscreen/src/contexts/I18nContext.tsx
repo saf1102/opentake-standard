@@ -75,26 +75,18 @@ function getSupportedSystemLocale(): Locale | null {
 	return null;
 }
 
-function getInitialLocale(defaultLocale: Locale): Locale {
+function getInitialLocale(): Locale {
 	try {
 		const stored = localStorage.getItem(LOCALE_STORAGE_KEY);
 		if (stored && isSupportedLocale(stored)) return stored;
 	} catch {
 		// localStorage may be unavailable
 	}
-	return defaultLocale;
+	return DEFAULT_LOCALE;
 }
 
-export function I18nProvider({
-	children,
-	defaultLocale = DEFAULT_LOCALE,
-	suggestSystemLocale = true,
-}: {
-	children: ReactNode;
-	defaultLocale?: Locale;
-	suggestSystemLocale?: boolean;
-}) {
-	const [locale, setLocaleState] = useState<Locale>(() => getInitialLocale(defaultLocale));
+export function I18nProvider({ children }: { children: ReactNode }) {
+	const [locale, setLocaleState] = useState<Locale>(getInitialLocale);
 	const [systemLocaleSuggestion, setSystemLocaleSuggestion] = useState<Locale | null>(null);
 	const hasRunSystemLocaleCheckRef = useRef(false);
 
@@ -123,7 +115,7 @@ export function I18nProvider({
 	}, [locale]);
 
 	useEffect(() => {
-		if (!suggestSystemLocale || hasRunSystemLocaleCheckRef.current) return;
+		if (hasRunSystemLocaleCheckRef.current) return;
 		hasRunSystemLocaleCheckRef.current = true;
 
 		let hasStoredLocale = false;
@@ -145,7 +137,7 @@ export function I18nProvider({
 		}
 
 		setSystemLocaleSuggestion(detectedSystemLocale);
-	}, [markPromptAsHandled, suggestSystemLocale]);
+	}, [markPromptAsHandled]);
 
 	const acceptSystemLocaleSuggestion = useCallback(() => {
 		if (!systemLocaleSuggestion) return;

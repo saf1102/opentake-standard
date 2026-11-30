@@ -1,6 +1,3 @@
-import {createRequire as createFontRequire} from 'node:module';
-const fontRequire=createFontRequire(import.meta.url);
-const fontAssets=fontRequire('../../../../shared/fonts/assets.cjs');
 // Where the film kit finds its tools. OpenTake sets the CW_* variables for every run; the fallbacks keep the kit
 // usable from a terminal on the development machine. Nothing here downloads anything.
 import fs from 'node:fs';
@@ -31,7 +28,7 @@ export const WORK = path.resolve(process.env.CW_WORK || process.cwd());
 export const MEDIA = process.env.CW_MEDIA ? path.resolve(process.env.CW_MEDIA) : path.join(path.dirname(WORK), 'media');
 /** The icon library OpenTake ships (public/semantic-icons: simple-icons brand logos, lucide symbols), the same one the 口播 cards use. */
 export const iconsDir = () => [process.env.CW_ICONS_DIR, path.join(KIT, '..', '..', '..', 'public', 'semantic-icons'), path.join(KIT, '..', '..', '..', 'dist', 'semantic-icons')].find(dir => dir && fs.existsSync(dir));
-export const fontDirs = () => process.platform==='win32'?[fontAssets.root()]:[path.join(KIT, 'fonts'), ...(process.env.CW_FONT_DIRS || '').split(path.delimiter)].filter(dir => dir && fs.existsSync(dir));
+export const fontDirs = () => [path.join(KIT, 'fonts'), ...(process.env.CW_FONT_DIRS || '').split(path.delimiter)].filter(dir => dir && fs.existsSync(dir));
 
 /** Offline browser libraries a page may import from /_kit/<name>/… (no CDN at render time). */
 export const LIBRARIES = {

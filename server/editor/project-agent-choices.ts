@@ -1,4 +1,3 @@
-import {restoreStoredAgent} from '../../shared/agent-connections.ts';
 import fs from 'node:fs';
 import path from 'node:path';
 import type {IncomingMessage,ServerResponse} from 'node:http';
@@ -28,7 +27,7 @@ export function readProjectAgentDocument(dir:string):Document{
  if(!value||typeof value!=='object'||Array.isArray(value))throw Error('工程智能体设置格式不正确');
  const raw=value as Record<string,unknown>;if(raw.version!==1||!Number.isSafeInteger(raw.revision)||(raw.revision as number)<0)throw Error('工程智能体设置版本无效');
  const result:Document={version:1,revision:raw.revision as number,spoken:{},screen:{}};
- for(const workspace of ['spoken','screen'] as const){const entries=raw[workspace];if(!entries||typeof entries!=='object'||Array.isArray(entries))throw Error('工程智能体设置格式不正确');for(const [module,choice]of Object.entries(entries)){if(!STORED_MODULES[workspace].includes(module))throw Error('工程智能体设置包含未知工作项');restoreStoredAgent(choice);result[workspace][module]=parseAgentChoice(choice)}}
+ for(const workspace of ['spoken','screen'] as const){const entries=raw[workspace];if(!entries||typeof entries!=='object'||Array.isArray(entries))throw Error('工程智能体设置格式不正确');for(const [module,choice]of Object.entries(entries)){if(!STORED_MODULES[workspace].includes(module))throw Error('工程智能体设置包含未知工作项');result[workspace][module]=parseAgentChoice(choice)}}
  return result;
 }
 /** The choice is captured before dispatch; background promises/timers inherit this immutable request scope. */

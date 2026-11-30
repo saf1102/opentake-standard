@@ -78,6 +78,3 @@ html[data-ui-theme] .ot-deploy-item[data-s=warn] .ot-deploy-st{background:#9869d
 
 /* 任务24：未安装的智能体保持可发现，默认收起。 */
 .ot-deploy-agent-more{grid-column:2/4;min-width:0;margin-top:8px}.ot-deploy-agent-more>summary{cursor:pointer;color:var(--deploy-muted);font-size:12px;padding:6px 0}.ot-deploy-agent-more>summary:focus-visible{outline:2px solid #9869dc;outline-offset:3px}
-/* 11-28：口播识别模型（Windows）的下载说明占右边整列，不挤进左边 40px 的状态列。 */
-.ot-deploy-speech{grid-column:2/4;min-width:0;margin-top:4px}
-.ot-deploy-region{grid-column:2/4;margin-top:6px}.ot-deploy-region h6{margin:8px 0 6px;font-size:12px;font-weight:600;color:inherit}.ot-deploy-region h6 span{margin-left:6px;font-weight:400;color:var(--deploy-muted)}.ot-deploy-region .ot-deploy-agents{grid-column:auto;margin-top:0}

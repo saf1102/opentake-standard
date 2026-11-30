@@ -65,48 +65,7 @@ function savedVersionArchive(work: string, rel: string) {
   return result.status === 0;
 }
 
-/** The film's pages: index.html (and any other page at the top) and every page under compositions/. */
-function pages(work: string) {
-  const found: string[] = [];
-  const walk = (dir: string) => {
-    for (const entry of fs.readdirSync(path.join(work, dir), { withFileTypes: true })) {
-      const rel = dir ? `${dir}/${entry.name}` : entry.name;
-      if (entry.isDirectory()) { if (dir === 'compositions' || rel.startsWith('compositions/') || (!dir && entry.name === 'compositions')) walk(rel); }
-      else if (/\.html?$/i.test(entry.name) && (!dir || rel.startsWith('compositions/'))) found.push(rel);
-    }
-  };
-  if (fs.existsSync(work)) walk('');
-  return found;
-}
-/** How `page` would write the path to `rel`: relative to the page's own folder. */
-const linkFrom = (page: string, rel: string) => path.posix.relative(path.posix.dirname(page), rel) || rel;
-const quoted = (text: string, link: string) =>
-  new RegExp(`(["'\`(])(\\./)?${link.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(["'\`)?#])`).test(text);
-
-/**
- * 11-29: an agent sometimes writes its own drawing script into assets/; moving it aside broke the render
- * (「画面资源加载失败 … assets/chalk.js」). With the network off the agent cannot have downloaded it, so a script in
- * assets/ that a page loads is the agent's own: it moves to compositions/ and the pages are pointed at it there.
- * With the network on it still goes aside, as before.
- */
-function relocateOwnScript(work: string, rel: string) {
-  const users = pages(work).filter((page) => quoted(fs.readFileSync(path.join(work, page), 'utf8'), linkFrom(page, rel)));
-  if (!users.length) return undefined;
-  const base = path.posix.basename(rel), ext = path.posix.extname(base);
-  let target = `compositions/${base}`;
-  for (let n = 2; fs.existsSync(path.join(work, target)); n++) target = `compositions/${base.slice(0, base.length - ext.length)}-${n}${ext}`;
-  fs.mkdirSync(path.join(work, 'compositions'), { recursive: true });
-  renameWithRetrySync(path.join(work, rel), path.join(work, target));
-  for (const page of users) {
-    const file = path.join(work, page), from = linkFrom(page, rel), to = linkFrom(page, target);
-    const text = fs.readFileSync(file, 'utf8');
-    const next = text.split(from).join(to);
-    if (next !== text) fs.writeFileSync(file, next);
-  }
-  return target;
-}
-
-export function quarantineSoftware(work: string, dest: string, allowed: string[] = KEPT_LIBRARIES, options: { relocateOwnScripts?: boolean; relocated?: string[] } = {}) {
+export function quarantineSoftware(work: string, dest: string, allowed: string[] = KEPT_LIBRARIES) {
   const ok = new Set(allowed);
   const moved: string[] = [];
   const move = (rel: string) => {
@@ -126,11 +85,7 @@ export function quarantineSoftware(work: string, dest: string, allowed: string[]
       }
       const top = rel.split('/')[0];
       if (PACKAGE_FILES.test(entry.name) || binary(path.join(work, rel))) { if (!savedVersionArchive(work, rel)) move(rel); continue; }
-      if (CODE.test(entry.name) && (top === 'assets' || top === 'vendor') && !ok.has(hash(path.join(work, rel)))) {
-        const target = top === 'assets' && /\.(m?js|cjs)$/i.test(entry.name) && options.relocateOwnScripts ? relocateOwnScript(work, rel) : undefined;
-        if (target) options.relocated?.push(`${rel} → ${target}`);
-        else move(rel);
-      }
+      if (CODE.test(entry.name) && (top === 'assets' || top === 'vendor') && !ok.has(hash(path.join(work, rel)))) move(rel);
     }
   };
   if (fs.existsSync(work)) walk('');

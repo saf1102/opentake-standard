@@ -84,27 +84,3 @@ test('P02：只识别明确的恢复会话缺失，不将普通失败重试',()=
  assert.equal(missingCodexRollout('thread/resume: no rollout found for thread id old'),true);
  for(const s of ['no rollout found for thread id old','authentication failed','rate limit'])assert.equal(missingCodexRollout(s),false);
 });
-
-test('net guard (11-29): with the network off, the agent\'s own script in assets/ that a page loads moves to compositions/ and the pages follow', () => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'net-guard-own-'));
-  try {
-    const work = path.join(root, 'work');
-    const put = (rel: string, body = 'x') => { fs.mkdirSync(path.dirname(path.join(work, rel)), { recursive: true }); fs.writeFileSync(path.join(work, rel), body); };
-    put('index.html', '<script src="assets/chalk.js"></script><img src="assets/board.png">');
-    put('compositions/light.html', '<script src="../assets/chalk.js"></script>');
-    put('compositions/chalk.js', 'already here');
-    put('assets/chalk.js', 'draw chalk'); put('assets/unused.js', 'nobody loads me'); put('assets/board.png');
-    put('assets/fetch.py', 'print(1)');
-    const relocated: string[] = [];
-    const moved = quarantineSoftware(work, path.join(root, 'blocked'), [], { relocateOwnScripts: true, relocated }).sort();
-    assert.deepEqual(moved, ['assets/fetch.py', 'assets/unused.js']);
-    assert.deepEqual(relocated, ['assets/chalk.js → compositions/chalk-2.js']);
-    assert.equal(fs.readFileSync(path.join(work, 'compositions/chalk-2.js'), 'utf8'), 'draw chalk');
-    assert.equal(fs.readFileSync(path.join(work, 'compositions/chalk.js'), 'utf8'), 'already here');
-    assert.equal(fs.readFileSync(path.join(work, 'index.html'), 'utf8'), '<script src="compositions/chalk-2.js"></script><img src="assets/board.png">');
-    assert.equal(fs.readFileSync(path.join(work, 'compositions/light.html'), 'utf8'), '<script src="chalk-2.js"></script>');
-    // With the network on, the same script still goes aside.
-    put('assets/lib.js', 'maybe downloaded'); put('index.html', '<script src="./assets/lib.js"></script>');
-    assert.deepEqual(quarantineSoftware(work, path.join(root, 'blocked2'), [], { relocateOwnScripts: false }), ['assets/lib.js']);
-  } finally { fs.rmSync(root, { recursive: true, force: true }); }
-});

@@ -184,32 +184,3 @@ html[data-ui-theme=frost] .styles-page { --styles-page-bg:radial-gradient(ellips
 .styles-page__title h1 { margin:0;font-size:32px;line-height:1.2;font-weight:650;letter-spacing:-.01em;color:var(--sl-ink); }
 .styles-page__only { display:inline-flex;align-items:center;gap:6px;font-size:12px;line-height:1.5;white-space:nowrap;color:var(--sl-faint); }
 @media (max-width:640px) { .styles-page { padding:24px 16px 32px; } }
-
-/* 三种「你手上有什么」：放大成三张卡，和下面的九类用途分开（S先生 2026-11-29） */
-.sl-types { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0 10px;animation:sl-from-left .6s .05s var(--sl-ease) both; }
-.sl-type { position:relative;display:flex;gap:16px;align-items:flex-start;padding:20px 76px 20px 22px;border-radius:16px;border:1.5px solid var(--sl-line,#ffffff1f);background:var(--sl-chip-hover);color:var(--sl-ink);font:inherit;text-align:left;cursor:pointer;transition:border-color .2s,background .2s,box-shadow .2s; }
-.sl-type:hover { border-color:color-mix(in srgb,#f5b316 45%,transparent); }
-.sl-type__icon { flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--sl-ink) 7%,transparent);color:var(--sl-ink-2); }
-.sl-type__text { min-width:0; }
-.sl-type__text b { display:block;font-size:20px;line-height:1.3;font-weight:700;letter-spacing:-.01em; }
-.sl-type__text span { display:block;margin-top:6px;font-size:13px;line-height:1.5;color:var(--sl-muted); }
-.sl-type__count { position:absolute;right:20px;top:18px;font-style:normal;font-size:26px;line-height:1.2;font-weight:700;font-variant-numeric:tabular-nums;color:var(--sl-ink); }
-.sl-type__count small { margin-left:3px;font-size:13px;font-weight:500;color:var(--sl-muted); }
-.sl-type[aria-pressed=true] { border-color:#f5b316;background:linear-gradient(180deg,color-mix(in srgb,#f5b316 9%,transparent),color-mix(in srgb,#f5b316 3%,transparent));box-shadow:0 0 0 4px color-mix(in srgb,#f5b316 9%,transparent); }
-.sl-type[aria-pressed=true] .sl-type__icon { background:#f5b316;color:#251800; }
-.sl-type:focus-visible,.sl-all:focus-visible { outline:2px solid #9869dc;outline-offset:2px; }
-.sl-all { display:inline-block;margin:6px 0 0;padding:0;border:0;background:none;font:inherit;font-size:13px;color:var(--sl-ink-2);text-decoration:underline;text-underline-offset:3px;cursor:pointer; }
-.sl-all[aria-pressed=true] { color:var(--sl-muted);text-decoration:none;cursor:default; }
-/* 九类用途：也要一眼看清——有边框的按钮、亮字，选中的琥珀实底（S先生 2026-11-29：原先白字不醒目、分不清） */
-.sl-filters.sl-uses { align-items:center;gap:8px;margin:18px 0 40px;padding-top:18px;border-top:1px solid var(--sl-line,#ffffff14); }
-.sl-uses__label { margin-right:6px;font-style:normal;font-size:14px;font-weight:650;color:var(--sl-ink); }
-.sl-filters.sl-uses button { height:38px;padding:0 16px;border:1px solid var(--sl-line,#ffffff24);border-radius:999px;color:var(--sl-ink);font-size:14px;font-weight:550;background:var(--sl-chip-hover); }
-.sl-filters.sl-uses button:hover { border-color:color-mix(in srgb,#f5b316 55%,transparent);color:var(--sl-ink); }
-.sl-filters.sl-uses button[aria-pressed=true] { background:#f5b316;border-color:#f5b316;color:#251800;font-weight:700; }
-.sl-filters.sl-uses > span { margin-left:auto;font-size:13px;color:var(--sl-muted); }
-.sl-section__head { align-items:center;padding:14px 18px;border-radius:14px;background:var(--sl-chip-hover);border-left:4px solid #f5b316; }
-.sl-section__head h2 { display:flex;align-items:center;gap:10px;font-size:22px; }
-.sl-section__icon { flex:none;color:#f5b316; }
-.sl-section__count { font-size:14px; }
-@media (max-width:900px) { .sl-types { grid-template-columns:1fr; } }
-@media (prefers-reduced-motion:reduce) { .sl-types { animation:none; } }

@@ -8,7 +8,6 @@ Var otItem
 Var otResult
 Var otCheckOutput
 Var otRenameAttempt
-Var otUpdateBanner
 !endif
 
 ; The upstream installer resolves helper includes from its current compile directory.
@@ -19,22 +18,8 @@ Var otUpdateBanner
   SetFont "Microsoft YaHei UI" 9
   ShowInstDetails show
   !ifndef BUILD_UNINSTALLER
-    !include "install-lock.nsh"
     !insertmacro OpenTakeInstallerFunctions
   !endif
-!macroend
-
-; Keep the automatic installer unattended. The progress window belongs to
-; NSIS so closing the old app releases its installation directory.
-!macro OpenTakeUpdateStage message
-  ${If} ${Silent}
-  ${AndIf} ${isUpdated}
-    ${If} $otUpdateBanner == "1"
-      Banner::destroy
-    ${EndIf}
-    Banner::show /NOUNLOAD "OpenTake Standard 更新" "${message}"
-    StrCpy $otUpdateBanner "1"
-  ${EndIf}
 !macroend
 
 !macro customWelcomePage
@@ -87,7 +72,6 @@ Function OpenTakePromotePayload
   ; Staging is a unique directory inside INSTDIR: every rename stays on the target volume.
   ; Never fall back to overwriting existing files or copying/deleting an unrelated directory.
   StrCpy $otResult "0"
-  StrCpy $otBackup ""
 otFindNextItem:
   ClearErrors
   FindFirst $otFind $otItem "$otStage\*"
@@ -102,13 +86,9 @@ otSkipDots:
     ClearErrors
     RMDir "$otStage"
     IfErrors otPromoteFailed
-    Call OpenTakeDropBackup
     Return
   ${EndIf}
   FindClose $otFind
-  ; 安装目录里已有同名项目（上次失败留下的）先挪开，重装可以自愈。
-  Call OpenTakeMoveAside
-  StrCmp $otResult "0" 0 otAsideStop
   StrCpy $otRenameAttempt "0"
 otRenameItem:
   ClearErrors
@@ -118,8 +98,6 @@ otRenameItem:
   IntCmp $otRenameAttempt 6 otPromoteFailed
   Sleep 250
   Goto otRenameItem
-otAsideStop:
-  Return
 otPromoteFailed:
   StrCpy $otResult "2"
   StrCpy $otCheckOutput "无法移动安装文件：$otItem。已有文件未覆盖。"
@@ -130,9 +108,6 @@ FunctionEnd
 !macro customInit
   !ifndef BUILD_UNINSTALLER
     StrCpy $otCheckOutput ""
-    ; 升级前确认安装目录没被占用，再让旧版卸载动文件。
-    !insertmacro OpenTakeUpdateStage "正在等待旧版退出，准备安装。"
-    Call OpenTakeWaitUnlocked
   !endif
 !macroend
 

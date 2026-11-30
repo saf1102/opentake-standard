@@ -33,7 +33,7 @@ export const WORKSPACE_MODULES: readonly WorkspaceModule[] = [
   { id: 'screen', path: '/screen-motion', name: '录屏运镜工作台', shortName: '录屏运镜', description: '编辑录屏、安排镜头，制作清晰的操作演示。', brief: '剪录屏，排镜头', group: 'prepare' },
   { id: 'studio', path: '/studio', name: '剪辑台', shortName: '剪辑台', description: '通用剪辑工程都在这里。', brief: '通用剪辑和全部工程', group: 'make' },
   { id: 'motion', pro: true, path: '/pro/motion', name: '动效库', shortName: '动效库', description: '预览、比较和挑选动效卡。', brief: '预览、挑选动效卡', group: 'make', only: 'koubo' },
-  { id: 'styles', path: '/styles', name: '风格库', shortName: '风格库', description: '预览和挑选通用剪辑的视频风格。', brief: '96 种视频风格', group: 'make', only: 'general' },
+  { id: 'styles', path: '/styles', name: '风格库', shortName: '风格库', description: '预览和挑选通用剪辑的视频风格。', brief: '56 种视频风格', group: 'make', only: 'general' },
   { id: 'library', pro: true, path: '/pro/publish', name: '文案发布', shortName: '文案发布', description: '写稿、审核、标题简介和封面，最后一键填进各平台发布页。', brief: '写好稿子，发出去', group: 'review' },
   { id: 'analytics', pro: true, path: '/pro/analytics', name: '自媒体运营分析台', shortName: '运营分析', description: '对照内容数据与历史快照，复盘运营表现。', brief: '对照数据做复盘', group: 'review' },
 ]

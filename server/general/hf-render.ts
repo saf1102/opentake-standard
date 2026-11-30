@@ -22,8 +22,7 @@ import { injectPageScripts } from './kit/hfx-support.mjs';
 import { HF_ENTRY, readHyperframes } from './hf-project.ts';
 import { volumePoints } from './hf-timeline.ts';
 import type { HfPageEdits } from '../../src/general/general-contract.ts';
-import { ffmpegPath, ffprobePath, KIT_DIR, nodeModulesPath, fontDirs, iconsDir } from './kit-env.ts';
-import { pathToFileURL } from 'node:url';
+import { ffmpegPath, ffprobePath } from './kit-env.ts';
 
 const exec = runExportTool;
 const SHIM = fs.readFileSync(new URL('./hf-render-shim.js', import.meta.url), 'utf8');
@@ -34,23 +33,6 @@ const TYPES: Record<string, string> = {
   '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png',
   '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf', '.otf': 'font/otf',
 };
-
-type KitResolve = (pathname: string, roots: { work: string; media: string }) => string | undefined;
-let kitResolve: Promise<KitResolve> | undefined;
-/**
- * The kit's offline libraries (/_kit/: three, d3, three-post…), fonts (/_fonts/) and icons (/_icons/), resolved with
- * the same map the kit and the editor preview (page-host.ts) use. Without it a film that imports
- * /_kit/three/build/three.module.js plays in the editor and then fails to export ("画面资源加载失败").
- */
-export async function kitAssetFile(pathname: string, work: string) {
-  if (!/^\/_(?:kit|fonts|icons)\//.test(pathname)) return undefined;
-  process.env.CW_NODE_MODULES ||= nodeModulesPath();
-  process.env.CW_FONT_DIRS ||= fontDirs().join(path.delimiter);
-  process.env.CW_ICONS_DIR ||= iconsDir() ?? '';
-  kitResolve ??= import(pathToFileURL(path.join(KIT_DIR, 'lib', 'browser.mjs')).href).then(m => m.resolveRequest as KitResolve);
-  const file = (await kitResolve)(pathname, { work, media: path.join(work, '..', 'media') });
-  return file && fs.existsSync(file) && fs.statSync(file).isFile() ? file : undefined;
-}
 
 export type HfRenderOptions = { browserExecutable?: string; fps?: number; concurrency?: number; cancelSignal?: AbortSignal; onProgress?: (progress: number) => void; onActivity?: (detail: string) => void; cacheDir?: string; diagnosticFile?: string; edits?: HfPageEdits };
 
@@ -120,8 +102,6 @@ export async function renderHyperframes(work: string, output: string, options: H
     const assetResolver = async (pathname: string) => {
       if (pathname.startsWith('/__ot_frames/')) return { body: await fs.promises.readFile(path.join(cacheDir, pathname.slice('/__ot_frames/'.length))), contentType: 'image/jpeg' };
       if (MEDIA.test(pathname)) return { body: Buffer.alloc(0), contentType: 'application/octet-stream' };
-      const kitFile = await kitAssetFile(pathname, work);
-      if (kitFile) return { body: await fs.promises.readFile(kitFile), contentType: TYPES[path.extname(kitFile).toLowerCase()] || 'application/octet-stream' };
       const file = path.join(work, decodeURIComponent(pathname));
       if (!/\.html?$/i.test(pathname) && pathname !== '/' && fs.existsSync(file) && fs.statSync(file).isFile()) return { body: await fs.promises.readFile(file), contentType: TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream' };
       // pages come through HyperFrames' file server, which puts its runtime in them

@@ -1,4 +1,3 @@
-import {menuDomGlobals,openModuleMenu,menuAgent,openAgentGroup} from './agent-menu-test-fixture.ts';
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import os from 'node:os';import path from 'node:path';import {fileURLToPath,pathToFileURL} from 'node:url';import {build} from 'esbuild';import {JSDOM} from 'jsdom';
 import {defaultAgentSettings} from '../src/studio/agent-settings.ts';
 import {connectionDefinition,defaultConnection,type ConnectionId,type ConnectionView} from '../shared/agent-connections.ts';
@@ -7,7 +6,7 @@ test('任务24：真实选择器组件列出接通的CLI，断开不换人；未
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'task24-selectors-'));fs.symlinkSync(path.join(root,'node_modules'),path.join(dir,'node_modules'),'dir');
  const dom=new JSDOM('<div id="root"></div>',{url:'http://localhost',pretendToBeVisual:true});Object.defineProperty(dom.window.navigator,'platform',{value:'MacIntel'});
  const saved=new Map<string,PropertyDescriptor|undefined>(),oldFetch=globalThis.fetch;
- for(const[key,value]of Object.entries({...menuDomGlobals(dom),window:dom.window,document:dom.window.document,navigator:dom.window.navigator,Event:dom.window.Event,CustomEvent:dom.window.CustomEvent,requestAnimationFrame:(fn:()=>void)=>{fn();return 1},IS_REACT_ACT_ENVIRONMENT:true})){saved.set(key,Object.getOwnPropertyDescriptor(globalThis,key));Object.defineProperty(globalThis,key,{value,configurable:true,writable:true});}
+ for(const[key,value]of Object.entries({window:dom.window,document:dom.window.document,navigator:dom.window.navigator,Event:dom.window.Event,CustomEvent:dom.window.CustomEvent,requestAnimationFrame:(fn:()=>void)=>{fn();return 1},IS_REACT_ACT_ENVIRONMENT:true})){saved.set(key,Object.getOwnPropertyDescriptor(globalThis,key));Object.defineProperty(globalThis,key,{value,configurable:true,writable:true});}
  const view=(id:ConnectionId,patch:Partial<ConnectionView>={}):ConnectionView=>({...defaultConnection(id),...connectionDefinition(id),cliInstalled:true,connected:true,enabled:true,state:'connected',relay:false,cliAuthState:'connected',...patch});
  let connections=[view('codex'),view('kimi',{acpModelSelection:false}),view('deepseek',{heavySupported:false}),view('claude',{enabled:false,connected:false}),view('copilot',{cliInstalled:false,connected:false}),view('minimax',{mode:'api',cliInstalled:false})];
  const settings=defaultAgentSettings();settings.modules.captionTranslation={agent:'kimi',model:'default',effort:'none'};settings.modules.generalEditing={agent:'kimi',model:'default',effort:'none'};
@@ -23,14 +22,8 @@ test('任务24：真实选择器组件列出接通的CLI，断开不换人；未
   await h.act(async()=>app.render(h.React.createElement(h.ScopedAgentChoice,{work:'captionTranslation',value:{agent:'kimi',model:'default',effort:'none'},onChange:()=>{}})));
   assert.match(document.body.textContent!,/跟随 Kimi 默认/);assert.equal(document.querySelector('input[aria-label="智能体模型"]'),null);
   await h.act(async()=>app.render(h.React.createElement(h.FilmPicker,{value:{agent:'kimi',model:'default',effort:'none'},onChange:(value:unknown)=>changes.push(value)})));
-  await h.act(async()=>openModuleMenu());
-  await h.act(async()=>openAgentGroup('kimi'));
-  assert.ok(menuAgent('kimi'));
-  assert.equal(menuAgent('deepseek')?.getAttribute('aria-disabled'),'true');
-  assert.equal(menuAgent('minimax')?.getAttribute('aria-disabled'),'true');
-  await h.act(async()=>openAgentGroup('codex'));
-  assert.ok(menuAgent('codex'));
-  assert.match(document.body.textContent!,/跟随 Kimi 默认/);
+  await h.act(async()=>document.querySelector<HTMLButtonElement>('.ge-model-pick')!.click());
+  const filmNames=[...document.querySelectorAll('.ge-model-opt b')].map(el=>el.textContent);assert.ok(filmNames.includes('Kimi'));assert.ok(filmNames.includes('Codex'));assert.ok(!filmNames.includes('DeepSeek'));assert.ok(!filmNames.includes('MiniMax Code'));assert.match(document.body.textContent!,/跟随 Kimi 默认/);
   await h.act(async()=>app.render(h.React.createElement(h.ConnectionList)));
   const more=document.querySelector<HTMLDetailsElement>('.connection-more')!;assert.ok(more);assert.equal(more.open,false);assert.ok(more.querySelector('#connection-row-copilot'));assert.equal(document.querySelector('#connection-row-kimi')?.closest('details'),null);
   await h.act(async()=>app.render(h.React.createElement(h.ConnectionList,{initialAgent:'copilot'})));

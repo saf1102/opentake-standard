@@ -218,8 +218,6 @@ export const OpenScreenHostSessionSchema = z.object({
   projectId: z.string(),
   status: z.enum(['launching', 'waiting', 'recording', 'stopping', 'processing', 'selecting', 'completed', 'cancelled', 'failed']),
   mode: z.enum(['native-hud', 'cli']),
-  sourceType: z.enum(['display','window']).optional(),
-  sourceId: z.string().optional(),
   createdAt: z.number(),
   updatedAt: z.number(),
   candidateFiles: z.array(z.string()).default([]),
@@ -239,7 +237,7 @@ export type OpenScreenHostSession = z.infer<typeof OpenScreenHostSessionSchema>
 export const OpenScreenBridgeMessageSchema = z.object({
   version: z.literal(1),
   id: z.string(),
-  type: z.enum(['ready', 'open', 'save-state', 'document-changed', 'recording-state', 'export-state', 'export-dialog', 'task-state', 'agent-choice', 'error']),
+  type: z.enum(['ready', 'open', 'save-state', 'document-changed', 'recording-state', 'export-state', 'export-dialog', 'task-state', 'error']),
   projectId: z.string(),
   documentId: z.string().optional(),
   payload: z.record(z.string(), z.unknown()).default({}),

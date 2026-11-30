@@ -1,4 +1,3 @@
-import {fontAssets} from '../font-runtime.ts';
 import fs from 'node:fs';
 import path from 'node:path';
 import media from '../media-tools.ts';
@@ -18,7 +17,6 @@ export function chromePath(){
 export const pythonPath=resolvePython;
 /** Font folders from the template library on this machine (core/fonts and each style's demo/fonts). */
 export function fontDirs(): string[] {
-  if(process.platform==='win32'){fontAssets.verify();return [fontAssets.root()];}
   const extra = (process.env.LINKREADER_GENERAL_FONT_DIRS || '').split(path.delimiter).filter(Boolean);
   const dirs = extra;
   return dirs.filter(dir => { try { return fs.statSync(dir).isDirectory(); } catch { return false; } });

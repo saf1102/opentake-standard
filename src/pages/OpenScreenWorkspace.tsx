@@ -95,10 +95,6 @@ export default function OpenScreenWorkspace() {
     const onMessage = (event: MessageEvent<OpenScreenBridgeMessage>) => {
       if (event.origin !== window.location.origin || event.data?.projectId !== id) return
       if (event.source !== iframeRef.current?.contentWindow) return
-      if(event.data.type==='agent-choice'){
-        const panel=document.querySelector<HTMLDetailsElement>('.openscreen-hostbar .project-agent-choice');
-        if(panel){panel.open=true;panel.querySelector('select')?.focus()}
-      }
       if (event.data.type === 'export-dialog') { setError(''); setExportRequest(event.data.payload as ScreenExportRequest) }
       if (event.data.type === 'ready') setStatus(writable ? 'OpenScreen 全功能模式' : 'OpenScreen 只读模式')
       if (event.data.type === 'save-state') {

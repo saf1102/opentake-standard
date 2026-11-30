@@ -78,8 +78,7 @@ export function GeneralEntrance({ entry: given, cat: givenCat, focusId, onEntry,
   const cat = data && givenCat !== undefined && data.cats[givenCat] ? givenCat : undefined
   const cats = data?.cats ?? []
   const shown = cat !== undefined ? cats[cat] : undefined
-  // covers follow the catalog order (S先生 2026-11-29 set each purpose's first cover and its two neighbours); ★ only marks
-  const ids = shown ? [...shown.styles, ...shown.star.filter(id => !shown.styles.includes(id))] : []
+  const ids = shown ? [...shown.star, ...shown.styles.filter(id => !shown.star.includes(id))] : []
   const [focus, setFocus] = useState(0)
   const [wide, setWide] = useState(false)
   // a new purpose starts on its first cover, or on the style the person came back from; another entrance unfolds the
@@ -91,18 +90,12 @@ export function GeneralEntrance({ entry: given, cat: givenCat, focusId, onEntry,
     setSeenKey(shownKey); setFocus(Math.max(0, focusId ? ids.indexOf(focusId) : 0))
   }
   const go = (d: number) => { if (ids.length) setFocus(f => (f + d + ids.length) % ids.length) }
-  // ← → turn the covers of this purpose; ↑ ↓ move to the purpose above or below (S先生 2026-11-29)
   useEffect(() => {
-    if (!ids.length && !cats.length) return
+    if (!ids.length) return
     const onKey = (event: KeyboardEvent) => {
-      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
-      if ((event.target as HTMLElement)?.closest?.('textarea,input,select,[contenteditable="true"],[role="dialog"]')) return
-      if ((event.key === 'ArrowRight' || event.key === 'ArrowLeft') && ids.length) { event.preventDefault(); go(event.key === 'ArrowRight' ? 1 : -1); return }
-      if ((event.key === 'ArrowDown' || event.key === 'ArrowUp') && cats.length && !firstAgent.open) {
-        event.preventDefault()
-        const d = event.key === 'ArrowDown' ? 1 : -1
-        onCat(cat === undefined ? (d > 0 ? 0 : cats.length - 1) : (cat + d + cats.length) % cats.length)
-      }
+      if ((event.target as HTMLElement)?.closest?.('textarea,input')) return
+      if (event.key === 'ArrowRight') go(1)
+      if (event.key === 'ArrowLeft') go(-1)
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -154,13 +147,14 @@ export function GeneralEntrance({ entry: given, cat: givenCat, focusId, onEntry,
       })}
       {!firstAgent.open && handoff && !wide && <div className="ge-en-from"><EntranceHandoff handoff={handoff} onDrop={() => onDropHandoff?.()} /></div>}
       {!firstAgent.open && entranceHasFreeStyle && entry === 'free' && <Composer key={handoff ? 'from' : 'blank'} handoff={handoff} />}
-      {!firstAgent.open && data && cats.map((c, j) => <button type="button" key={`${entry}-${c.name}`} className="ge-en-cat" title="↑ ↓ 切换用途" data-pro={!c.styles.some(id => categoryAllowed(j, id)) || undefined} data-on={cat === j || undefined} data-away={(cat !== undefined && cat !== j) || undefined}
+      {!firstAgent.open && data && cats.map((c, j) => <button type="button" key={`${entry}-${c.name}`} className="ge-en-cat" data-pro={!c.styles.some(id => categoryAllowed(j, id)) || undefined} data-on={cat === j || undefined} data-away={(cat !== undefined && cat !== j) || undefined}
         style={{ left: CAT_X, top: catY(j, cats.length), animationDelay: `${j * 45 + 420}ms` }} onClick={() => { onCat(j); if (!c.styles.some(id => categoryAllowed(j, id))) setProStyle(c.styles[0] || null) }} aria-pressed={cat === j}>
         <span className="ge-en-chip"><b>{c.name}</b><i>{c.styles.length}</i>{!c.styles.some(id => categoryAllowed(j, id)) && <span className="standard-pro-badge">Pro</span>}</span>
       </button>)}
       {!firstAgent.open && shown && entry !== 'free' && <section key={shownKey} className="ge-en-flow" onMouseEnter={() => setWide(true)} aria-label={`${shown.name}的风格`}>
         <header>
           <div><b>{shown.name}</b><small>{ids.length} 个风格{shown.star.length ? ' · ★ 最适合你的素材' : ''}</small></div>
+          <div className="nav"><button type="button" aria-label="上一个" onClick={() => go(-1)}><ChevronLeft size={18} aria-hidden /></button><button type="button" aria-label="下一个" onClick={() => go(1)}><ChevronRight size={18} aria-hidden /></button></div>
         </header>
         <div className="ge-en-posters">
           {ids.map((id, i) => {
@@ -188,12 +182,7 @@ export function GeneralEntrance({ entry: given, cat: givenCat, focusId, onEntry,
           })}
         </div>
         <div className="ge-en-reflect" />
-        {/* 翻页放在海报下方正中，和圆点一行；键盘 ← → 也能换 */}
-        <div className="ge-en-pager">
-          <button type="button" aria-label="上一个风格" title="上一个（←）" onClick={() => go(-1)}><ChevronLeft size={22} aria-hidden /></button>
-          <div className="ge-en-dots">{ids.map((id, i) => <i key={id} data-on={i === focus || undefined} />)}</div>
-          <button type="button" aria-label="下一个风格" title="下一个（→）" onClick={() => go(1)}><ChevronRight size={22} aria-hidden /></button>
-        </div>
+        <div className="ge-en-dots">{ids.map((id, i) => <i key={id} data-on={i === focus || undefined} />)}</div>
       </section>}
       {firstAgent.open && <FirstAgentChoice onDone={firstAgent.close}/>}
     </div>

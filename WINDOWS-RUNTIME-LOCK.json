@@ -1,11 +1,5 @@
 {
   "schema": 1,
-  "builtinAgent": {
-    "lock": "desktop/builtin-agent/package-lock.json",
-    "sha256": "e2f47771a76d529d9afb2b9eab5508a449d6cccd48df3c0880203b8e4e548546",
-    "entry": "resources/app/desktop/builtin-runtime/agent.mjs",
-    "licenseFile": "resources/app/desktop/builtin-runtime/THIRD-PARTY-NOTICES.txt"
-  },
   "components": [
     {
       "name": "Python",
@@ -53,7 +47,7 @@
     {
       "name": "FFmpeg / ffprobe",
       "version": "n8.1.3-24-g92611900bb-20261027",
-      "url": "https://github.com/saf1102/opentake-standard/releases/download/runtime-mirror-ffmpeg-n8.1.3-20261027/ffmpeg-n8.1.3-24-g92611900bb-win64-lgpl-shared-8.1.zip",
+      "url": "https://github.com/BtbN/FFmpeg-Builds/releases/download/autobuild-2026-10-27-18-38/ffmpeg-n8.1.3-24-g92611900bb-win64-lgpl-shared-8.1.zip",
       "sha256": "6c6167da57decb941a0466b60d95f7f51e4edd6b2d79c24dc4860c1c15701292",
       "license": "LGPL-3.0-or-later",
       "licenseFile": "ffmpeg/LICENSE.txt",
@@ -148,7 +142,7 @@
     },
     {
       "file": "BtbN-20261027-build-recipes.tar.gz",
-      "url": "https://github.com/saf1102/opentake-standard/releases/download/runtime-mirror-ffmpeg-n8.1.3-20261027/BtbN-20261027-build-recipes.tar.gz",
+      "url": "https://codeload.github.com/BtbN/FFmpeg-Builds/tar.gz/autobuild-2026-10-27-18-38",
       "sha256": "a96ea8d3dc0ff36075273c18b01c1b31774fb6ba4fa12c75e16cdcd137671875",
       "bytes": 116827
     },

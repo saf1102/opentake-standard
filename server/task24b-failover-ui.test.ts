@@ -29,8 +29,8 @@ test('任务24第二部分：失败卡只列可出片的接通家，明确换家
   assert.match(document.body.textContent!,/已完成的计划、代码和画面都保留着/);
   assert.equal(document.querySelectorAll('button.primary').length,1);
   assert.deepEqual(calls,[],'不得自动换家');
-  await h.act(async()=>buttons()[0].click());assert.deepEqual(calls[0],{agent:'kimi',model:'default',effort:'none'});
-  await h.act(async()=>buttons()[1].click());assert.deepEqual(calls[1],{agent:'minimax',model:'default',effort:'none'});
+  await h.act(async()=>buttons()[0].click());assert.deepEqual(calls[0],{agent:'kimi',model:'default',effort:'medium'});
+  await h.act(async()=>buttons()[1].click());assert.deepEqual(calls[1],{agent:'minimax',model:'default',effort:'medium'});
   await h.act(async()=>buttons()[2].click());assert.equal(calls[2],'resume');
   await render('switch-agent-kimi');assert.ok(buttons().every(button=>button.disabled));assert.match(document.body.textContent!,/正在接着做/);
   await render();

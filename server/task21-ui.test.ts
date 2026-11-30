@@ -53,7 +53,7 @@ test('P14：真实入口封面支持 Enter/空格，悬停播放、离开恢复�
   const state = {picks: [] as unknown[][]};
   const h = await mount(`import {GeneralEntrance} from './src/general/GeneralEntrance';export const element=<GeneralEntrance entry="topic" cat={0} onEntry={()=>{}} onCat={()=>{}} onPick={(...args)=>globalThis.__task21.picks.push(args)} onAll={()=>{}}/>;`, {}, state);
   try {
-    const card = document.querySelector<HTMLElement>('.ge-en-pc[tabindex="0"]:not([data-pro])'); assert.ok(card);
+    const card = document.querySelector<HTMLElement>('.ge-en-pc[tabindex="0"]'); assert.ok(card);
     for (const key of ['Enter', ' ']) await h.act(() => card.dispatchEvent(new h.dom.window.KeyboardEvent('keydown', {key, bubbles: true, cancelable: true})));
     assert.equal(state.picks.length, 2); assert.equal(state.picks[0][0], state.picks[1][0]);
     await h.act(() => card.dispatchEvent(new h.dom.window.MouseEvent('mouseover', {bubbles: true})));
@@ -96,7 +96,7 @@ test('S03：离开工程后完成、失败、联网提醒持续工作，短暂�
       state.run = 'running'; await h.act(() => window.dispatchEvent(new h.dom.window.Event('general-runs-changed')));
       state.run = next; await h.act(() => window.dispatchEvent(new h.dom.window.Event('general-runs-changed')));
     }
-    assert.equal(state.notices.length, 3); assert.match(state.notices[0], /做好了/); assert.match(state.notices[1], /没做完/); assert.equal(state.notices[2], '智能体想联网');
+    assert.equal(state.notices.length, 3); assert.match(state.notices[0], /做好了/); assert.match(state.notices[1], /没做完/); assert.equal(state.notices[2], 'Codex 想联网');
   } finally {await h.close();}
 });
 

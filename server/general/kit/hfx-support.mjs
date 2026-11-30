@@ -1,6 +1,3 @@
-import {createRequire as createFontRequire} from 'node:module';
-const fontRequire=createFontRequire(import.meta.url);
-const fontTransport=fontRequire('../../../shared/fonts/transport.cjs');
 import path from 'node:path';
 import {deflateSync} from 'node:zlib';
 
@@ -59,7 +56,7 @@ export function sampleFontWoff(original) {
 }
 
 export function sampleResponse(original, originalHeaders, url, cache = new Map()) {
-  let body = fontTransport.transform(original,originalHeaders['content-type']||'');
+  let body = original;
   const headers = {...originalHeaders};
   // CDP's base64 message cap is 100 MiB. Reserve protocol headroom. Do not send
   // HTTP gzip: route.fulfill gives those bytes directly to the font decoder,
@@ -77,7 +74,6 @@ export function sampleResponse(original, originalHeaders, url, cache = new Map()
 
 /** Runs in the rendering page after every seek, including newly mounted scenes. */
 export async function sampleFontStatus() {
-  await globalThis.__opentakeFontReady;
   await document.fonts.ready;
   const fonts = Array.from(document.fonts, font => ({family: font.family, status: font.status}));
   const failed = fonts.filter(font => font.status === 'error');

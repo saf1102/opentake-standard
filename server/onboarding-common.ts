@@ -6,7 +6,7 @@ import {agentSettingsFile,atomicAgentJson} from './agent-settings.ts';
 import {agentInstallationStatus} from './agent-installations.ts';
 import {defaultProjectRoot,pathStatus} from './system-settings.ts';
 import {openScreenEnvironmentStatus} from './editor/openscreen.ts';
-export type OnboardingCheck='perf'|'parts'|'agent'|'disk'|'speech'|'reader'|'stats'|'seedance'|'voice'|'openscreen';
+export type OnboardingCheck='perf'|'parts'|'agent'|'disk'|'reader'|'stats'|'seedance'|'voice'|'openscreen';
 /** ok：好了；warn：能用但要知道；act：必须补上才能开工；opt：可选，没接入时哪些功能用不了。 */
 export type CheckState='ok'|'warn'|'act'|'opt';
 /** 要动手时去哪里：登录 Codex（在终端里）、读取器浏览器登录、设置的某一栏、某个页面、外部下载页。 */
@@ -35,12 +35,7 @@ export async function openscreen():Promise<CheckResult>{
  return openScreenCheckResult(await openScreenEnvironmentStatus(),process.platform);
 }
 /** Shared by deployment and the recording page. Unknown permission is never reported as denied. */
-export function openScreenCheckResult(environment:{installed:boolean;version?:string;supported?:boolean},platform:NodeJS.Platform):CheckResult{
- if(platform==='win32') {
-  if(!environment.installed)return {id:'openscreen',state:'opt',text:'Windows 录屏运行组件缺失，请修复安装后重新检测。'};
-  if(environment.version!=='2.1.2'||environment.supported===false)return {id:'openscreen',state:'opt',text:'Windows 录屏运行组件版本未通过检查，需要已验证的 OpenScreen 2.1.2。'};
-  return {id:'openscreen',state:'ok',text:'Windows 录屏组件已就绪 · 选择窗口或屏幕后开始录制；使用麦克风时请允许 Windows 麦克风访问。'};
- }
+export function openScreenCheckResult(environment:{installed:boolean;version?:string},platform:NodeJS.Platform):CheckResult{
  const guide=(state:ScreenGuide['state'])=>platform==='darwin'?{screenGuide:{state,version:environment.version,minimum:OPENSCREEN_MIN}}:{};
  const status={state:environment.installed?'found':'missing',version:environment.version};const tool={page:'https://github.com/getopenscreen/openscreen/releases/latest'};
  if(status.state!=='found')return {...guide('missing'),id:'openscreen',state:'opt',text:'没安装 · 录屏运镜的录制和导出都要用它',action:{kind:'link',label:'去下载',target:tool.page}};

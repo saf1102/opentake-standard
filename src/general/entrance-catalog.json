@@ -8,21 +8,19 @@
     {
      "name": "产品发布",
      "styles": [
-      "dark-keynote",
-      "hologram-hud",
       "blueprint",
       "ascii-crt",
+      "dark-keynote",
+      "hologram-hud",
       "brick-toy",
-      "teardown",
-      "glass-product"
+      "glass-product",
+      "teardown"
      ],
      "star": []
     },
     {
      "name": "品牌广告·宣传片",
      "styles": [
-      "neon-sign",
-      "swiss-motion",
       "ink-wash",
       "impasto",
       "one-line",
@@ -32,28 +30,27 @@
       "woodcut",
       "engraving",
       "silkscreen-poster",
+      "swiss-motion",
       "art-deco",
       "ascii-crt",
       "hologram-hud",
       "rubber-hose",
       "scifi-toon",
+      "silent-film",
       "tilt-shift",
       "glass-product",
       "data-physical",
-      "archive-lighttable",
-      "silent-film"
+      "archive-lighttable"
      ],
      "star": []
     },
     {
      "name": "知识讲解·课件",
      "styles": [
-      "assembly-line",
-      "engraving",
-      "circuit-board",
       "crayon-book",
       "watercolor",
       "whiteboard",
+      "engraving",
       "swiss-motion",
       "blueprint",
       "dataviz",
@@ -62,30 +59,28 @@
       "midcentury-toon",
       "microgame",
       "teardown",
-      "microscope",
-      "color-mech"
+      "microscope"
      ],
      "star": []
     },
     {
      "name": "故事·绘本·短剧",
      "styles": [
-      "scifi-toon",
-      "halftone-dossier",
       "newsreel",
       "crayon-book",
       "ink-wash",
       "shadow-puppet",
       "papercut-red",
       "paper-lantern",
+      "halftone-dossier",
       "woodcut",
       "stained-glass",
+      "scifi-toon",
       "hd-2d",
       "silent-film",
       "backrooms",
       "paper-popup",
-      "lowpoly-island",
-      "gilded-manuscript"
+      "lowpoly-island"
      ],
      "star": [
       "newsreel"
@@ -94,12 +89,10 @@
     {
      "name": "音乐 MV·混剪",
      "styles": [
-      "silhouette-beat",
-      "film-scratch",
       "city-symphony",
       "impasto",
-      "pixel-rpg",
-      "cel-anime-80s"
+      "cel-anime-80s",
+      "pixel-rpg"
      ],
      "star": [
       "city-symphony"
@@ -108,8 +101,6 @@
     {
      "name": "新闻·数据·报告",
      "styles": [
-      "tactics-board",
-      "thermal-cam",
       "caption-news",
       "visual-investigation",
       "dataviz",
@@ -118,8 +109,7 @@
       "briefing-board",
       "white-model",
       "data-physical",
-      "news-package",
-      "agent-sim"
+      "news-package"
      ],
      "star": [
       "caption-news",
@@ -129,8 +119,6 @@
     {
      "name": "节日·活动·开场",
      "styles": [
-      "pop-art",
-      "word-flash",
       "newsreel",
       "countdown",
       "city-symphony",
@@ -140,8 +128,8 @@
       "paper-lantern",
       "spy-titles",
       "art-deco",
-      "game-show",
-      "stained-glass"
+      "stained-glass",
+      "game-show"
      ],
      "star": [
       "newsreel",
@@ -153,8 +141,6 @@
     {
      "name": "旅行·城市·纪录",
      "styles": [
-      "tilt-shift",
-      "isometric-people",
       "city-symphony",
       "watercolor",
       "urban-sketch",
@@ -162,10 +148,10 @@
       "ukiyoe",
       "silkscreen-poster",
       "stained-glass",
+      "tilt-shift",
       "lidar-survey",
       "white-model",
-      "archive-lighttable",
-      "vintage-collage"
+      "archive-lighttable"
      ],
      "star": [
       "city-symphony"
@@ -174,19 +160,19 @@
     {
      "name": "游戏·动漫",
      "styles": [
-      "game-show",
-      "scifi-toon",
       "ascii-crt",
       "rubber-hose",
       "cel-anime-80s",
+      "scifi-toon",
       "midcentury-toon",
       "pixel-rpg",
       "hd-2d",
+      "microgame",
+      "game-show",
       "backrooms",
       "brick-toy",
       "paper-popup",
-      "lowpoly-island",
-      "microgame"
+      "lowpoly-island"
      ],
      "star": []
     }
@@ -200,17 +186,11 @@
     {
      "name": "产品发布",
      "styles": [
-      "dark-keynote",
-      "hologram-hud",
       "blueprint",
       "ascii-crt",
+      "dark-keynote",
+      "hologram-hud",
       "brick-toy",
-      "cutaway-line",
-      "manual-illustration",
-      "assembly-line",
-      "pixel-guide",
-      "desktop-cards",
-      "circuit-board",
       "glass-product"
      ],
      "star": []
@@ -218,8 +198,6 @@
     {
      "name": "品牌广告·宣传片",
      "styles": [
-      "neon-sign",
-      "swiss-motion",
       "ink-wash",
       "impasto",
       "one-line",
@@ -229,168 +207,112 @@
       "woodcut",
       "engraving",
       "silkscreen-poster",
+      "swiss-motion",
       "art-deco",
       "ascii-crt",
       "hologram-hud",
       "rubber-hose",
       "scifi-toon",
+      "silent-film",
       "tilt-shift",
-      "glass-product",
-      "bauhaus-geo",
-      "word-flash",
-      "pen-plotter",
-      "double-exposure",
-      "firefly-dots",
-      "gilded-manuscript",
-      "pop-art",
-      "vintage-collage",
-      "silent-film"
+      "glass-product"
      ],
      "star": []
     },
     {
      "name": "知识讲解·课件",
      "styles": [
-      "assembly-line",
-      "engraving",
-      "circuit-board",
       "crayon-book",
       "watercolor",
       "whiteboard",
+      "engraving",
       "swiss-motion",
       "blueprint",
       "iso-infographic",
       "hologram-hud",
       "midcentury-toon",
-      "microgame",
-      "chalk-lesson",
-      "sketch-notes",
-      "stick-figure",
-      "tablet-sketch",
-      "marker-paper",
-      "scale-journey",
-      "cutaway-line",
-      "manual-illustration",
-      "history-cartoon",
-      "flow-field",
-      "oscilloscope",
-      "xray-scan",
-      "thermal-cam",
-      "terrain-map",
-      "agent-sim",
-      "colored-pencil",
-      "color-mech"
+      "microgame"
      ],
      "star": []
     },
     {
      "name": "故事·绘本·短剧",
      "styles": [
-      "scifi-toon",
-      "halftone-dossier",
       "crayon-book",
       "ink-wash",
       "shadow-puppet",
       "papercut-red",
       "paper-lantern",
+      "halftone-dossier",
       "woodcut",
       "stained-glass",
+      "scifi-toon",
       "hd-2d",
       "silent-film",
       "backrooms",
       "paper-popup",
-      "lowpoly-island",
-      "stick-figure",
-      "history-cartoon",
-      "manga-panels",
-      "double-exposure",
-      "colored-pencil",
-      "scratchboard",
-      "gilded-manuscript"
+      "lowpoly-island"
      ],
      "star": []
     },
     {
      "name": "音乐 MV·混剪",
      "styles": [
-      "silhouette-beat",
-      "film-scratch",
       "impasto",
-      "pixel-rpg",
-      "oscilloscope",
-      "cel-anime-80s"
+      "cel-anime-80s",
+      "pixel-rpg"
      ],
      "star": []
     },
     {
      "name": "新闻·数据·报告",
      "styles": [
-      "tactics-board",
-      "thermal-cam",
-      "iso-infographic",
-      "spreadsheet-motion",
-      "flow-field",
-      "radar-sweep",
-      "transit-lines",
-      "agent-sim"
+      "iso-infographic"
      ],
      "star": []
     },
     {
      "name": "节日·活动·开场",
      "styles": [
-      "pop-art",
-      "word-flash",
       "shadow-puppet",
       "papercut-red",
       "paper-lantern",
       "spy-titles",
       "art-deco",
-      "game-show",
-      "firefly-dots",
-      "neon-sign",
-      "stained-glass"
+      "stained-glass",
+      "game-show"
      ],
      "star": []
     },
     {
      "name": "旅行·城市·纪录",
      "styles": [
-      "tilt-shift",
-      "isometric-people",
       "watercolor",
       "urban-sketch",
       "shadow-puppet",
       "ukiyoe",
       "silkscreen-poster",
       "stained-glass",
-      "pen-plotter",
-      "transit-lines",
-      "terrain-map",
-      "scratchboard",
-      "vintage-collage"
+      "tilt-shift"
      ],
      "star": []
     },
     {
      "name": "游戏·动漫",
      "styles": [
-      "game-show",
-      "scifi-toon",
       "ascii-crt",
       "rubber-hose",
       "cel-anime-80s",
+      "scifi-toon",
       "midcentury-toon",
       "pixel-rpg",
       "hd-2d",
+      "microgame",
+      "game-show",
       "backrooms",
       "brick-toy",
       "paper-popup",
-      "lowpoly-island",
-      "manga-panels",
-      "pixel-guide",
-      "one-bit",
-      "microgame"
+      "lowpoly-island"
      ],
      "star": []
     }
