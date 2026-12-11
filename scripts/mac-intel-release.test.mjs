@@ -43,7 +43,7 @@ test('Intel aggregation refuses arm64, dirty source, wrong tag and tampered DMG'
 test('Intel CI runs tests and DMG build; separate workflow creates only a Latest-preserving draft',()=>{
  const read=name=>fs.readFileSync(new URL('../.github/workflows/'+name,import.meta.url),'utf8');
  const compatibility=read('compatibility.yml'),full=read('desktop-release.yml'),intel=read('mac-intel-release.yml');
- assert.match(compatibility,/macos-15-intel/);assert.match(compatibility,/npm test/);assert.match(compatibility,/npm run build:installer/);
+ assert.match(compatibility,/os: \[macos-15, windows-2025\]/);assert.match(compatibility,/npm test/);assert.match(compatibility,/npm run build:installer/);
  assert.match(full,/platform: darwin-x64/);assert.match(intel,/runs-on: macos-15-intel/);assert.match(intel,/workflow_dispatch:/);
  assert.match(intel,/publish-mac-intel-draft.mjs --bundle release\/intel-bundle --latest=false/);
  assert.doesNotMatch(intel,/prepare-desktop-release\.mjs|publish-source-release\.mjs --|windows-update\.json|npm version/);
