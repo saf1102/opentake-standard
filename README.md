@@ -1,14 +1,14 @@
 # OpenTake Standard
 
-免费的本地视频工具：通用剪辑与录屏运镜。编辑不需要 OpenTake 账号；出片可接入 Codex 或 Claude Code 命令行，并支持 API 密钥方式（仍需对应命令行执行出片）；Claude Code 默认关闭。只有 API 密钥、没装命令行时只能做轻量文字任务。Pro 功能不包含在本仓库。
+免费的本地视频工具：通用剪辑与录屏运镜。编辑不需要 OpenTake 账号；出片可以用内置智能体（填自己的模型 API 密钥，不用装命令行），也可以接入 Codex、反重力、Kimi、CodeBuddy 等命令行智能体；Claude Code 默认关闭。Pro 功能不包含在本仓库。
 
 ## 下载安装
 
 | 系统 | 安装包 |
 | --- | --- |
-| **Windows 10 / 11（64 位）** | **[下载 EXE（628 MB）](https://github.com/saf1102/opentake-standard/releases/download/desktop-v1.1.3-2026111001/OpenTake-Standard-Setup-1.1.3-x64.exe)** |
-| **Mac（Apple 芯片，M1 及以后）** | **[下载 DMG（446 MB）](https://github.com/saf1102/opentake-standard/releases/download/desktop-v1.1.3-2026111001/OpenTake-Standard-1.1.3-mac-arm64.dmg)** |
-| **Mac（Intel 芯片）** | **[下载 DMG（400 MB）](https://github.com/saf1102/opentake-standard/releases/download/desktop-v1.1.3-2026111001/OpenTake-Standard-1.1.3-mac-x64.dmg)**（[测试范围](#intel-mac-测试范围)） |
+| **Windows 10 / 11（64 位）** | **[下载 EXE（681 MB）](https://github.com/saf1102/opentake-standard/releases/download/desktop-v1.1.4-2026121102/OpenTake-Standard-Setup-1.1.4-x64.exe)** |
+| **Mac（Apple 芯片，M1 及以后）** | **[下载 DMG（449 MB）](https://github.com/saf1102/opentake-standard/releases/download/desktop-v1.1.4-2026121102/OpenTake-Standard-1.1.4-mac-arm64.dmg)** |
+| **Mac（Intel 芯片）** | **[下载 DMG（412 MB）](https://github.com/saf1102/opentake-standard/releases/download/desktop-v1.1.4-2026121102/OpenTake-Standard-1.1.4-mac-x64.dmg)**（[测试范围](#intel-mac-测试范围)） |
 
 下载后直接安装，不用自己编译。其他版本和校验值见 [Releases](https://github.com/saf1102/opentake-standard/releases)。
 
@@ -29,11 +29,29 @@ npx --yes playwright-core@1.63.0 install chromium
 
 软件里如果提示「在 Standard 源码目录运行」安装 Chromium，用上面第三条命令即可，不需要源码目录。智能体在「设置 → 智能体接入」里接通。录屏运镜还需要安装官方 OpenScreen，见[从源码安装](#从源码安装macos--apple-芯片与-intel)里的说明。
 
-想自己构建或看源码，见文末[从源码安装](#从源码安装macos--apple-芯片与-intel)。
+想自己构建，见文末[从源码安装](#从源码安装macos--apple-芯片与-intel)。
 
 [每日下载统计](https://github.com/saf1102/opentake-standard/tree/repository-stats)显示的是请求次数，不是用户人数或安装成功数，App 不上报使用遥测。[统计口径](DOWNLOAD-STATS.md)
 
 已经在用源码版的 Mac 用户不需要重装，软件内的更新照旧。**1.0.0 用户请对智能体说：按 AGENTS.md 更新到最新版。** 1.0.0 没有更新提醒；从 1.0.1 开始每天检查。
+
+## 1.1.4 更新
+
+OpenTake 1.1.4
+
+智能体
+- 新增「内置智能体」：不装命令行，填入自己的模型 API 密钥、通过看图测试，就能用在通用剪辑、录屏编辑和字幕翻译里。Mac 和 Windows 都有。
+- 新增反重力（Antigravity）和豆包（TRAE CLI）；选择器分「中国区」和「非中国区」。
+- 接通时会让智能体真回一句话再算接通；没登录、额度用完、套餐不含，会直接在卡片上说清楚。
+
+风格库
+- 扩充到 96 种，换上全新示例片；标准版可用其中 10 种，其余可以预览。
+
+修复
+- 部分 3D 风格片子导出失败、音量调节点很多或素材没有声音时导出失败。
+- Windows：中文路径、滚动条、导入剪映路径太长、升级时安装目录被占用等问题。
+
+完整说明见 [1.1.4 发布页](https://github.com/saf1102/opentake-standard/releases/tag/desktop-v1.1.4-2026121102)。1.1.3 用户可以在软件里一键更新。
 
 ## 1.1.3 更新
 
@@ -132,11 +150,11 @@ OpenTake 1.1.0
 
 设置 → 智能体接入，统一选择「命令行 · 账号登录」或「API 密钥」。密钥只存 macOS 钥匙串；地址与密钥仅在启动本次智能体时传入，不改 `~/.codex`、`~/.claude`。第三方接口以亮紫提醒，测试通过后可以使用。Codex API 必须兼容 OpenAI Responses，Claude Code API 必须兼容 Anthropic。
 
-Claude Code 默认关闭。订阅账号方式开启前有风险确认，推荐 API 密钥。未适配的命令行或接口明确显示「待适配」；没有命令行的 API 接入不能出片。真实接入结果以本机「测试连接」为准；任务验收仅让 Codex 命令行真实出片；所有 API 密钥方式（包括 Codex）只检查连通，不运行任务。
+Claude Code 默认关闭。订阅账号方式开启前有风险确认，推荐 API 密钥。未适配的命令行或接口明确显示「待适配」。真实接入结果以本机「测试连接」为准；任务验收仅让 Codex 命令行真实出片；所有 API 密钥方式（包括 Codex）只检查连通，不运行任务。
 
 ## English
 
-OpenTake Standard is a local video editor for general creation and screen-recording motion. Download the [Windows installer](https://github.com/saf1102/opentake-standard/releases/download/desktop-v1.1.3-2026111001/OpenTake-Standard-Setup-1.1.3-x64.exe), the [Intel Mac DMG](https://github.com/saf1102/opentake-standard/releases/download/desktop-v1.1.3-2026111001/OpenTake-Standard-1.1.3-mac-x64.dmg), or the [Apple Silicon Mac DMG](https://github.com/saf1102/opentake-standard/releases/download/desktop-v1.1.3-2026111001/OpenTake-Standard-1.1.3-mac-arm64.dmg), or use the [Intel Mac DMG placeholder](#intel-mac-测试范围) pending acceptance. Build from source on an Apple Silicon or Intel Mac with `npm run setup` and open with `npm start`. Agent connections support CLI accounts and API keys; film generation requires a supported CLI. Claude Code is off by default. Pro-only publishing, talking-head and analytics modules are not included.
+OpenTake Standard is a local video editor for general creation and screen-recording motion. Download the [Windows installer](https://github.com/saf1102/opentake-standard/releases/download/desktop-v1.1.4-2026121102/OpenTake-Standard-Setup-1.1.4-x64.exe), the [Intel Mac DMG](https://github.com/saf1102/opentake-standard/releases/download/desktop-v1.1.4-2026121102/OpenTake-Standard-1.1.4-mac-x64.dmg), or the [Apple Silicon Mac DMG](https://github.com/saf1102/opentake-standard/releases/download/desktop-v1.1.4-2026121102/OpenTake-Standard-1.1.4-mac-arm64.dmg). Build from source on an Apple Silicon or Intel Mac with `npm run setup` and open with `npm start`. Agent connections support CLI accounts and API keys; film generation works with the built-in agent (your own model API key) or a supported CLI. Claude Code is off by default. Pro-only publishing, talking-head and analytics modules are not included.
 
 ### Intel Mac 测试范围
 
@@ -152,12 +170,12 @@ The Intel build passes the full automated tests and packaging on GitHub's Intel 
 
 对你的智能体说：**按这个仓库的 AGENTS.md 帮我装好 OpenTake Standard。**
 
-源码包：每个正式版本都附带同一提交的源码 ZIP。[下载最新版源码 ZIP](https://github.com/saf1102/opentake-standard/releases/latest/download/OpenTake-Standard-source.zip) · [核对 SHA-256](https://github.com/saf1102/opentake-standard/releases/latest/download/OpenTake-Standard-source.zip.sha256)
+仓库里的源码对应 1.1.3。想用 1.1.4，请直接下载上面的安装包。
 
 先安装 Node.js 24.15.0 或更新的 24.x（含 npm）、Python 3 和 FFmpeg / ffprobe；setup 会准备独立 numpy 环境。生成视频还需要安装支持出片的智能体命令行，并在设置中完成接入。录屏运镜的录制和导出需要另外安装官方 OpenScreen 2.1.2 或兼容版本，见下节。不要用 sudo，也不要关闭系统安全保护。
 
 ```sh
-# 将官方源码 ZIP 解压后，进入源码目录
+git clone https://github.com/saf1102/opentake-standard.git
 cd opentake-standard
 npm run setup
 npm run typecheck
@@ -166,8 +184,6 @@ npm test
 npm run doctor
 npm start
 ```
-
-也可以用 Git 获取源码：`git clone https://github.com/saf1102/opentake-standard.git`，然后进入目录执行上面的安装步骤。已有 Git 工作目录可继续按 Git 更新；ZIP 快照不会包含 Git 历史。
 
 `setup` 适用于 macOS 12+ / Apple 芯片与 Intel x64（锁定 Electron 的最低系统版本；实际工具检查仍须通过），需要至少 8 GB 可用空间。它检查系统和 Node、执行两次 `npm ci`、安装匹配的 Playwright Chromium，在 `~/.opentake-venv` 准备 Python + numpy，并用 `build:live` 构建。失败会用中文说明并以非零退出码结束；修好后可重复运行，已完成且依赖完整的安装会跳过。缺少 FFmpeg 时只提示，不自动下载。OpenScreen 可选，不阻断通用剪辑安装。
 
