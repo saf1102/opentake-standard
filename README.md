@@ -1,14 +1,14 @@
 # OpenTake Standard
 
-免费的本地视频工具：通用剪辑与录屏运镜。编辑不需要 OpenTake 账号；出片可以用内置智能体（填自己的模型 API 密钥，不用装命令行），也可以接入 Codex、反重力、Kimi、CodeBuddy 等命令行智能体；Claude Code 默认关闭。Pro 功能不包含在本仓库。
+免费的本地视频工具：通用剪辑与录屏运镜。编辑不需要 OpenTake 账号；出片可以用内置智能体（填自己的模型 API 密钥，不用装命令行），也可以接入 Codex、Antigravity、Claude Code、Kimi、DeepSeek、WorkBuddy；Claude Code 默认关闭。Pro 功能不包含在本仓库。
 
 ## 下载安装
 
 | 系统 | 安装包 |
 | --- | --- |
-| **Windows 10 / 11（64 位）** | **[下载 EXE（681 MB）](https://github.com/saf1102/opentake-standard/releases/download/desktop-v1.1.4-2026121102/OpenTake-Standard-Setup-1.1.4-x64.exe)** |
-| **Mac（Apple 芯片，M1 及以后）** | **[下载 DMG（449 MB）](https://github.com/saf1102/opentake-standard/releases/download/desktop-v1.1.4-2026121102/OpenTake-Standard-1.1.4-mac-arm64.dmg)** |
-| **Mac（Intel 芯片）** | **[下载 DMG（412 MB）](https://github.com/saf1102/opentake-standard/releases/download/desktop-v1.1.4-2026121102/OpenTake-Standard-1.1.4-mac-x64.dmg)**（[测试范围](#intel-mac-测试范围)） |
+| **Windows 10 / 11（64 位）** | **[下载 EXE（677 MB）](https://github.com/saf1102/opentake-standard/releases/download/desktop-v1.1.5-2026122701/OpenTake-Standard-Setup-1.1.5-x64.exe)** |
+| **Mac（Apple 芯片，M1 及以后）** | **[下载 DMG（558 MB）](https://github.com/saf1102/opentake-standard/releases/download/desktop-v1.1.5-2026122701/OpenTake-Standard-1.1.5-mac-arm64.dmg)** |
+| **Mac（Intel 芯片）** | **[下载 DMG（587 MB）](https://github.com/saf1102/opentake-standard/releases/download/desktop-v1.1.5-2026122701/OpenTake-Standard-1.1.5-mac-x64.dmg)**（[测试范围](#intel-mac-测试范围)） |
 
 下载后直接安装，不用自己编译。其他版本和校验值见 [Releases](https://github.com/saf1102/opentake-standard/releases)。
 
@@ -17,23 +17,34 @@
 - **Mac**：提示无法验证开发者时，打开「系统设置 → 隐私与安全性」，在下方找到 OpenTake Standard，点「仍要打开」。
 - **Windows**：出现「Windows 已保护你的电脑」时，点「更多信息」，再点「仍要运行」。
 
-**Windows** 安装包已带齐运行工具，装好后在设置里接通智能体就能用。
+**Windows** 和 **Mac** 安装包都带齐了运行工具（Python、FFmpeg、渲染用的浏览器、字体、剪映草稿组件），装好就能用，不用再装别的。第一次打开会自动检测这台电脑，再一步步带你接通 AI。Mac 上请先把 OpenTake Standard 拖进「应用程序」再打开。
 
-**Mac** 安装包暂时不带运行工具。先从 [nodejs.org](https://nodejs.org) 安装 Node.js 24（一键更新也要用），再在第一次出片前到终端运行一次（需要已安装 [Homebrew](https://brew.sh)），也可以把这段发给你的智能体执行：
-
-```sh
-brew install ffmpeg python
-python3 -m venv "$HOME/.opentake-venv" && "$HOME/.opentake-venv/bin/python3" -m pip install numpy
-npx --yes playwright-core@1.63.0 install chromium
-```
-
-软件里如果提示「在 Standard 源码目录运行」安装 Chromium，用上面第三条命令即可，不需要源码目录。智能体在「设置 → 智能体接入」里接通。录屏运镜还需要安装官方 OpenScreen，见[从源码安装](#从源码安装macos--apple-芯片与-intel)里的说明。
+Mac 上录屏运镜的录制和导出还需要安装官方 OpenScreen，见[从源码安装](#从源码安装macos--apple-芯片与-intel)里的说明；Windows 不需要。
 
 想自己构建，见文末[从源码安装](#从源码安装macos--apple-芯片与-intel)。
 
 [每日下载统计](https://github.com/saf1102/opentake-standard/tree/repository-stats)显示的是请求次数，不是用户人数或安装成功数，App 不上报使用遥测。[统计口径](DOWNLOAD-STATS.md)
 
 已经在用源码版的 Mac 用户不需要重装，软件内的更新照旧。**1.0.0 用户请对智能体说：按 AGENTS.md 更新到最新版。** 1.0.0 没有更新提醒；从 1.0.1 开始每天检查。
+
+## 1.1.5 更新
+
+OpenTake 1.1.5
+
+三步接通
+- 第一次打开自动检测电脑上有哪些 AI，再带你安装、登录，最后真的做一段小样，做得出来才算接通。
+- 装了没登录、额度用完、连不上网，都会说清楚原因和下一步怎么办；不会悄悄换成别家。
+- 支持 Codex、Antigravity、Claude Code、Kimi、DeepSeek、WorkBuddy，也可以直接填模型密钥。原来用别家的，打开后会请你重新选一个。
+
+通用剪辑和录屏运镜
+- 一步没做好时，当场可以重试，或者换一家接着做，做完的都保留。
+- 右侧面板改字幕，边打边变；做片和导出时电脑不会睡眠；关窗口前自动存好。
+- 修复 Windows 导出的片子偏暗、自查样张卡住、部分字体没加载出来等问题。
+
+Mac
+- 安装包带齐运行工具，新电脑装好就能做片，不用再到终端里装东西。
+
+完整说明见 [1.1.5 发布页](https://github.com/saf1102/opentake-standard/releases/tag/desktop-v1.1.5-2026122701)。1.1.3、1.1.4 用户可以在软件里一键更新。
 
 ## 1.1.4 更新
 
@@ -154,13 +165,13 @@ Claude Code 默认关闭。订阅账号方式开启前有风险确认，推荐 A
 
 ## English
 
-OpenTake Standard is a local video editor for general creation and screen-recording motion. Download the [Windows installer](https://github.com/saf1102/opentake-standard/releases/download/desktop-v1.1.4-2026121102/OpenTake-Standard-Setup-1.1.4-x64.exe), the [Intel Mac DMG](https://github.com/saf1102/opentake-standard/releases/download/desktop-v1.1.4-2026121102/OpenTake-Standard-1.1.4-mac-x64.dmg), or the [Apple Silicon Mac DMG](https://github.com/saf1102/opentake-standard/releases/download/desktop-v1.1.4-2026121102/OpenTake-Standard-1.1.4-mac-arm64.dmg). Build from source on an Apple Silicon or Intel Mac with `npm run setup` and open with `npm start`. Agent connections support CLI accounts and API keys; film generation works with the built-in agent (your own model API key) or a supported CLI. Claude Code is off by default. Pro-only publishing, talking-head and analytics modules are not included.
+OpenTake Standard is a local video editor for general creation and screen-recording motion. Download the [Windows installer](https://github.com/saf1102/opentake-standard/releases/download/desktop-v1.1.5-2026122701/OpenTake-Standard-Setup-1.1.5-x64.exe), the [Intel Mac DMG](https://github.com/saf1102/opentake-standard/releases/download/desktop-v1.1.5-2026122701/OpenTake-Standard-1.1.5-mac-x64.dmg), or the [Apple Silicon Mac DMG](https://github.com/saf1102/opentake-standard/releases/download/desktop-v1.1.5-2026122701/OpenTake-Standard-1.1.5-mac-arm64.dmg). Build from source on an Apple Silicon or Intel Mac with `npm run setup` and open with `npm start`. Agent connections support CLI accounts and API keys; film generation works with the built-in agent (your own model API key) or a supported CLI. Claude Code is off by default. Pro-only publishing, talking-head and analytics modules are not included.
 
 ### Intel Mac 测试范围
 
-Intel 版已在 GitHub 的 Intel 机器上通过全部自动测试和打包，并在 M 芯片 Mac 上用 Rosetta 实测了启动、打开工程、导出、取消和重启。还没有在 Intel 真机上测试过，录屏和老机型的硬件编码可能有差异；HEVC 导出不可用时，软件会提示改选 H.264 或 ProRes。
+1.1.5 的 Intel 版在 M 芯片 Mac 上用 Rosetta、配测试用的智能体，走通了安装、接通、做片、导出成片和剪映草稿，以及打开录屏来剪。还没有在 Intel 真机上测试过，录屏和老机型的硬件编码可能有差异；HEVC 导出不可用时，软件会提示改选 H.264 或 ProRes。
 
-The Intel build passes the full automated tests and packaging on GitHub's Intel runner, and was exercised under Rosetta on an Apple Silicon Mac (launch, open project, export, cancel, restart). It has not been tested on real Intel hardware; recording and hardware encoding on older models may differ.
+The 1.1.5 Intel build was exercised under Rosetta on an Apple Silicon Mac with a test agent (install, connecting, making a film, exporting the film and a Jianying draft, and editing a screen recording). It has not been tested on real Intel hardware; recording and hardware encoding on older models may differ.
 
 ## 许可与隐私
 
@@ -170,7 +181,7 @@ The Intel build passes the full automated tests and packaging on GitHub's Intel 
 
 对你的智能体说：**按这个仓库的 AGENTS.md 帮我装好 OpenTake Standard。**
 
-仓库里的源码对应 1.1.3。想用 1.1.4，请直接下载上面的安装包。
+仓库里的源码对应 1.1.3。想用 1.1.5，请直接下载上面的安装包。
 
 先安装 Node.js 24.15.0 或更新的 24.x（含 npm）、Python 3 和 FFmpeg / ffprobe；setup 会准备独立 numpy 环境。生成视频还需要安装支持出片的智能体命令行，并在设置中完成接入。录屏运镜的录制和导出需要另外安装官方 OpenScreen 2.1.2 或兼容版本，见下节。不要用 sudo，也不要关闭系统安全保护。
 
